@@ -1,384 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mika Tools - 100+ Free Web Utilities</title>
-    <meta name="description" content="100+ Free online tools: QR Code Generator, Password Maker, Image Tools, Converters & Calculators. Fast, secure, and client-side.">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* --- 1. CORE VARIABLES (কালার সেটিং) --- */
-        :root {
-            --primary: #ff0080;
-            --primary-grad: linear-gradient(90deg, #ff0080, #7928ca);
-            --bg-dark: #050505;
-            --text-white: #ffffff;
-            --text-gray: #cbd5e1;
-            --glass: rgba(255, 255, 255, 0.05);
-            --border: rgba(255, 255, 255, 0.1);
-            --shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
-        }
-/* --- 2. GLOBAL RESET & BODY --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
-        html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #333 #050505; }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-white);
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-
-        /* --- 3. CUSTOM SCROLLBAR --- */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; border: 2px solid var(--bg-dark); }
-        ::-webkit-scrollbar-thumb:hover { background: #555; }
-
-        /* --- 4. SMART PRELOADER (লোডিং স্ক্রিন) --- */
-        #preloader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #000; z-index: 9999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.5s ease-out;
-        }
-        body.loading { overflow: hidden; } /* লোডিং চলাকালীন স্ক্রল বন্ধ থাকবে */
-/* --- 5. PRELOADER ANIMATION --- */
-        .loader-logo { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 20px; animation: pulse 1.5s infinite; }
-        .loader-logo span { background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        
-        .loading-bar { width: 200px; height: 4px; background: #222; border-radius: 2px; overflow: hidden; position: relative; }
-        .loading-bar::after { content: ''; position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: var(--primary-grad); animation: slide 1.5s infinite ease-in-out; }
-
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.95); opacity: 0.8; } }
-        @keyframes slide { 0% { left: -50%; } 100% { left: 100%; } }
-
-        /* --- 6. DYNAMIC BACKGROUNDS --- */
-        .bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-        .bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out; }
-        
-        /* Background Images */
-        .bg-home { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2070&auto=format&fit=crop'); opacity: 1; }
-        .bg-tools { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('bg-tools.jpg.png'); }
-        .bg-layer.active { opacity: 1; }
-/* --- 7. NAVIGATION BAR --- */
-        nav {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); 
-            width: 90%; max-width: 1200px; z-index: 100;
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 1rem 2rem; border-radius: 50px; 
-            background: var(--glass); backdrop-filter: blur(10px); 
-            border: 1px solid var(--border); transition: 0.3s;
-        }
-        nav.scrolled { 
-            background: rgba(0, 0, 0, 0.9); box-shadow: var(--shadow); 
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-        
-        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; color: white; cursor: pointer; }
-        .logo span { background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        /* --- 8. BUTTONS --- */
-        .bmc-btn {
-            display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.1);
-            padding: 10px 20px; border-radius: 30px; text-decoration: none; color: #fff; 
-            font-size: 0.9rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); transition: 0.3s;
-        }
-        .bmc-btn:hover { 
-            background: #FFDD00; color: #000; border-color: #FFDD00; 
-            transform: translateY(-2px); box-shadow: 0 0 15px rgba(255, 221, 0, 0.4); 
-        }
-        .bmc-icon { width: 20px; }
-
-        .cta-btn { 
-            padding: 14px 40px; background: #ffffff; color: #000; font-weight: 700; 
-            font-size: 1rem; border-radius: 50px; text-decoration: none; 
-            transition: 0.3s; cursor: pointer; box-shadow: 0 0 20px rgba(255,255,255,0.2); 
-        }
-        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,255,255,0.5); }
-/* --- 9. HERO SECTION (ওয়েলকাম এরিয়া) --- */
-        section {
-            min-height: 100dvh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; padding: 2rem; position: relative;
-        }
-        .hero-title {
-            font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem;
-            text-align: center; text-shadow: 0 4px 30px rgba(0,0,0,0.5);
-        }
-        .hero-desc {
-            font-size: 1.25rem; color: var(--text-gray); max-width: 600px;
-            margin-bottom: 2.5rem; text-align: center;
-        }
-
-        /* Scroll Mouse Animation */
-        .scroll-indicator {
-            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-            opacity: 0.7; animation: bounce 2s infinite; pointer-events: none;
-        }
-        .mouse { width: 30px; height: 50px; border: 2px solid #fff; border-radius: 20px; position: relative; }
-        .wheel { width: 4px; height: 8px; background: #fff; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
-        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
-
-        /* --- 10. TOOLS GRID (RECTANGULAR 3-COLUMNS) --- */
-        .tools-container { max-width: 1200px; width: 100%; padding-top: 100px; padding-bottom: 60px; }
-        .main-title { text-align: center; font-size: 3rem; margin-bottom: 4rem; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-        
-        .category-header {
-            font-size: 2rem; font-weight: 700; margin: 80px 0 30px 0; color: white;
-            border-left: 6px solid var(--primary); padding-left: 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* এক সারিতে ৩টি বক্স */
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            padding: 2.5rem 2rem; border-radius: 20px; border: 1px solid var(--border);
-            transition: 0.3s; cursor: pointer; box-shadow: var(--shadow);
-            height: 100%; display: flex; flex-direction: column; justify-content: center;
-            min-height: 180px; /* আয়তাকার শেপ */
-            text-decoration: none; color: inherit;
-        }
-        .card:hover { transform: translateY(-8px); border-color: var(--primary); background: rgba(0,0,0,0.6); }
-        .card h3 { font-size: 1.4rem; margin-bottom: 0.6rem; font-weight: 700; color: white; }
-        .card p { color: var(--text-gray); font-size: 0.95rem; line-height: 1.5; }
-/* --- 11. LIVE SEARCH BAR (NEW) --- */
-        .search-container {
-            width: 100%; max-width: 600px; margin: 0 auto 40px auto; position: relative;
-        }
-        .search-input {
-            width: 100%; padding: 20px 30px; border-radius: 50px;
-            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white; font-size: 1.1rem; outline: none; backdrop-filter: blur(10px);
-            transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .search-input:focus {
-            background: rgba(255, 255, 255, 0.15); border-color: var(--primary);
-            box-shadow: 0 0 25px rgba(255, 0, 128, 0.3);
-        }
-        .search-icon {
-            position: absolute; right: 25px; top: 50%; transform: translateY(-50%);
-            color: #aaa; font-size: 1.2rem; pointer-events: none;
-        }
-
-        /* --- 12. MOBILE RESPONSIVE --- */
-        @media (max-width: 1024px) {
-            .grid { grid-template-columns: repeat(2, 1fr); } /* ট্যাবলেটে ২টি */
-        }
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.8rem; }
-            section { padding: 6rem 1.5rem 4rem 1.5rem; }
-            .grid { grid-template-columns: 1fr; } /* মোবাইলে ১টি */
-            .card { min-height: auto; padding: 2rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mika Tools — 55 Free Browser Utilities | Image, Text, Calculator & Developer Tools</title>
+  <meta name="description" content="55 free tools that run entirely in your browser: QR generator, password generator, image tools, text tools, calculators and developer utilities. No installation, no uploads, private by design.">
+  <link rel="canonical" href="https://kaziabirdev.github.io/Mika-Tools/">
+  <meta property="og:title" content="Mika Tools — 55 Free Browser Utilities">
+  <meta property="og:description" content="Image, text, calculator and developer tools that run locally in your browser. No uploads, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaziabirdev.github.io/Mika-Tools/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#07070c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="loading">
-
-    <div id="preloader">
-        <div class="loader-logo">⚡ Mika<span>Tools</span></div>
-        <div class="loading-bar"></div>
+<body>
+  <a class="skip-link" href="#tools">Skip to tools</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">⚡ Mika<span>Tools</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#tools">All Tools</a>
+        <a href="qrcode.html">QR Generator</a>
+        <a href="password.html">Password Generator</a>
+        <a class="bmc-btn" href="https://buymeacoffee.com/mika_ai" target="_blank" rel="noopener">Buy me a coffee</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="bg-container">
-        <div id="bg-1" class="bg-layer bg-home active"></div>
-        <div id="bg-2" class="bg-layer bg-tools"></div>
-    </div>
-
-    <nav id="navbar">
-        <a href="#home" class="logo">⚡ Mika<span>Tools</span></a>
-        <a href="https://buymeacoffee.com/mika_ai" target="_blank" class="bmc-btn">
-            <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="" class="bmc-icon">
-            <span class="bmc-text">Buy me a coffee</span>
-        </a>
-    </nav>
-<section id="home">
-        <h1 class="hero-title">100+ Super Tools <br> in <span style="background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">One Place.</span></h1>
-        
-        <p class="hero-desc">Fast, secure, and beautiful tools designed for modern creators. No installation required.</p>
-
-        <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="Search for tools (e.g., Password, QR, Crop)..." onkeyup="filterTools()">
-            <i class="fas fa-search search-icon"></i> </div>
-
-        <a href="#tools" class="cta-btn">Explore Library</a>
-        
-        <div class="scroll-indicator"><div class="mouse"><div class="wheel"></div></div></div>
+  <main class="container">
+    <section class="hero">
+      <h1>All your everyday tools,<br><span class="grad">private by design.</span></h1>
+      <p>Your files never leave your device. Unlike upload-based tool sites, Mika Tools runs 100% in your browser — no account, no ads, no CAPTCHA, no file limits, and it works offline.</p>
+      <div class="badges" aria-label="Highlights">
+        <span class="badge">🔒 100% client-side</span>
+        <span class="badge">📱 Works on mobile</span>
+        <span class="badge">⚡ No sign-up</span>
+        <span class="badge">📴 Offline-ready (PWA)</span>
+      </div>
+      <div class="search-wrap">
+        <label class="skip-link" for="search">Search tools</label>
+        <input class="search-input" type="search" id="search" placeholder="Search tools… (try: QR, password, crop, BMI)  —  press / to focus" autocomplete="off">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter tools by category"></div>
+      <p class="status" id="result-count" aria-live="polite"></p>
     </section>
 
-    <section id="tools">
-        <div class="tools-container">
-            <h2 class="main-title">Tool Library</h2>
+    <section class="section" aria-label="Tool categories">
+      <h2 class="category-header">Tool Categories</h2>
+      <div class="grid" id="category-grid"></div>
+    </section>
+    <section class="section" aria-label="Featured tools">
+      <h2 class="category-header">⭐ Featured</h2>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+    <section class="section" id="tools" aria-label="Tool library">
+      <div id="library"></div>
+      <div class="no-results" id="no-results">
+        <p style="font-size:2rem" aria-hidden="true">🔍</p>
+        <p>No tools match your search. Try a shorter word, or clear the category filter.</p>
+      </div>
+      <noscript>
+        <p class="note">Mika Tools needs JavaScript — every tool runs locally in your browser. Popular tools:
+        <a href="qrcode.html">QR Generator</a> · <a href="password.html">Password Generator</a></p>
+      </noscript>
+    </section>
 
-            <h3 class="category-header">🔥 Trending Now</h3>
-            <div class="grid" id="trending-grid">
-                
-                <a href="qrcode.html" class="card" style="border-color: var(--primary);">
-                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📱</div>
-                    <h3>QR Generator</h3>
-                    <p>Create Pro QR codes with logos & colors.</p>
-                </a>
-
-                <a href="password.html" class="card" style="border-color: var(--primary);">
-                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🔒</div>
-                    <h3>Password Gen</h3>
-                    <p>Create hack-proof secure passwords.</p>
-                </a>
-
-                <div class="card">
-                    <div style="font-size: 2.5rem; margin-bottom: 15px;">🚀</div>
-                    <h3>Speed Test</h3>
-                    <p>Check internet speed instantly. (Coming Soon)</p>
-                </div>
-            </div>
-<h3 class="category-header">📷 Image & Graphics</h3>
-            <div class="grid">
-                <div class="card"><div style="font-size: 2rem;">🖼️</div><h3>Image Resizer</h3><p>Change dimensions in px.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📉</div><h3>Image Compressor</h3><p>Reduce size (KB/MB).</p></div>
-                <div class="card"><div style="font-size: 2rem;">✂️</div><h3>Image Cropper</h3><p>Cut images to size.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🎨</div><h3>Color Picker</h3><p>Pick hex from image.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🌫️</div><h3>Blur Image</h3><p>Hide sensitive info.</p></div>
-                <div class="card"><div style="font-size: 2rem;">✨</div><h3>Image Filters</h3><p>Instagram style effects.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🤣</div><h3>Meme Generator</h3><p>Add text to images.</p></div>
-                <div class="card"><div style="font-size: 2rem;">✏️</div><h3>Photo to Sketch</h3><p>Turn photo to pencil art.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔄</div><h3>Flip Image</h3><p>Mirror image vertically.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔃</div><h3>Rotate Image</h3><p>Rotate 90/180 degrees.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔵</div><h3>Round Corners</h3><p>Make circular images.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📂</div><h3>Base64 to Image</h3><p>Decode image string.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📄</div><h3>Image to Base64</h3><p>Convert image to code.</p></div>
-                <div class="card"><div style="font-size: 2rem;">Vector</div><h3>SVG to PNG</h3><p>Convert vector to raster.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🌐</div><h3>ICO Converter</h3><p>Make website favicons.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🛂</div><h3>Passport Maker</h3><p>Standard photo size.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🎭</div><h3>Background Remover</h3><p>Remove BG automatically.</p></div>
-                <div class="card"><div style="font-size: 2rem;">©️</div><h3>Watermark Maker</h3><p>Protect your photos.</p></div>
-            </div>
-
-            <h3 class="category-header">✍️ Text Tools</h3>
-            <div class="grid">
-                <div class="card"><div style="font-size: 2rem;">📝</div><h3>Word Counter</h3><p>Count words & chars.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔠</div><h3>Case Converter</h3><p>Upper, Lower, Title case.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📄</div><h3>Lorem Ipsum</h3><p>Dummy text generator.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🗑️</div><h3>Remove Duplicates</h3><p>Clean up your lists.</p></div>
-                <div class="card"><div style="font-size: 2rem;">✍️</div><h3>Text to Handwriting</h3><p>Convert font to hand.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔊</div><h3>Text to Speech</h3><p>Read text aloud.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🎙️</div><h3>Speech to Text</h3><p>Voice typing tool.</p></div>
-                <div class="card"><div style="font-size: 2rem;">◀️</div><h3>Reverse Text</h3><p>Flip text backwards.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🙃</div><h3>Upside Down</h3><p>Flip text vertically.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔁</div><h3>Text Repeater</h3><p>Repeat text 100x.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🧹</div><h3>Emoji Remover</h3><p>Clean text formatting.</p></div>
-                <div class="card"><div style="font-size: 2rem;">✨</div><h3>Fancy Fonts</h3><p>Social media styles.</p></div>
-            </div>
-
-            <h3 class="category-header">🧮 Calculators</h3>
-            <div class="grid">
-                <div class="card"><div style="font-size: 2rem;">📅</div><h3>Age Calculator</h3><p>Exact age from DOB.</p></div>
-                <div class="card"><div style="font-size: 2rem;">%</div><h3>Percentage Calc</h3><p>Math helper tool.</p></div>
-                <div class="card"><div style="font-size: 2rem;">⚖️</div><h3>BMI Calculator</h3><p>Body Mass Index.</p></div>
-                <div class="card"><div style="font-size: 2rem;">💸</div><h3>Loan / EMI</h3><p>Monthly payment calc.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🧾</div><h3>GST / VAT</h3><p>Tax calculator.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🏷️</div><h3>Discount Calc</h3><p>Shopping sale price.</p></div>
-                <div class="card"><div style="font-size: 2rem;">❤️</div><h3>Love Calculator</h3><p>Fun compatibility.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🗓️</div><h3>Days Counter</h3><p>Days between dates.</p></div>
-                <div class="card"><div style="font-size: 2rem;">⏰</div><h3>Time Calc</h3><p>Add/Sub hours:mins.</p></div>
-            </div>
-
-            <h3 class="category-header">💻 Developer Tools</h3>
-            <div class="grid">
-                <div class="card"><div style="font-size: 2rem;">HTML</div><h3>HTML Encoder</h3><p>Safe HTML strings.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🔗</div><h3>URL Decoder</h3><p>Fix URL formatting.</p></div>
-                <div class="card"><div style="font-size: 2rem;">{}</div><h3>JSON Format</h3><p>Prettify JSON code.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🎨</div><h3>CSS Minifier</h3><p>Compress style code.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📜</div><h3>JS Minifier</h3><p>Compress scripts.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🌐</div><h3>HTML Minifier</h3><p>Compress web pages.</p></div>
-                <div class="card"><div style="font-size: 2rem;">📝</div><h3>Markdown > HTML</h3><p>Convert writing.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🏷️</div><h3>Meta Tag Gen</h3><p>SEO helper tool.</p></div>
-                <div class="card"><div style="font-size: 2rem;">🤖</div><h3>Robots.txt</h3><p>Bot permission file.</p></div>
-            </div>
-
+    <section class="section" aria-label="Why Mika Tools">
+      <h2 class="category-header">Why Mika Tools?</h2>
+      <div class="grid">
+        <div class="card"><div class="icon" aria-hidden="true">🔒</div><h3>Private by design</h3>
+          <p>Images, text and passwords are processed on your device. Nothing is uploaded to a server. A few developer tools load a well-known open-source library from a CDN when used; your input is still processed locally.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Fast &amp; honest</h3>
+          <p>Every card on this page is a working tool — no placeholders. Where a tool has limits (for example, solid-background removal), the name and description say so plainly.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📴</div><h3>Works offline</h3>
+          <p>After your first visit, the app shell is cached so the tools keep working without a connection. Add Mika Tools to your home screen like an app.</p></div>
+      </div>
+    </section>
+    <section class="section maker" aria-label="About the maker">
+      <div class="tool-card maker-card">
+        <div class="maker-avatar" aria-hidden="true">⚡</div>
+        <div>
+          <h2>Built by Kazi Abir</h2>
+          <p>Mika Tools is an independent project: 55 free utilities that run entirely in your browser. No accounts, no ads, no uploads — just open a tool and get the job done, even offline.</p>
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-label">Tools</span><strong class="stat-value">55</strong></div>
+            <div class="stat"><span class="stat-label">Sign-up</span><strong class="stat-value">Never</strong></div>
+            <div class="stat"><span class="stat-label">Uploads</span><strong class="stat-value">Zero</strong></div>
+            <div class="stat"><span class="stat-label">Price</span><strong class="stat-value">Free</strong></div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        &copy; 2026 Mika Tools. Designed for creators. <br>
-        <span style="font-size: 0.8rem; color: #666; margin-top: 10px; display: block;">Privacy Policy • Terms of Use</span>
-    </footer>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Mika Tools by <a href="https://github.com/kaziabirdev" target="_blank" rel="noopener">Kazi Abir</a>. Built for creators; your data stays on your device.</p>
+      <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="#tools">All Tools</a></p>
+    </div>
+  </footer>
 
-    <script>
-        const homeSection = document.getElementById('home');
-        const toolsSection = document.getElementById('tools');
-        const bgHome = document.getElementById('bg-1');
-        const bgTools = document.getElementById('bg-2');
-        const navbar = document.getElementById('navbar');
-        const preloader = document.getElementById('preloader');
-
-        // --- 1. SMART PRELOADER (SESSION STORAGE) ---
-        window.addEventListener('load', () => {
-            if (sessionStorage.getItem('mika_visited')) {
-                preloader.style.display = 'none';
-                document.body.classList.remove('loading');
-            } else {
-                setTimeout(() => {
-                    preloader.style.opacity = '0';
-                    setTimeout(() => {
-                        preloader.style.display = 'none';
-                        document.body.classList.remove('loading');
-                        sessionStorage.setItem('mika_visited', 'true');
-                    }, 500);
-                }, 2500);
-            }
-        });
-
-        // --- 2. LIVE SEARCH FUNCTION (NEW) ---
-        function filterTools() {
-            let input = document.getElementById('searchInput').value.toUpperCase();
-            let cards = document.getElementsByClassName('card');
-            let headers = document.getElementsByClassName('category-header');
-
-            for (let i = 0; i < cards.length; i++) {
-                let title = cards[i].getElementsByTagName("h3")[0];
-                let desc = cards[i].getElementsByTagName("p")[0];
-                
-                if (title || desc) {
-                    let textValue = (title.textContent || title.innerText) + " " + (desc.textContent || desc.innerText);
-                    if (textValue.toUpperCase().indexOf(input) > -1) {
-                        cards[i].style.display = "";
-                    } else {
-                        cards[i].style.display = "none";
-                    }
-                }
-            }
-        }
-
-        // --- 3. SCROLL & BG LOGIC ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    if (entry.target.id === 'home') {
-                        bgHome.classList.add('active');
-                        bgTools.classList.remove('active');
-                    } else if (entry.target.id === 'tools') {
-                        bgTools.classList.add('active');
-                        bgHome.classList.remove('active');
-                    }
-                }
-            });
-        }, { threshold: 0.1 });
-
-        observer.observe(homeSection);
-        observer.observe(toolsSection);
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-        });
-    </script>
-
+  <script src="assets/tools-data.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/home.js" defer></script>
 </body>
 </html>

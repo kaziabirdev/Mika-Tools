@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaziabirdev.github.io/Mika-Tools/sitemap.xml
