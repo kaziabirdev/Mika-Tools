@@ -21,7 +21,7 @@
   <a class="skip-link" href="#app">Skip to tool</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html">⚡ Mika<span>Tools</span></a>
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#tools">All Tools</a>
@@ -32,9 +32,9 @@
   <main class="container">
     <div class="tool-hero">
       <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#tools">Developer Tools</a> / CSS Minifier</p>
-      <h1 data-en="🎨 CSS Minifier" data-bn="🎨 CSS মিনিফায়ার">🎨 CSS Minifier</h1>
+      <h1><span class="tool-title-icon" aria-hidden="true" data-icon="css"></span><span data-en="CSS Minifier" data-bn="CSS মিনিফায়ার">CSS Minifier</span></h1>
       <p class="desc" data-en="Minify CSS with the csso engine. See exact size saved. Everything runs locally in your browser — your files and text are not uploaded." data-bn="csso ইঞ্জিন দিয়ে CSS মিনিফাই করুন। সবকিছু আপনার ব্রাউজারেই চলে — ফাইল বা লেখা আপলোড হয় না।">Minify CSS with the csso engine. See exact size saved. Everything runs locally in your browser — your files and text are not uploaded.</p>
-      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false">☆ Add to favorites</button></div>
+      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false"><span data-icon="star"></span><span>Add to favorites</span></button></div>
     </div>
     <section class="tool-card" id="app" data-tool="css-minifier" aria-label="CSS Minifier tool"></section>
     <section class="prose" aria-label="About this tool">
@@ -58,21 +58,23 @@
     <section class="related" aria-label="Related tools">
       <h2 class="category-header">More Developer Tools</h2>
       <div class="grid">
-          <a class="card" href="../tools/html-encoder.html"><div class="icon" aria-hidden="true">HTML</div><h3>HTML Encoder / Decoder</h3><p>Encode text to HTML entities and decode it back.</p></a>
-          <a class="card" href="../tools/url-encoder.html"><div class="icon" aria-hidden="true">🔗</div><h3>URL Encoder / Decoder</h3><p>Percent-encode or decode URLs and query strings.</p></a>
-          <a class="card" href="../tools/json-formatter.html"><div class="icon" aria-hidden="true">{}</div><h3>JSON Formatter</h3><p>Format, minify and validate JSON with clear errors.</p></a>
-          <a class="card" href="../tools/js-minifier.html"><div class="icon" aria-hidden="true">📜</div><h3>JS Minifier</h3><p>Minify JavaScript with the Terser engine. See exact size saved.</p></a>
-          <a class="card" href="../tools/html-minifier.html"><div class="icon" aria-hidden="true">🌐</div><h3>HTML Minifier</h3><p>Minify HTML with html-minifier-terser, preserving pre/script content.</p></a>
-          <a class="card" href="../tools/markdown-to-html.html"><div class="icon" aria-hidden="true">📝</div><h3>Markdown to HTML</h3><p>Convert Markdown to sanitized HTML (marked + DOMPurify) with live preview.</p></a>
+          <a class="card" href="../tools/html-encoder.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="code"></div><h3>HTML Encoder / Decoder</h3><p>Encode text to HTML entities and decode it back.</p></a>
+          <a class="card" href="../tools/url-encoder.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="link"></div><h3>URL Encoder / Decoder</h3><p>Percent-encode or decode URLs and query strings.</p></a>
+          <a class="card" href="../tools/json-formatter.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="data_object"></div><h3>JSON Formatter</h3><p>Format, minify and validate JSON with clear errors.</p></a>
+          <a class="card" href="../tools/js-minifier.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="javascript"></div><h3>JS Minifier</h3><p>Minify JavaScript with the Terser engine. See exact size saved.</p></a>
+          <a class="card" href="../tools/html-minifier.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="html"></div><h3>HTML Minifier</h3><p>Minify HTML with html-minifier-terser, preserving pre/script content.</p></a>
+          <a class="card" href="../tools/markdown-to-html.html"><div class="icon" data-cat="Developer Tools" aria-hidden="true" data-icon="markdown"></div><h3>Markdown to HTML</h3><p>Convert Markdown to sanitized HTML (marked + DOMPurify) with live preview.</p></a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-logo"><img src="../assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
       <p>© 2026 Mika Tools by Kazi Abir. Tools run in your browser; your data stays on your device.</p>
       <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../index.html#tools">All Tools</a></p>
     </div>
   </footer>
+  <script src="../assets/icons.js" defer></script>
   <script src="../assets/tools-data.js" defer></script>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/core.js" defer></script>

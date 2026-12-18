@@ -6,15 +6,15 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   var dict = {
-    en: { home: 'Home', allTools: 'All Tools', favorites: '★ Favorites', recent: 'Recent', all: 'All',
+    en: { home: 'Home', allTools: 'All Tools', favorites: 'Favorites', recent: 'Recent', all: 'All',
       search: 'Search tools… (try: QR, password, crop, BMI)  —  press / to focus',
       noResults: 'No tools match your search. Try a shorter word, or clear the category filter.',
-      favAdd: '☆ Add to favorites', favOn: '★ Favorited', share: 'Share', copied: 'Link copied ✓',
+      favAdd: 'Add to favorites', favOn: 'Favorited', share: 'Share', copied: 'Link copied',
       palette: 'Search 55 tools…', privacy: 'Privacy Policy', terms: 'Terms of Use' },
-    bn: { home: 'হোম', allTools: 'সব টুল', favorites: '★ পছন্দের', recent: 'সাম্প্রতিক', all: 'সব',
+    bn: { home: 'হোম', allTools: 'সব টুল', favorites: 'পছন্দের', recent: 'সাম্প্রতিক', all: 'সব',
       search: 'টুল খুঁজুন… (যেমন: QR, পাসওয়ার্ড, ক্রপ, BMI)',
       noResults: 'কোনো টুল মিলল না। ছোট শব্দ দিয়ে চেষ্টা করুন, বা ফিল্টার মুছে ফেলুন।',
-      favAdd: '☆ পছন্দে যোগ করুন', favOn: '★ পছন্দের তালিকায় আছে', share: 'শেয়ার', copied: 'লিংক কপি হয়েছে ✓',
+      favAdd: 'পছন্দে যোগ করুন', favOn: 'পছন্দের তালিকায় আছে', share: 'শেয়ার', copied: 'লিংক কপি হয়েছে',
       palette: '৫৫টি টুল খুঁজুন…', privacy: 'গোপনীয়তা নীতি', terms: 'ব্যবহারের শর্ত' }
   };
   var cats = {
@@ -29,7 +29,7 @@
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', theme);
     var b = document.getElementById('theme-btn');
-    if (b) { b.textContent = theme === 'dark' ? '☀️' : '🌙'; b.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+    if (b) { b.innerHTML = window.MikaIcon ? MikaIcon(theme === 'dark' ? 'light_mode' : 'dark_mode') : ''; b.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
   }
   function applyLang() {
     document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
@@ -62,7 +62,7 @@
       mk('lang-btn', lang === 'bn' ? 'English' : 'বাংলা', 'Toggle language / ভাষা বদলান', function () {
         lang = lang === 'bn' ? 'en' : 'bn'; store.set('mika-lang', lang); applyLang();
       });
-      mk('theme-btn', '☀️', 'Toggle theme', function () {
+      mk('theme-btn', '', 'Toggle theme', function () {
         theme = theme === 'dark' ? 'light' : 'dark'; store.set('mika-theme', theme); applyTheme();
       });
     }
@@ -70,11 +70,11 @@
     if (fav && !document.getElementById('share-btn')) {
       var share = document.createElement('button');
       share.type = 'button'; share.id = 'share-btn'; share.className = 'btn btn-ghost';
-      share.textContent = '🔗 ' + window.MikaI18n.t('share');
+      share.innerHTML = (window.MikaIcon ? MikaIcon('share') : '') + '<span>' + window.MikaI18n.t('share') + '</span>';
       share.addEventListener('click', function () {
         var url = location.href;
         if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
-        var done = function () { share.textContent = window.MikaI18n.t('copied'); setTimeout(function () { share.textContent = '🔗 ' + window.MikaI18n.t('share'); }, 1600); };
+        var done = function () { share.innerHTML = (window.MikaIcon ? MikaIcon('check_circle') : '') + '<span>' + window.MikaI18n.t('copied') + '</span>'; setTimeout(function () { share.innerHTML = (window.MikaIcon ? MikaIcon('share') : '') + '<span>' + window.MikaI18n.t('share') + '</span>'; }, 1600); };
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
       });
       fav.parentNode.appendChild(share);
@@ -87,7 +87,7 @@
       if (fav) {
         var paintFav = function () {
           var on = store.get('mika-favorites', []).indexOf(toolId) > -1;
-          fav.textContent = on ? window.MikaI18n.t('favOn') : window.MikaI18n.t('favAdd');
+          fav.innerHTML = (window.MikaIcon ? MikaIcon(on ? 'star-fill' : 'star') : '') + '<span>' + (on ? window.MikaI18n.t('favOn') : window.MikaI18n.t('favAdd')) + '</span>';
           fav.setAttribute('aria-pressed', String(on));
         };
         fav.addEventListener('click', function () {
@@ -120,7 +120,7 @@
       var a = document.createElement('a');
       a.className = 'palette-item' + (i === sel ? ' sel' : '');
       a.href = toolHref(t);
-      a.textContent = t.icon + '  ' + window.MikaI18n.title(t) + '  ·  ' + window.MikaI18n.cat(t.category);
+      a.innerHTML = (window.MikaIcon ? MikaIcon(t.icon) : '') + '<span></span>'; a.querySelector('span').textContent = window.MikaI18n.title(t) + '  ·  ' + window.MikaI18n.cat(t.category);
       a.addEventListener('mouseenter', function () { sel = i; renderPalette(); });
       list.appendChild(a);
     });

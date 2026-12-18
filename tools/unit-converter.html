@@ -21,7 +21,7 @@
   <a class="skip-link" href="#app">Skip to tool</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html">⚡ Mika<span>Tools</span></a>
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#tools">All Tools</a>
@@ -32,9 +32,9 @@
   <main class="container">
     <div class="tool-hero">
       <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#tools">Calculators</a> / Unit Converter</p>
-      <h1 data-en="📐 Unit Converter" data-bn="📐 একক কনভার্টার">📐 Unit Converter</h1>
+      <h1><span class="tool-title-icon" aria-hidden="true" data-icon="straighten"></span><span data-en="Unit Converter" data-bn="একক কনভার্টার">Unit Converter</span></h1>
       <p class="desc" data-en="Convert length, weight, temperature, area, volume, speed, data and time. Everything runs locally in your browser — your files and text are not uploaded." data-bn="দৈর্ঘ্য, ওজন, তাপমাত্রা, ক্ষেত্রফল, আয়তন, গতি, ডেটা ও সময় রূপান্তর করুন। সবকিছু আপনার ব্রাউজারেই চলে — ফাইল বা লেখা আপলোড হয় না।">Convert length, weight, temperature, area, volume, speed, data and time. Everything runs locally in your browser — your files and text are not uploaded.</p>
-      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false">☆ Add to favorites</button></div>
+      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false"><span data-icon="star"></span><span>Add to favorites</span></button></div>
     </div>
     <section class="tool-card" id="app" data-tool="unit-converter" aria-label="Unit Converter tool"></section>
     <section class="prose" aria-label="About this tool">
@@ -58,21 +58,23 @@
     <section class="related" aria-label="Related tools">
       <h2 class="category-header">More Calculators</h2>
       <div class="grid">
-          <a class="card" href="../tools/age-calculator.html"><div class="icon" aria-hidden="true">📅</div><h3>Age Calculator</h3><p>Exact age, total days lived and next birthday countdown.</p></a>
-          <a class="card" href="../tools/percentage-calculator.html"><div class="icon" aria-hidden="true">%</div><h3>Percentage Calculator</h3><p>Percent of, percentage change, increase and decrease.</p></a>
-          <a class="card" href="../tools/bmi-calculator.html"><div class="icon" aria-hidden="true">⚖️</div><h3>BMI Calculator</h3><p>Body Mass Index with category and healthy weight range.</p></a>
-          <a class="card" href="../tools/loan-emi-calculator.html"><div class="icon" aria-hidden="true">💸</div><h3>Loan / EMI Calculator</h3><p>Monthly EMI, total interest and yearly breakdown.</p></a>
-          <a class="card" href="../tools/gst-vat-calculator.html"><div class="icon" aria-hidden="true">🧾</div><h3>GST / VAT Calculator</h3><p>Add or remove GST/VAT from any amount.</p></a>
-          <a class="card" href="../tools/discount-calculator.html"><div class="icon" aria-hidden="true">🏷️</div><h3>Discount Calculator</h3><p>Sale price after discounts and tax — and what you save.</p></a>
+          <a class="card" href="../tools/age-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="cake"></div><h3>Age Calculator</h3><p>Exact age, total days lived and next birthday countdown.</p></a>
+          <a class="card" href="../tools/percentage-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="percent"></div><h3>Percentage Calculator</h3><p>Percent of, percentage change, increase and decrease.</p></a>
+          <a class="card" href="../tools/bmi-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="monitor_weight"></div><h3>BMI Calculator</h3><p>Body Mass Index with category and healthy weight range.</p></a>
+          <a class="card" href="../tools/loan-emi-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="payments"></div><h3>Loan / EMI Calculator</h3><p>Monthly EMI, total interest and yearly breakdown.</p></a>
+          <a class="card" href="../tools/gst-vat-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="receipt_long"></div><h3>GST / VAT Calculator</h3><p>Add or remove GST/VAT from any amount.</p></a>
+          <a class="card" href="../tools/discount-calculator.html"><div class="icon" data-cat="Calculators" aria-hidden="true" data-icon="sell"></div><h3>Discount Calculator</h3><p>Sale price after discounts and tax — and what you save.</p></a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-logo"><img src="../assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
       <p>© 2026 Mika Tools by Kazi Abir. Tools run in your browser; your data stays on your device.</p>
       <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../index.html#tools">All Tools</a></p>
     </div>
   </footer>
+  <script src="../assets/icons.js" defer></script>
   <script src="../assets/tools-data.js" defer></script>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/core.js" defer></script>

@@ -61,7 +61,11 @@
     return lab;
   }
   function button(text, onClick, className) {
-    return el('button', { type: 'button', class: className || 'btn', text: text, onClick: onClick });
+    var b = el('button', { type: 'button', class: className || 'btn', onClick: onClick });
+    var icon = /^download/i.test(text) ? 'download' : (/^copy/i.test(text) ? 'content_copy' : null);
+    if (icon && window.MikaIcon) b.innerHTML = MikaIcon(icon) + '<span></span>', b.querySelector('span').textContent = text;
+    else b.textContent = text;
+    return b;
   }
   function status() {
     var node = el('p', { class: 'status', role: 'status', 'aria-live': 'polite' });
@@ -95,8 +99,8 @@
     var area = textarea({ readonly: true, rows: 7, 'aria-label': label || 'Output' });
     var copyBtn = button('Copy', function () {
       copyText(area.value).then(function (ok) {
-        copyBtn.textContent = ok ? 'Copied ✓' : 'Copy failed';
-        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+        copyBtn.innerHTML = (window.MikaIcon ? MikaIcon(ok ? 'check_circle' : 'close') : '') + '<span>' + (ok ? 'Copied' : 'Copy failed') + '</span>';
+        setTimeout(function () { copyBtn.innerHTML = (window.MikaIcon ? MikaIcon('content_copy') : '') + '<span>Copy</span>'; }, 1600);
       });
     }, 'btn btn-ghost');
     var wrap = el('div', { class: 'field output' },
@@ -144,7 +148,7 @@
       var favs = store.get('mika-favorites', []);
       var paint = function () {
         var on = favs.indexOf(id) > -1;
-        favBtn.textContent = on ? '★ Favorited' : '☆ Add to favorites';
+        favBtn.innerHTML = (window.MikaIcon ? MikaIcon(on ? 'star-fill' : 'star') : '') + '<span>' + (on ? 'Favorited' : 'Add to favorites') + '</span>';
         favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       };
       paint();

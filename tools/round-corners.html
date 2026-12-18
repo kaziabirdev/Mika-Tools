@@ -21,7 +21,7 @@
   <a class="skip-link" href="#app">Skip to tool</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html">⚡ Mika<span>Tools</span></a>
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#tools">All Tools</a>
@@ -32,9 +32,9 @@
   <main class="container">
     <div class="tool-hero">
       <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#tools">Image &amp; Graphics</a> / Round Corners</p>
-      <h1 data-en="🔵 Round Corners" data-bn="🔵 গোল কোণা">🔵 Round Corners</h1>
+      <h1><span class="tool-title-icon" aria-hidden="true" data-icon="rounded_corner"></span><span data-en="Round Corners" data-bn="গোল কোণা">Round Corners</span></h1>
       <p class="desc" data-en="Round image corners with a transparent background. Everything runs locally in your browser — your files and text are not uploaded." data-bn="স্বচ্ছ ব্যাকগ্রাউন্ডসহ ছবির কোণা গোল করুন। সবকিছু আপনার ব্রাউজারেই চলে — ফাইল বা লেখা আপলোড হয় না।">Round image corners with a transparent background. Everything runs locally in your browser — your files and text are not uploaded.</p>
-      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false">☆ Add to favorites</button></div>
+      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false"><span data-icon="star"></span><span>Add to favorites</span></button></div>
     </div>
     <section class="tool-card" id="app" data-tool="round-corners" aria-label="Round Corners tool"></section>
     <section class="prose" aria-label="About this tool">
@@ -58,21 +58,23 @@
     <section class="related" aria-label="Related tools">
       <h2 class="category-header">More Image &amp; Graphics</h2>
       <div class="grid">
-          <a class="card" href="../tools/image-resizer.html"><div class="icon" aria-hidden="true">🖼️</div><h3>Image Resizer</h3><p>Resize images to exact pixel dimensions, with aspect-ratio lock.</p></a>
-          <a class="card" href="../tools/image-compressor.html"><div class="icon" aria-hidden="true">📉</div><h3>Image Compressor</h3><p>Reduce JPG/WebP file size with a quality slider. Runs locally.</p></a>
-          <a class="card" href="../tools/image-cropper.html"><div class="icon" aria-hidden="true">✂️</div><h3>Image Cropper</h3><p>Crop images by dragging or entering exact coordinates.</p></a>
-          <a class="card" href="../tools/color-picker.html"><div class="icon" aria-hidden="true">🎨</div><h3>Color Picker</h3><p>Pick exact colors from any image — HEX, RGB and HSL.</p></a>
-          <a class="card" href="../tools/blur-image.html"><div class="icon" aria-hidden="true">🌫️</div><h3>Blur Image</h3><p>Blur a whole image or a selected region to hide sensitive info.</p></a>
-          <a class="card" href="../tools/image-filters.html"><div class="icon" aria-hidden="true">✨</div><h3>Image Filters</h3><p>Brightness, contrast, saturation, grayscale, sepia and more.</p></a>
+          <a class="card" href="../tools/image-resizer.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="aspect_ratio"></div><h3>Image Resizer</h3><p>Resize images to exact pixel dimensions, with aspect-ratio lock.</p></a>
+          <a class="card" href="../tools/image-compressor.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="compress"></div><h3>Image Compressor</h3><p>Reduce JPG/WebP file size with a quality slider. Runs locally.</p></a>
+          <a class="card" href="../tools/image-cropper.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="crop"></div><h3>Image Cropper</h3><p>Crop images by dragging or entering exact coordinates.</p></a>
+          <a class="card" href="../tools/color-picker.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="colorize"></div><h3>Color Picker</h3><p>Pick exact colors from any image — HEX, RGB and HSL.</p></a>
+          <a class="card" href="../tools/blur-image.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="blur_on"></div><h3>Blur Image</h3><p>Blur a whole image or a selected region to hide sensitive info.</p></a>
+          <a class="card" href="../tools/image-filters.html"><div class="icon" data-cat="Image &amp; Graphics" aria-hidden="true" data-icon="tune"></div><h3>Image Filters</h3><p>Brightness, contrast, saturation, grayscale, sepia and more.</p></a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-logo"><img src="../assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
       <p>© 2026 Mika Tools by Kazi Abir. Tools run in your browser; your data stays on your device.</p>
       <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../index.html#tools">All Tools</a></p>
     </div>
   </footer>
+  <script src="../assets/icons.js" defer></script>
   <script src="../assets/tools-data.js" defer></script>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/core.js" defer></script>

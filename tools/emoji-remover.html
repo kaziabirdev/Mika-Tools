@@ -21,7 +21,7 @@
   <a class="skip-link" href="#app">Skip to tool</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html">⚡ Mika<span>Tools</span></a>
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#tools">All Tools</a>
@@ -32,9 +32,9 @@
   <main class="container">
     <div class="tool-hero">
       <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#tools">Text Tools</a> / Emoji Remover</p>
-      <h1 data-en="🧹 Emoji Remover" data-bn="🧹 ইমোজি সরান">🧹 Emoji Remover</h1>
+      <h1><span class="tool-title-icon" aria-hidden="true" data-icon="mood_bad"></span><span data-en="Emoji Remover" data-bn="ইমোজি সরান">Emoji Remover</span></h1>
       <p class="desc" data-en="Strip emoji and pictographs from text. Everything runs locally in your browser — your files and text are not uploaded." data-bn="লেখা থেকে ইমোজি ও চিহ্ন সরিয়ে ফেলুন। সবকিছু আপনার ব্রাউজারেই চলে — ফাইল বা লেখা আপলোড হয় না।">Strip emoji and pictographs from text. Everything runs locally in your browser — your files and text are not uploaded.</p>
-      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false">☆ Add to favorites</button></div>
+      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false"><span data-icon="star"></span><span>Add to favorites</span></button></div>
     </div>
     <section class="tool-card" id="app" data-tool="emoji-remover" aria-label="Emoji Remover tool"></section>
     <section class="prose" aria-label="About this tool">
@@ -58,21 +58,23 @@
     <section class="related" aria-label="Related tools">
       <h2 class="category-header">More Text Tools</h2>
       <div class="grid">
-          <a class="card" href="../tools/word-counter.html"><div class="icon" aria-hidden="true">📝</div><h3>Word Counter</h3><p>Words, characters, sentences, reading time and top keywords.</p></a>
-          <a class="card" href="../tools/case-converter.html"><div class="icon" aria-hidden="true">🔠</div><h3>Case Converter</h3><p>UPPER, lower, Title, camelCase, snake_case and more.</p></a>
-          <a class="card" href="../tools/lorem-ipsum.html"><div class="icon" aria-hidden="true">📄</div><h3>Lorem Ipsum Generator</h3><p>Placeholder text by paragraphs, sentences or words.</p></a>
-          <a class="card" href="../tools/remove-duplicates.html"><div class="icon" aria-hidden="true">🗑️</div><h3>Remove Duplicates</h3><p>Clean duplicate lines from any list.</p></a>
-          <a class="card" href="../tools/handwriting-font-maker.html"><div class="icon" aria-hidden="true">✍️</div><h3>Handwriting Font Maker</h3><p>Render typed text in a handwriting-style font on paper. Download PNG.</p></a>
-          <a class="card" href="../tools/text-to-speech.html"><div class="icon" aria-hidden="true">🔊</div><h3>Text to Speech</h3><p>Listen to text read aloud with your device&#x27;s voices.</p></a>
+          <a class="card" href="../tools/word-counter.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="notes"></div><h3>Word Counter</h3><p>Words, characters, sentences, reading time and top keywords.</p></a>
+          <a class="card" href="../tools/case-converter.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="text_fields"></div><h3>Case Converter</h3><p>UPPER, lower, Title, camelCase, snake_case and more.</p></a>
+          <a class="card" href="../tools/lorem-ipsum.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="article"></div><h3>Lorem Ipsum Generator</h3><p>Placeholder text by paragraphs, sentences or words.</p></a>
+          <a class="card" href="../tools/remove-duplicates.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="playlist_remove"></div><h3>Remove Duplicates</h3><p>Clean duplicate lines from any list.</p></a>
+          <a class="card" href="../tools/handwriting-font-maker.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="draw"></div><h3>Handwriting Font Maker</h3><p>Render typed text in a handwriting-style font on paper. Download PNG.</p></a>
+          <a class="card" href="../tools/text-to-speech.html"><div class="icon" data-cat="Text Tools" aria-hidden="true" data-icon="record_voice_over"></div><h3>Text to Speech</h3><p>Listen to text read aloud with your device&#x27;s voices.</p></a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-logo"><img src="../assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
       <p>© 2026 Mika Tools by Kazi Abir. Tools run in your browser; your data stays on your device.</p>
       <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../index.html#tools">All Tools</a></p>
     </div>
   </footer>
+  <script src="../assets/icons.js" defer></script>
   <script src="../assets/tools-data.js" defer></script>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/core.js" defer></script>

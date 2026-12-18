@@ -29,7 +29,7 @@ for t in tools:
         continue
     related = [x for x in tools if x["category"] == t["category"] and x["slug"] != t["slug"]][:6]
     related_html = "\n".join(
-        f'          <a class="card" href="{esc(href(x, "../"))}"><div class="icon" aria-hidden="true">{esc(x["icon"])}</div>'
+        f'          <a class="card" href="{esc(href(x, "../"))}"><div class="icon" data-cat="{esc(x["category"])}" aria-hidden="true" data-icon="{esc(x["icon"])}"></div>'
         f'<h3>{esc(x["title"])}</h3><p>{esc(x["desc"])}</p></a>'
         for x in related)
     scripts = "\n".join(f'  <script src="../assets/{m}" defer></script>' for m in MODULES)
@@ -66,7 +66,7 @@ for t in tools:
   <a class="skip-link" href="#app">Skip to tool</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html">⚡ Mika<span>Tools</span></a>
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="../index.html">Home</a>
         <a href="../index.html#tools">All Tools</a>
@@ -77,9 +77,9 @@ for t in tools:
   <main class="container">
     <div class="tool-hero">
       <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#tools">{esc(t['category'])}</a> / {esc(t['title'])}</p>
-      <h1 data-en="{esc(t['icon'])} {esc(t['title'])}" data-bn="{esc(t['icon'])} {esc(t.get('bnTitle', t['title']))}">{esc(t['icon'])} {esc(t['title'])}</h1>
+      <h1><span class="tool-title-icon" aria-hidden="true" data-icon="{esc(t['icon'])}"></span><span data-en="{esc(t['title'])}" data-bn="{esc(t.get('bnTitle', t['title']))}">{esc(t['title'])}</span></h1>
       <p class="desc" data-en="{esc(t['desc'])} Everything runs locally in your browser — your files and text are not uploaded." data-bn="{esc(t.get('bnDesc', t['desc']))} সবকিছু আপনার ব্রাউজারেই চলে — ফাইল বা লেখা আপলোড হয় না।">{esc(t['desc'])} Everything runs locally in your browser — your files and text are not uploaded.</p>
-      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false">☆ Add to favorites</button></div>
+      <div class="toolbar"><button type="button" class="btn btn-ghost" id="fav-btn" aria-pressed="false"><span data-icon="star"></span><span>Add to favorites</span></button></div>
     </div>
     <section class="tool-card" id="app" data-tool="{esc(t['slug'])}" aria-label="{esc(t['title'])} tool"></section>
     <section class="prose" aria-label="About this tool">
@@ -109,10 +109,12 @@ for t in tools:
   </main>
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-logo"><img src="../assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
       <p>© 2026 Mika Tools by Kazi Abir. Tools run in your browser; your data stays on your device.</p>
       <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../index.html#tools">All Tools</a></p>
     </div>
   </footer>
+  <script src="../assets/icons.js" defer></script>
   <script src="../assets/tools-data.js" defer></script>
   <script src="../assets/i18n.js" defer></script>
   <script src="../assets/core.js" defer></script>

@@ -1,9 +1,9 @@
 /* Mika Tools service worker: cache app shell, runtime-cache tool pages. */
-const CACHE = 'mika-tools-v1';
+const CACHE = 'mika-tools-v2';
 const SHELL = [
   './', 'index.html', 'qrcode.html', 'password.html', 'privacy.html', 'terms.html', '404.html',
   'favicon.svg', 'manifest.webmanifest',
-  'assets/style.css', 'assets/core.js', 'assets/home.js', 'assets/tools-data.js',
+  'assets/style.css', 'assets/icons.js', 'assets/icons.svg', 'assets/logo.svg', 'assets/core.js', 'assets/home.js', 'assets/tools-data.js',
   'assets/tools-image.js', 'assets/tools-text.js', 'assets/tools-calc.js',
   'assets/tools-dev.js', 'assets/tools-extra.js', 'assets/i18n.js',
   'assets/icon-192.png', 'assets/icon-512.png'

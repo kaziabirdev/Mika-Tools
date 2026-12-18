@@ -3,7 +3,7 @@
   "category": "Trending Now",
   "desc": "Create custom QR codes with logos, colors and styles. Download PNG, JPG or SVG.",
   "href": "qrcode.html",
-  "icon": "📱",
+  "icon": "qr_code_2",
   "slug": "qr-generator",
   "title": "QR Generator",
   "bnTitle": "QR কোড জেনারেটর",
@@ -13,7 +13,7 @@
   "category": "Trending Now",
   "desc": "Cryptographically secure passwords generated locally in your browser.",
   "href": "password.html",
-  "icon": "🔒",
+  "icon": "password",
   "slug": "password-generator",
   "title": "Password Generator",
   "bnTitle": "পাসওয়ার্ড জেনারেটর",
@@ -22,7 +22,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Resize images to exact pixel dimensions, with aspect-ratio lock.",
-  "icon": "🖼️",
+  "icon": "aspect_ratio",
   "slug": "image-resizer",
   "title": "Image Resizer",
   "bnTitle": "ছবি রিসাইজার",
@@ -31,7 +31,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Reduce JPG/WebP file size with a quality slider. Runs locally.",
-  "icon": "📉",
+  "icon": "compress",
   "slug": "image-compressor",
   "title": "Image Compressor",
   "bnTitle": "ছবি কম্প্রেসর",
@@ -40,7 +40,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Crop images by dragging or entering exact coordinates.",
-  "icon": "✂️",
+  "icon": "crop",
   "slug": "image-cropper",
   "title": "Image Cropper",
   "bnTitle": "ছবি ক্রপার",
@@ -49,7 +49,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Pick exact colors from any image — HEX, RGB and HSL.",
-  "icon": "🎨",
+  "icon": "colorize",
   "slug": "color-picker",
   "title": "Color Picker",
   "bnTitle": "কালার পিকার",
@@ -58,7 +58,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Blur a whole image or a selected region to hide sensitive info.",
-  "icon": "🌫️",
+  "icon": "blur_on",
   "slug": "blur-image",
   "title": "Blur Image",
   "bnTitle": "ছবি ব্লার",
@@ -67,7 +67,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Brightness, contrast, saturation, grayscale, sepia and more.",
-  "icon": "✨",
+  "icon": "tune",
   "slug": "image-filters",
   "title": "Image Filters",
   "bnTitle": "ছবির ফিল্টার",
@@ -76,7 +76,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Add classic top and bottom text to any image.",
-  "icon": "🤣",
+  "icon": "sentiment_very_satisfied",
   "slug": "meme-generator",
   "title": "Meme Generator",
   "bnTitle": "মিম জেনারেটর",
@@ -85,7 +85,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Mirror an image horizontally, vertically, or both.",
-  "icon": "🔄",
+  "icon": "flip",
   "slug": "flip-image",
   "title": "Flip Image",
   "bnTitle": "ছবি ফ্লিপ",
@@ -94,7 +94,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Rotate by 90°, 180°, 270° or any custom angle.",
-  "icon": "🔃",
+  "icon": "rotate_right",
   "slug": "rotate-image",
   "title": "Rotate Image",
   "bnTitle": "ছবি ঘোরান",
@@ -103,7 +103,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Round image corners with a transparent background.",
-  "icon": "🔵",
+  "icon": "rounded_corner",
   "slug": "round-corners",
   "title": "Round Corners",
   "bnTitle": "গোল কোণা",
@@ -112,7 +112,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Decode a Base64 string or data URL back into an image.",
-  "icon": "📂",
+  "icon": "image",
   "slug": "base64-to-image",
   "title": "Base64 to Image",
   "bnTitle": "Base64 থেকে ছবি",
@@ -121,7 +121,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Convert an image into a Base64 data URL for embedding.",
-  "icon": "📄",
+  "icon": "code",
   "slug": "image-to-base64",
   "title": "Image to Base64",
   "bnTitle": "ছবি থেকে Base64",
@@ -130,7 +130,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Convert SVG files or code into PNG images at any scale.",
-  "icon": "🧩",
+  "icon": "polyline",
   "slug": "svg-to-png",
   "title": "SVG to PNG",
   "bnTitle": "SVG থেকে PNG",
@@ -139,7 +139,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Make website favicons: ICO plus 16/32/48 px PNGs.",
-  "icon": "🌐",
+  "icon": "public",
   "slug": "favicon-maker",
   "title": "Favicon Maker (ICO/PNG)",
   "bnTitle": "ফেভিকন মেকার (ICO/PNG)",
@@ -148,7 +148,7 @@
  {
   "category": "Image & Graphics",
   "desc": "Add a text watermark — position, opacity, rotation or tiled.",
-  "icon": "©️",
+  "icon": "copyright",
   "slug": "watermark-maker",
   "title": "Watermark Maker",
   "bnTitle": "ওয়াটারমার্ক মেকার",
@@ -157,7 +157,7 @@
  {
   "slug": "image-format-converter",
   "title": "Image Format Converter",
-  "icon": "🔁",
+  "icon": "transform",
   "category": "Image & Graphics",
   "desc": "Convert images between PNG, JPG and WebP with quality control.",
   "bnTitle": "ছবির ফরম্যাট কনভার্টার",
@@ -166,7 +166,7 @@
  {
   "slug": "color-palette-extractor",
   "title": "Color Palette Extractor",
-  "icon": "🎨",
+  "icon": "palette",
   "category": "Image & Graphics",
   "desc": "Extract the dominant color palette from any image.",
   "bnTitle": "কালার প্যালেট এক্সট্র্যাক্টর",
@@ -175,7 +175,7 @@
  {
   "category": "Text Tools",
   "desc": "Words, characters, sentences, reading time and top keywords.",
-  "icon": "📝",
+  "icon": "notes",
   "slug": "word-counter",
   "title": "Word Counter",
   "bnTitle": "শব্দ গণনাকারী",
@@ -184,7 +184,7 @@
  {
   "category": "Text Tools",
   "desc": "UPPER, lower, Title, camelCase, snake_case and more.",
-  "icon": "🔠",
+  "icon": "text_fields",
   "slug": "case-converter",
   "title": "Case Converter",
   "bnTitle": "কেস কনভার্টার",
@@ -193,7 +193,7 @@
  {
   "category": "Text Tools",
   "desc": "Placeholder text by paragraphs, sentences or words.",
-  "icon": "📄",
+  "icon": "article",
   "slug": "lorem-ipsum",
   "title": "Lorem Ipsum Generator",
   "bnTitle": "Lorem Ipsum জেনারেটর",
@@ -202,7 +202,7 @@
  {
   "category": "Text Tools",
   "desc": "Clean duplicate lines from any list.",
-  "icon": "🗑️",
+  "icon": "playlist_remove",
   "slug": "remove-duplicates",
   "title": "Remove Duplicates",
   "bnTitle": "ডুপ্লিকেট সরান",
@@ -211,7 +211,7 @@
  {
   "category": "Text Tools",
   "desc": "Render typed text in a handwriting-style font on paper. Download PNG.",
-  "icon": "✍️",
+  "icon": "draw",
   "slug": "handwriting-font-maker",
   "title": "Handwriting Font Maker",
   "bnTitle": "হাতের লেখার ফন্ট মেকার",
@@ -220,7 +220,7 @@
  {
   "category": "Text Tools",
   "desc": "Listen to text read aloud with your device's voices.",
-  "icon": "🔊",
+  "icon": "record_voice_over",
   "slug": "text-to-speech",
   "title": "Text to Speech",
   "bnTitle": "লেখা থেকে কণ্ঠ",
@@ -229,7 +229,7 @@
  {
   "category": "Text Tools",
   "desc": "Reverse text by characters, words or lines.",
-  "icon": "◀️",
+  "icon": "format_textdirection_r_to_l",
   "slug": "reverse-text",
   "title": "Reverse Text",
   "bnTitle": "লেখা উল্টান",
@@ -238,7 +238,7 @@
  {
   "category": "Text Tools",
   "desc": "Flip Latin text upside down with Unicode characters.",
-  "icon": "🙃",
+  "icon": "screen_rotation",
   "slug": "upside-down",
   "title": "Upside Down Text",
   "bnTitle": "উল্টো লেখা",
@@ -247,7 +247,7 @@
  {
   "category": "Text Tools",
   "desc": "Repeat any text up to 10,000 times.",
-  "icon": "🔁",
+  "icon": "repeat",
   "slug": "text-repeater",
   "title": "Text Repeater",
   "bnTitle": "লেখা রিপিটার",
@@ -256,7 +256,7 @@
  {
   "category": "Text Tools",
   "desc": "Strip emoji and pictographs from text.",
-  "icon": "🧹",
+  "icon": "mood_bad",
   "slug": "emoji-remover",
   "title": "Emoji Remover",
   "bnTitle": "ইমোজি সরান",
@@ -265,7 +265,7 @@
  {
   "category": "Text Tools",
   "desc": "Unicode text styles for social media bios and posts.",
-  "icon": "✨",
+  "icon": "style",
   "slug": "fancy-fonts",
   "title": "Fancy Fonts",
   "bnTitle": "ফ্যান্সি ফন্ট",
@@ -274,7 +274,7 @@
  {
   "category": "Calculators",
   "desc": "Exact age, total days lived and next birthday countdown.",
-  "icon": "📅",
+  "icon": "cake",
   "slug": "age-calculator",
   "title": "Age Calculator",
   "bnTitle": "বয়স ক্যালকুলেটর",
@@ -283,7 +283,7 @@
  {
   "category": "Calculators",
   "desc": "Percent of, percentage change, increase and decrease.",
-  "icon": "%",
+  "icon": "percent",
   "slug": "percentage-calculator",
   "title": "Percentage Calculator",
   "bnTitle": "শতাংশ ক্যালকুলেটর",
@@ -292,7 +292,7 @@
  {
   "category": "Calculators",
   "desc": "Body Mass Index with category and healthy weight range.",
-  "icon": "⚖️",
+  "icon": "monitor_weight",
   "slug": "bmi-calculator",
   "title": "BMI Calculator",
   "bnTitle": "BMI ক্যালকুলেটর",
@@ -301,7 +301,7 @@
  {
   "category": "Calculators",
   "desc": "Monthly EMI, total interest and yearly breakdown.",
-  "icon": "💸",
+  "icon": "payments",
   "slug": "loan-emi-calculator",
   "title": "Loan / EMI Calculator",
   "bnTitle": "ঋণ / EMI ক্যালকুলেটর",
@@ -310,7 +310,7 @@
  {
   "category": "Calculators",
   "desc": "Add or remove GST/VAT from any amount.",
-  "icon": "🧾",
+  "icon": "receipt_long",
   "slug": "gst-vat-calculator",
   "title": "GST / VAT Calculator",
   "bnTitle": "GST / VAT ক্যালকুলেটর",
@@ -319,7 +319,7 @@
  {
   "category": "Calculators",
   "desc": "Sale price after discounts and tax — and what you save.",
-  "icon": "🏷️",
+  "icon": "sell",
   "slug": "discount-calculator",
   "title": "Discount Calculator",
   "bnTitle": "ডিসকাউন্ট ক্যালকুলেটর",
@@ -328,7 +328,7 @@
  {
   "category": "Calculators",
   "desc": "A deterministic fun compatibility score. Just for fun!",
-  "icon": "❤️",
+  "icon": "favorite",
   "slug": "love-calculator",
   "title": "Love Calculator",
   "bnTitle": "লাভ ক্যালকুলেটর",
@@ -337,7 +337,7 @@
  {
   "category": "Calculators",
   "desc": "Days between dates, plus add or subtract days.",
-  "icon": "🗓️",
+  "icon": "date_range",
   "slug": "days-counter",
   "title": "Days Counter",
   "bnTitle": "দিন গণনাকারী",
@@ -346,7 +346,7 @@
  {
   "category": "Calculators",
   "desc": "Add, subtract and convert hours, minutes and seconds.",
-  "icon": "⏰",
+  "icon": "schedule",
   "slug": "time-calculator",
   "title": "Time Calculator",
   "bnTitle": "সময় ক্যালকুলেটর",
@@ -355,7 +355,7 @@
  {
   "slug": "unit-converter",
   "title": "Unit Converter",
-  "icon": "📐",
+  "icon": "straighten",
   "category": "Calculators",
   "desc": "Convert length, weight, temperature, area, volume, speed, data and time.",
   "bnTitle": "একক কনভার্টার",
@@ -364,7 +364,7 @@
  {
   "category": "Developer Tools",
   "desc": "Encode text to HTML entities and decode it back.",
-  "icon": "HTML",
+  "icon": "code",
   "slug": "html-encoder",
   "title": "HTML Encoder / Decoder",
   "bnTitle": "HTML এনকোডার / ডিকোডার",
@@ -373,7 +373,7 @@
  {
   "category": "Developer Tools",
   "desc": "Percent-encode or decode URLs and query strings.",
-  "icon": "🔗",
+  "icon": "link",
   "slug": "url-encoder",
   "title": "URL Encoder / Decoder",
   "bnTitle": "URL এনকোডার / ডিকোডার",
@@ -382,7 +382,7 @@
  {
   "category": "Developer Tools",
   "desc": "Format, minify and validate JSON with clear errors.",
-  "icon": "{}",
+  "icon": "data_object",
   "slug": "json-formatter",
   "title": "JSON Formatter",
   "bnTitle": "JSON ফরম্যাটার",
@@ -391,7 +391,7 @@
  {
   "category": "Developer Tools",
   "desc": "Minify CSS with the csso engine. See exact size saved.",
-  "icon": "🎨",
+  "icon": "css",
   "slug": "css-minifier",
   "title": "CSS Minifier",
   "bnTitle": "CSS মিনিফায়ার",
@@ -400,7 +400,7 @@
  {
   "category": "Developer Tools",
   "desc": "Minify JavaScript with the Terser engine. See exact size saved.",
-  "icon": "📜",
+  "icon": "javascript",
   "slug": "js-minifier",
   "title": "JS Minifier",
   "bnTitle": "JS মিনিফায়ার",
@@ -409,7 +409,7 @@
  {
   "category": "Developer Tools",
   "desc": "Minify HTML with html-minifier-terser, preserving pre/script content.",
-  "icon": "🌐",
+  "icon": "html",
   "slug": "html-minifier",
   "title": "HTML Minifier",
   "bnTitle": "HTML মিনিফায়ার",
@@ -418,7 +418,7 @@
  {
   "category": "Developer Tools",
   "desc": "Convert Markdown to sanitized HTML (marked + DOMPurify) with live preview.",
-  "icon": "📝",
+  "icon": "markdown",
   "slug": "markdown-to-html",
   "title": "Markdown to HTML",
   "bnTitle": "Markdown থেকে HTML",
@@ -427,7 +427,7 @@
  {
   "category": "Developer Tools",
   "desc": "SEO, Open Graph and Twitter meta tags, ready to paste.",
-  "icon": "🏷️",
+  "icon": "label",
   "slug": "meta-tag-generator",
   "title": "Meta Tag Generator",
   "bnTitle": "মেটা ট্যাগ জেনারেটর",
@@ -436,7 +436,7 @@
  {
   "category": "Developer Tools",
   "desc": "Build a valid robots.txt with allow/disallow rules.",
-  "icon": "🤖",
+  "icon": "smart_toy",
   "slug": "robots-txt-generator",
   "title": "Robots.txt Generator",
   "bnTitle": "Robots.txt জেনারেটর",
@@ -445,7 +445,7 @@
  {
   "slug": "hash-generator",
   "title": "Hash Generator",
-  "icon": "#️⃣",
+  "icon": "tag",
   "category": "Developer Tools",
   "desc": "SHA-1, SHA-256, SHA-384 and SHA-512 hashes for text or files.",
   "bnTitle": "হ্যাশ জেনারেটর",
@@ -454,7 +454,7 @@
  {
   "slug": "uuid-generator",
   "title": "UUID Generator",
-  "icon": "🆔",
+  "icon": "fingerprint",
   "category": "Developer Tools",
   "desc": "Generate random UUID v4 identifiers, one or in bulk.",
   "bnTitle": "UUID জেনারেটর",
@@ -463,7 +463,7 @@
  {
   "slug": "base64-text",
   "title": "Base64 Text Encoder / Decoder",
-  "icon": "🔤",
+  "icon": "abc",
   "category": "Developer Tools",
   "desc": "UTF-8 safe Base64 encoding and decoding for text.",
   "bnTitle": "Base64 লেখা এনকোডার / ডিকোডার",
@@ -472,7 +472,7 @@
  {
   "slug": "text-diff-checker",
   "title": "Text Diff Checker",
-  "icon": "🔍",
+  "icon": "difference",
   "category": "Developer Tools",
   "desc": "Compare two texts line by line and see what changed.",
   "bnTitle": "লেখার পার্থক্য যাচাই",
@@ -481,7 +481,7 @@
  {
   "slug": "slug-generator",
   "title": "Slug Generator",
-  "icon": "🔗",
+  "icon": "alt_route",
   "category": "Developer Tools",
   "desc": "Turn titles into clean, URL-friendly slugs.",
   "bnTitle": "স্লাগ জেনারেটর",
@@ -490,7 +490,7 @@
  {
   "slug": "css-gradient-generator",
   "title": "CSS Gradient Generator",
-  "icon": "🌈",
+  "icon": "gradient",
   "category": "Developer Tools",
   "desc": "Design linear and radial gradients and copy the CSS.",
   "bnTitle": "CSS গ্রেডিয়েন্ট জেনারেটর",

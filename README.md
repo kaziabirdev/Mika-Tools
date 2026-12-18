@@ -92,3 +92,8 @@ Shared code lives in `assets/` (`core.js` helpers + registry, `style.css`, `i18n
 ## Privacy
 
 Processing is client-side. See [privacy.html](https://kaziabirdev.github.io/Mika-Tools/privacy.html) for the labelled CDN-library exception.
+
+## Credits
+
+- Icons: [Google Material Symbols](https://fonts.google.com/icons) (rounded), Copyright Google LLC, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Icon paths are self-hosted in `assets/icons.js` / `assets/icons.svg`; no request is made to Google at runtime.
+- Mika Tools logo (`assets/logo.svg`) is an original design for this project.
