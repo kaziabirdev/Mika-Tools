@@ -1,0 +1,594 @@
+[
+  {
+    "slug": "case-converter",
+    "name": "Case Converter",
+    "categoryId": "text",
+    "shortDescription": "Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case and more.",
+    "keywords": [
+      "case",
+      "uppercase",
+      "lowercase",
+      "title",
+      "camel",
+      "snake",
+      "kebab"
+    ],
+    "featured": true,
+    "icon": "CaseSensitive",
+    "howToSteps": [
+      "Paste or type your text in the input box.",
+      "Pick a case style \u2014 the result updates live.",
+      "Copy the converted text with one click."
+    ],
+    "faqs": [
+      {
+        "q": "Is my text uploaded anywhere?",
+        "a": "No. Conversion happens entirely in your browser; nothing is sent to a server."
+      },
+      {
+        "q": "Does it handle non-English text?",
+        "a": "Yes, Unicode letters are preserved; camel/snake/kebab splitting works on word boundaries."
+      }
+    ]
+  },
+  {
+    "slug": "word-counter",
+    "name": "Word Counter",
+    "categoryId": "text",
+    "shortDescription": "Count words, characters, sentences and reading time with keyword density and social limits.",
+    "keywords": [
+      "word count",
+      "character count",
+      "reading time",
+      "keyword density"
+    ],
+    "featured": true,
+    "icon": "WholeWord",
+    "howToSteps": [
+      "Paste or type your text.",
+      "Watch counts, reading time and keyword density update live.",
+      "Check social media character limits before posting."
+    ],
+    "faqs": [
+      {
+        "q": "How is reading time estimated?",
+        "a": "At roughly 200 words per minute for reading and 130 for speaking."
+      },
+      {
+        "q": "Is there a text length limit?",
+        "a": "No practical limit \u2014 counting runs locally and stays fast for large documents."
+      }
+    ]
+  },
+  {
+    "slug": "diff-checker",
+    "name": "Diff Checker",
+    "categoryId": "text",
+    "shortDescription": "Compare two texts side by side or unified, with additions and removals highlighted.",
+    "keywords": [
+      "diff",
+      "compare",
+      "text difference",
+      "code compare"
+    ],
+    "featured": false,
+    "icon": "GitCompareArrows",
+    "howToSteps": [
+      "Paste the original text on the left and the changed text on the right.",
+      "Choose side-by-side or unified view.",
+      "Review highlighted additions and removals."
+    ],
+    "faqs": [
+      {
+        "q": "Can I compare code?",
+        "a": "Yes \u2014 line and word level highlighting works well for code and prose alike."
+      },
+      {
+        "q": "Are my texts stored?",
+        "a": "No, comparison is computed locally and discarded when you leave."
+      }
+    ]
+  },
+  {
+    "slug": "whitespace-cleaner",
+    "name": "Whitespace Cleaner",
+    "categoryId": "text",
+    "shortDescription": "Remove extra spaces, blank lines and duplicate lines; trim and sort lines.",
+    "keywords": [
+      "whitespace",
+      "trim",
+      "remove duplicate lines",
+      "sort lines",
+      "clean text"
+    ],
+    "featured": false,
+    "icon": "Eraser",
+    "howToSteps": [
+      "Paste your messy text.",
+      "Toggle the cleanup options you need.",
+      "Copy the cleaned result."
+    ],
+    "faqs": [
+      {
+        "q": "Will it change my wording?",
+        "a": "No \u2014 only spacing, blank lines, duplicates and line order are affected, per your toggles."
+      },
+      {
+        "q": "Can I undo?",
+        "a": "Use Clear/Reset and paste again; your original stays in the input until you replace it."
+      }
+    ]
+  },
+  {
+    "slug": "image-compressor",
+    "name": "Image Compressor",
+    "categoryId": "image",
+    "shortDescription": "Compress images by quality or to an exact target size in KB, with before/after preview.",
+    "keywords": [
+      "compress image",
+      "reduce size",
+      "kb",
+      "target size",
+      "jpeg",
+      "webp"
+    ],
+    "featured": true,
+    "icon": "Shrink",
+    "howToSteps": [
+      "Drop an image or click to browse.",
+      "Choose a quality level or an exact target size in KB.",
+      "Compare before/after and download the result."
+    ],
+    "faqs": [
+      {
+        "q": "Are images uploaded?",
+        "a": "Never. Compression uses the Canvas API on your device."
+      },
+      {
+        "q": "Can it hit an exact KB size?",
+        "a": "It binary-searches quality (and scales down if needed) to land at or under your target."
+      }
+    ]
+  },
+  {
+    "slug": "image-resizer-cropper",
+    "name": "Image Resizer & Cropper",
+    "categoryId": "image",
+    "shortDescription": "Resize by exact dimensions or crop with preset aspect ratios, export PNG/JPG/WebP.",
+    "keywords": [
+      "resize",
+      "crop",
+      "aspect ratio",
+      "dimensions"
+    ],
+    "featured": true,
+    "icon": "Crop",
+    "howToSteps": [
+      "Drop an image to load it.",
+      "Set exact width/height or drag a crop box with a preset ratio.",
+      "Export as PNG, JPG or WebP."
+    ],
+    "faqs": [
+      {
+        "q": "Does resizing keep quality?",
+        "a": "Downscaling uses high-quality canvas smoothing; upscaling cannot invent detail."
+      },
+      {
+        "q": "Which formats are supported?",
+        "a": "PNG, JPEG and WebP input and output, subject to browser support."
+      }
+    ]
+  },
+  {
+    "slug": "image-filters-censor",
+    "name": "Image Filters & Censor",
+    "categoryId": "image",
+    "shortDescription": "Apply grayscale, sepia, vintage grain and blur \u2014 plus brush/box redaction to censor areas.",
+    "keywords": [
+      "filters",
+      "grayscale",
+      "sepia",
+      "blur",
+      "censor",
+      "redact",
+      "pixelate"
+    ],
+    "featured": false,
+    "icon": "Wand2",
+    "howToSteps": [
+      "Drop an image to load it.",
+      "Adjust filters, or paint/box-select areas to blur or pixelate.",
+      "Download the edited PNG or JPG."
+    ],
+    "faqs": [
+      {
+        "q": "Is redaction permanent?",
+        "a": "Yes \u2014 censored pixels are destroyed in the exported file, not just covered."
+      },
+      {
+        "q": "Can I undo a brush stroke?",
+        "a": "Yes, undo steps back through your edits."
+      }
+    ]
+  },
+  {
+    "slug": "image-format-converter",
+    "name": "Image Format Converter",
+    "categoryId": "image",
+    "shortDescription": "Batch convert images between PNG, JPEG and WebP; download singly or as ZIP.",
+    "keywords": [
+      "convert",
+      "png",
+      "jpeg",
+      "webp",
+      "batch",
+      "zip"
+    ],
+    "featured": false,
+    "icon": "Repeat",
+    "howToSteps": [
+      "Drop multiple images.",
+      "Pick the target format and quality.",
+      "Download each file or all of them as one ZIP."
+    ],
+    "faqs": [
+      {
+        "q": "Is there a file count limit?",
+        "a": "No fixed limit; very large batches are bounded by your device memory."
+      },
+      {
+        "q": "Does JPEG conversion lose transparency?",
+        "a": "JPEG has no alpha channel, so transparent areas become white."
+      }
+    ]
+  },
+  {
+    "slug": "pdf-merger",
+    "name": "PDF Merger",
+    "categoryId": "pdf",
+    "shortDescription": "Merge multiple PDFs into one, with drag reordering and page counts.",
+    "keywords": [
+      "merge pdf",
+      "combine pdf"
+    ],
+    "featured": true,
+    "icon": "Files",
+    "howToSteps": [
+      "Drop two or more PDF files.",
+      "Reorder or remove files; check page counts.",
+      "Merge and download a single PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Are PDFs uploaded to a server?",
+        "a": "No \u2014 merging uses pdf-lib entirely in your browser."
+      },
+      {
+        "q": "Can I merge password-protected PDFs?",
+        "a": "Encrypted PDFs cannot be opened without their password and will show an error."
+      }
+    ]
+  },
+  {
+    "slug": "pdf-splitter",
+    "name": "PDF Splitter",
+    "categoryId": "pdf",
+    "shortDescription": "Extract page ranges like 1-3, 5, 7-9 or split every page into its own PDF.",
+    "keywords": [
+      "split pdf",
+      "extract pages",
+      "page range"
+    ],
+    "featured": false,
+    "icon": "Scissors",
+    "howToSteps": [
+      "Drop a PDF to see its page count.",
+      "Enter ranges such as 1-3, 5, 7-9, or split every page.",
+      "Download the result as PDF or ZIP."
+    ],
+    "faqs": [
+      {
+        "q": "What range syntax is supported?",
+        "a": "Single pages and ranges separated by commas, e.g. 1-3, 5, 7-9."
+      },
+      {
+        "q": "Does splitting reduce quality?",
+        "a": "No \u2014 pages are copied losslessly."
+      }
+    ]
+  },
+  {
+    "slug": "images-to-pdf",
+    "name": "Images to PDF",
+    "categoryId": "pdf",
+    "shortDescription": "Combine JPG/PNG/WebP images into one PDF with A4, Letter or fit-to-image pages.",
+    "keywords": [
+      "images to pdf",
+      "jpg to pdf",
+      "photo pdf"
+    ],
+    "featured": false,
+    "icon": "FileImage",
+    "howToSteps": [
+      "Drop your images and reorder them.",
+      "Choose page size, orientation and margins.",
+      "Build and download the PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Which image types work?",
+        "a": "JPG, PNG and WebP (WebP is re-encoded locally for PDF embedding)."
+      },
+      {
+        "q": "Can each image fill its page?",
+        "a": "Yes \u2014 choose Fit to Image, or A4/Letter with margins."
+      }
+    ]
+  },
+  {
+    "slug": "code-to-image",
+    "name": "Code to Image",
+    "categoryId": "social",
+    "shortDescription": "Turn code snippets into polished shareable PNGs with gradient backgrounds and window chrome.",
+    "keywords": [
+      "code screenshot",
+      "snippet image",
+      "share code"
+    ],
+    "featured": true,
+    "icon": "Code",
+    "howToSteps": [
+      "Paste your code and set a title.",
+      "Pick a gradient, theme, padding and font size.",
+      "Download a high-DPI PNG."
+    ],
+    "faqs": [
+      {
+        "q": "Is syntax highlighting included?",
+        "a": "A lightweight built-in highlighter colors keywords, strings, numbers and comments."
+      },
+      {
+        "q": "What resolution is the export?",
+        "a": "Exports render at 2x for crisp retina-quality images."
+      }
+    ]
+  },
+  {
+    "slug": "chat-mockup-generator",
+    "name": "Chat Mockup Generator",
+    "categoryId": "social",
+    "shortDescription": "Create WhatsApp and iMessage style chat mockups with editable messages, export PNG.",
+    "keywords": [
+      "chat mockup",
+      "whatsapp",
+      "imessage",
+      "dm generator"
+    ],
+    "featured": false,
+    "icon": "MessagesSquare",
+    "howToSteps": [
+      "Choose WhatsApp or iMessage style and set the contact.",
+      "Add, edit or delete sent and received messages.",
+      "Download a clean PNG with no watermark."
+    ],
+    "faqs": [
+      {
+        "q": "Is there a watermark?",
+        "a": "No \u2014 exports are clean."
+      },
+      {
+        "q": "Can I set timestamps and read ticks?",
+        "a": "Yes, each message has a time and sent messages can show read ticks."
+      }
+    ]
+  },
+  {
+    "slug": "json-formatter",
+    "name": "JSON Formatter",
+    "categoryId": "developer",
+    "shortDescription": "Format, minify and validate JSON with clear error positions and structure stats.",
+    "keywords": [
+      "json",
+      "format",
+      "validate",
+      "minify",
+      "beautify"
+    ],
+    "featured": true,
+    "icon": "Braces",
+    "howToSteps": [
+      "Paste your JSON.",
+      "Format with 2 or 4 spaces, or minify it.",
+      "Fix errors using the line/column message, then copy or download."
+    ],
+    "faqs": [
+      {
+        "q": "What if my JSON is invalid?",
+        "a": "You get the exact error message with line and column where parsing failed."
+      },
+      {
+        "q": "Is data sent anywhere?",
+        "a": "No \u2014 parsing uses the browser's native JSON engine locally."
+      }
+    ]
+  },
+  {
+    "slug": "base64-url-tool",
+    "name": "Base64 & URL Tool",
+    "categoryId": "developer",
+    "shortDescription": "Two-way Base64 (UTF-8 safe, plus file to Data URI) and URL encode/decode.",
+    "keywords": [
+      "base64",
+      "url encode",
+      "decode",
+      "data uri"
+    ],
+    "featured": false,
+    "icon": "Binary",
+    "howToSteps": [
+      "Pick Base64 or URL mode and direction.",
+      "Type or paste input, or drop a file for a Data URI.",
+      "Copy the converted output."
+    ],
+    "faqs": [
+      {
+        "q": "Does Base64 handle emoji and accents?",
+        "a": "Yes \u2014 text is encoded as UTF-8 before Base64 conversion."
+      },
+      {
+        "q": "How large a file can I convert?",
+        "a": "Bounded by device memory; a warning appears for very large files."
+      }
+    ]
+  },
+  {
+    "slug": "jwt-decoder",
+    "name": "JWT Decoder",
+    "categoryId": "developer",
+    "shortDescription": "Decode JWT header and payload locally with readable iat/exp times and expiry status.",
+    "keywords": [
+      "jwt",
+      "token",
+      "decode",
+      "exp",
+      "iat"
+    ],
+    "featured": false,
+    "icon": "KeyRound",
+    "howToSteps": [
+      "Paste a JWT (header.payload.signature).",
+      "Read the decoded header and payload JSON.",
+      "Check issued/expiry times and status."
+    ],
+    "faqs": [
+      {
+        "q": "Does this verify the signature?",
+        "a": "No \u2014 signature verification needs the issuer's secret/key and happens server-side. This tool only decodes."
+      },
+      {
+        "q": "Is my token sent anywhere?",
+        "a": "No. Decoding is local; still, treat real tokens as secrets."
+      }
+    ]
+  },
+  {
+    "slug": "css-generator",
+    "name": "CSS Generator",
+    "categoryId": "developer",
+    "shortDescription": "Build linear/radial gradients and box-shadows visually, copy production CSS.",
+    "keywords": [
+      "css",
+      "gradient",
+      "box shadow",
+      "generator"
+    ],
+    "featured": false,
+    "icon": "Paintbrush",
+    "howToSteps": [
+      "Choose Gradient or Box-Shadow mode.",
+      "Adjust colors, stops, angle or shadow values with live preview.",
+      "Copy the generated CSS."
+    ],
+    "faqs": [
+      {
+        "q": "Can I add more color stops?",
+        "a": "Yes \u2014 add, remove and reposition stops; the CSS updates live."
+      },
+      {
+        "q": "Does the output work in all browsers?",
+        "a": "Standard CSS gradients and box-shadow are supported by every modern browser."
+      }
+    ]
+  },
+  {
+    "slug": "qr-generator",
+    "name": "QR Code Generator",
+    "categoryId": "security",
+    "shortDescription": "Custom QR codes for URLs, text and Wi-Fi with colors, size and PNG/SVG download.",
+    "keywords": [
+      "qr code",
+      "wifi qr",
+      "url qr",
+      "svg"
+    ],
+    "featured": true,
+    "icon": "QrCode",
+    "howToSteps": [
+      "Choose URL, text or Wi-Fi and enter the content.",
+      "Customize colors, size and error correction.",
+      "Download PNG or SVG."
+    ],
+    "faqs": [
+      {
+        "q": "Do QR codes expire?",
+        "a": "No \u2014 the content is encoded directly in the code; it works forever."
+      },
+      {
+        "q": "What error correction should I pick?",
+        "a": "M is a good default; Q/H survive more damage or logos but look denser."
+      }
+    ]
+  },
+  {
+    "slug": "color-palette-tool",
+    "name": "Color & Palette Tool",
+    "categoryId": "security",
+    "shortDescription": "HEX/RGB/HSL converter, WCAG contrast checker and shade/tint/complementary palettes.",
+    "keywords": [
+      "color",
+      "hex",
+      "rgb",
+      "hsl",
+      "contrast",
+      "wcag",
+      "palette"
+    ],
+    "featured": false,
+    "icon": "Palette",
+    "howToSteps": [
+      "Pick or type a color in any format.",
+      "Check contrast against a background color.",
+      "Copy shades, tints and complementary colors."
+    ],
+    "faqs": [
+      {
+        "q": "What contrast ratio do I need?",
+        "a": "WCAG AA needs 4.5:1 for normal text and 3:1 for large text; AAA needs 7:1."
+      },
+      {
+        "q": "Can I copy values quickly?",
+        "a": "Click any swatch or value to copy it."
+      }
+    ]
+  },
+  {
+    "slug": "password-hash-generator",
+    "name": "Password & Hash Generator",
+    "categoryId": "security",
+    "shortDescription": "Crypto-secure passwords and passphrases plus SHA-1/256/512 text and file hashes.",
+    "keywords": [
+      "password generator",
+      "passphrase",
+      "sha256",
+      "hash",
+      "security"
+    ],
+    "featured": true,
+    "icon": "Lock",
+    "howToSteps": [
+      "Generate a password or passphrase with your options.",
+      "Or hash text/files with SHA-1, SHA-256 or SHA-512.",
+      "Copy the result \u2014 nothing leaves your browser."
+    ],
+    "faqs": [
+      {
+        "q": "How random are the passwords?",
+        "a": "They use crypto.getRandomValues, the browser's cryptographically secure RNG."
+      },
+      {
+        "q": "Can I hash a file?",
+        "a": "Yes \u2014 drop a file and its SHA hashes are computed locally via Web Crypto."
+      }
+    ]
+  }
+]

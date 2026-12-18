@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+tests/downloads/
+tests/e2e-results.json
+tests/screenshots/

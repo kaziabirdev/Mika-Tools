@@ -1,0 +1,10 @@
+{
+  "name": "Mika Tools",
+  "short_name": "Mika Tools",
+  "description": "Free all-in-one online tools that run 100% in your browser.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#6d28d9",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

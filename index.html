@@ -1,113 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mika Tools — 55 Free Browser Utilities | Image, Text, Calculator & Developer Tools</title>
-  <meta name="description" content="55 free tools that run entirely in your browser: QR generator, password generator, image tools, text tools, calculators and developer utilities. No installation, no uploads, private by design.">
-  <link rel="canonical" href="https://kaziabirdev.github.io/Mika-Tools/">
-  <meta property="og:title" content="Mika Tools — 55 Free Browser Utilities">
-  <meta property="og:description" content="Image, text, calculator and developer tools that run locally in your browser. No uploads, no sign-up.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kaziabirdev.github.io/Mika-Tools/">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#07070c">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#tools">Skip to tools</a>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.svg" alt="" width="34" height="34"> Mika<span>Tools</span></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#tools">All Tools</a>
-        <a href="qrcode.html">QR Generator</a>
-        <a href="password.html">Password Generator</a>
-        <a class="bmc-btn" href="https://buymeacoffee.com/mika_ai" target="_blank" rel="noopener">Buy me a coffee</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <h1>All your everyday tools,<br><span class="grad">private by design.</span></h1>
-      <p>Your files never leave your device. Unlike upload-based tool sites, Mika Tools runs 100% in your browser — no account, no ads, no CAPTCHA, no file limits, and it works offline.</p>
-      <div class="badges" aria-label="Highlights">
-        <span class="badge"><span data-icon="lock"></span>100% client-side</span>
-        <span class="badge"><span data-icon="smartphone"></span>Works on mobile</span>
-        <span class="badge"><span data-icon="bolt"></span>No sign-up</span>
-        <span class="badge"><span data-icon="wifi_off"></span>Offline-ready (PWA)</span>
-      </div>
-      <div class="search-wrap">
-        <label class="skip-link" for="search">Search tools</label>
-        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
-        <input class="search-input" type="search" id="search" placeholder="Search tools… (try: QR, password, crop, BMI)  —  press / to focus" autocomplete="off">
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter tools by category"></div>
-      <p class="status" id="result-count" aria-live="polite"></p>
-    </section>
-
-    <section class="section" aria-label="Tool categories">
-      <h2 class="category-header">Tool Categories</h2>
-      <div class="grid" id="category-grid"></div>
-    </section>
-    <section class="section" aria-label="Featured tools">
-      <h2 class="category-header"><span data-icon="star-fill"></span> Featured</h2>
-      <div class="grid" id="featured-grid"></div>
-    </section>
-    <section class="section" id="tools" aria-label="Tool library">
-      <div id="library"></div>
-      <div class="no-results" id="no-results">
-        <p aria-hidden="true"><span data-icon="search"></span></p>
-        <p>No tools match your search. Try a shorter word, or clear the category filter.</p>
-      </div>
-      <noscript>
-        <p class="note">Mika Tools needs JavaScript — every tool runs locally in your browser. Popular tools:
-        <a href="qrcode.html">QR Generator</a> · <a href="password.html">Password Generator</a></p>
-      </noscript>
-    </section>
-
-    <section class="section" aria-label="Why Mika Tools">
-      <h2 class="category-header">Why Mika Tools?</h2>
-      <div class="grid">
-        <div class="card"><div class="icon" aria-hidden="true" data-icon="lock"></div><h3>Private by design</h3>
-          <p>Images, text and passwords are processed on your device. Nothing is uploaded to a server. A few developer tools load a well-known open-source library from a CDN when used; your input is still processed locally.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true" data-icon="bolt"></div><h3>Fast &amp; honest</h3>
-          <p>Every card on this page is a working tool — no placeholders. Where a tool has limits (for example, solid-background removal), the name and description say so plainly.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true" data-icon="wifi_off"></div><h3>Works offline</h3>
-          <p>After your first visit, the app shell is cached so the tools keep working without a connection. Add Mika Tools to your home screen like an app.</p></div>
-      </div>
-    </section>
-    <section class="section maker" aria-label="About the maker">
-      <div class="tool-card maker-card">
-        <div class="maker-avatar" aria-hidden="true"><img src="assets/logo.svg" alt="" width="84" height="84"></div>
-        <div>
-          <h2>Built by Kazi Abir</h2>
-          <p>Mika Tools is an independent project: 55 free utilities that run entirely in your browser. No accounts, no ads, no uploads — just open a tool and get the job done, even offline.</p>
-          <div class="stat-grid">
-            <div class="stat"><span class="stat-label">Tools</span><strong class="stat-value">55</strong></div>
-            <div class="stat"><span class="stat-label">Sign-up</span><strong class="stat-value">Never</strong></div>
-            <div class="stat"><span class="stat-label">Uploads</span><strong class="stat-value">Zero</strong></div>
-            <div class="stat"><span class="stat-label">Price</span><strong class="stat-value">Free</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p class="footer-logo"><img src="assets/logo.svg" alt="" width="28" height="28">Mika<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Tools</span></p>
-      <p>© 2026 Mika Tools by <a href="https://github.com/kaziabirdev" target="_blank" rel="noopener">Kazi Abir</a>. Built for creators; your data stays on your device.</p>
-      <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="#tools">All Tools</a></p>
-    </div>
-  </footer>
-
-  <script src="assets/icons.js" defer></script>
-  <script src="assets/tools-data.js" defer></script>
-  <script src="assets/i18n.js" defer></script>
-  <script src="assets/home.js" defer></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mika Tools — free all-in-one online tools that run 100% in your browser. No uploads, no sign-up, no ads." />
+    <meta name="theme-color" content="#6d28d9" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <title>Mika Tools — Free Browser Tools, Private by Design</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
