@@ -15,13 +15,18 @@ Deploy target: GitHub Pages (dynamic base path, postbuild SEO prerender).
 - [x] Phase 6: Final audit — tsc + build clean, dist/ chunk splitting,
       per-tool HTML metadata, 404/sitemap/robots, zero stubs.
 
-## Tool catalog (20 tools, 6 categories)
+## Tool catalog (35 tools, 7 categories)
 Text: case-converter, word-counter, diff-checker, whitespace-cleaner
 Image: image-compressor, image-resizer-cropper, image-filters-censor, image-format-converter
 PDF: pdf-merger, pdf-splitter, images-to-pdf
 Social: code-to-image, chat-mockup-generator
 Developer: json-formatter, base64-url-tool, jwt-decoder, css-generator
 Color/QR/Security: qr-generator, color-palette-tool, password-hash-generator
+Calculators (Batch 1): age-calculator, bmi-calculator, percentage-calculator,
+loan-emi-calculator, discount-calculator, gst-vat-calculator, tip-calculator,
+compound-interest-calculator, simple-interest-calculator, gpa-calculator,
+unit-price-calculator, salary-calculator, fuel-cost-calculator,
+date-difference-calculator, time-duration-calculator
 
 ## Verification log
 
@@ -66,11 +71,20 @@ Color/QR/Security: qr-generator, color-palette-tool, password-hash-generator
 - Run anytime: `npm run build && npm run test:e2e`
   (results in tests/e2e-results.json, screenshots in tests/screenshots/).
 
-## Long-term expansion roadmap: 20 → 600 tools
+## Batch 1 verification (2026-12-19)
+- Calculators category + 15 tools added; `npx tsc --noEmit` clean;
+  `npm run build` clean (35 tool pages, 7 category pages, sitemap 43 URLs).
+- E2E extended with known-answer checks for every calculator
+  (e.g. EMI 500k/9%/5y = 10,379.18; compound 100k/8%/10y monthly =
+  221,964.02; BMI 70kg/175cm = 22.9; GPA default = 3.63) plus mobile
+  overflow checks on loan-EMI and GPA. **75/75 checks passed, 0 console
+  errors** (was 53/53).
+
+## Long-term expansion roadmap: 35 → 600 tools
 User target (2026-12-18): maximum 600 tools, built slowly, quality first,
 one task finished 100% before starting the next. Accuracy rule: any tool
 that cannot be 100% accurate in-browser is skipped, never approximated.
-Current count: **20 / 600**.
+Current count: **35 / 600**.
 
 Scale architecture already in place:
 - Registry-driven: adding a tool = 1 folder + 1 metadata entry + 1 lazy import.
@@ -81,8 +95,10 @@ Scale architecture already in place:
 
 Batch plan (each batch: implement one tool at a time → tsc → build → test →
 update this file → next tool; batch sizes ~10–20 tools):
-1. Calculators (age, BMI, percentage, loan/EMI, discount, GST/VAT, tip,
-   compound interest, GPA, unit price…) — shared calculator shell.
+1. [x] Calculators — DONE 2026-12-19: 15 tools (age, BMI, percentage,
+   loan/EMI, discount, GST/VAT, tip, compound interest, simple interest, GPA,
+   unit price, salary, fuel cost, date difference, time duration) with shared
+   calculator primitives (src/components/calc.tsx). Count 20 → 35.
 2. Converters (length, weight, temperature, data size, speed, area, volume,
    time, number bases, Roman numerals, morse…) — config-driven converter engine.
 3. Text expansion (slug, lorem ipsum, reverse, duplicate remover, line tools,

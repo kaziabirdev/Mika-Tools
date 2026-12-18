@@ -17,7 +17,7 @@
     "icon": "CaseSensitive",
     "howToSteps": [
       "Paste or type your text in the input box.",
-      "Pick a case style \u2014 the result updates live.",
+      "Pick a case style — the result updates live.",
       "Copy the converted text with one click."
     ],
     "faqs": [
@@ -56,7 +56,7 @@
       },
       {
         "q": "Is there a text length limit?",
-        "a": "No practical limit \u2014 counting runs locally and stays fast for large documents."
+        "a": "No practical limit — counting runs locally and stays fast for large documents."
       }
     ]
   },
@@ -81,7 +81,7 @@
     "faqs": [
       {
         "q": "Can I compare code?",
-        "a": "Yes \u2014 line and word level highlighting works well for code and prose alike."
+        "a": "Yes — line and word level highlighting works well for code and prose alike."
       },
       {
         "q": "Are my texts stored?",
@@ -111,7 +111,7 @@
     "faqs": [
       {
         "q": "Will it change my wording?",
-        "a": "No \u2014 only spacing, blank lines, duplicates and line order are affected, per your toggles."
+        "a": "No — only spacing, blank lines, duplicates and line order are affected, per your toggles."
       },
       {
         "q": "Can I undo?",
@@ -183,7 +183,7 @@
     "slug": "image-filters-censor",
     "name": "Image Filters & Censor",
     "categoryId": "image",
-    "shortDescription": "Apply grayscale, sepia, vintage grain and blur \u2014 plus brush/box redaction to censor areas.",
+    "shortDescription": "Apply grayscale, sepia, vintage grain and blur — plus brush/box redaction to censor areas.",
     "keywords": [
       "filters",
       "grayscale",
@@ -203,7 +203,7 @@
     "faqs": [
       {
         "q": "Is redaction permanent?",
-        "a": "Yes \u2014 censored pixels are destroyed in the exported file, not just covered."
+        "a": "Yes — censored pixels are destroyed in the exported file, not just covered."
       },
       {
         "q": "Can I undo a brush stroke?",
@@ -261,7 +261,7 @@
     "faqs": [
       {
         "q": "Are PDFs uploaded to a server?",
-        "a": "No \u2014 merging uses pdf-lib entirely in your browser."
+        "a": "No — merging uses pdf-lib entirely in your browser."
       },
       {
         "q": "Can I merge password-protected PDFs?",
@@ -293,7 +293,7 @@
       },
       {
         "q": "Does splitting reduce quality?",
-        "a": "No \u2014 pages are copied losslessly."
+        "a": "No — pages are copied losslessly."
       }
     ]
   },
@@ -321,7 +321,7 @@
       },
       {
         "q": "Can each image fill its page?",
-        "a": "Yes \u2014 choose Fit to Image, or A4/Letter with margins."
+        "a": "Yes — choose Fit to Image, or A4/Letter with margins."
       }
     ]
   },
@@ -374,7 +374,7 @@
     "faqs": [
       {
         "q": "Is there a watermark?",
-        "a": "No \u2014 exports are clean."
+        "a": "No — exports are clean."
       },
       {
         "q": "Can I set timestamps and read ticks?",
@@ -408,7 +408,7 @@
       },
       {
         "q": "Is data sent anywhere?",
-        "a": "No \u2014 parsing uses the browser's native JSON engine locally."
+        "a": "No — parsing uses the browser's native JSON engine locally."
       }
     ]
   },
@@ -433,7 +433,7 @@
     "faqs": [
       {
         "q": "Does Base64 handle emoji and accents?",
-        "a": "Yes \u2014 text is encoded as UTF-8 before Base64 conversion."
+        "a": "Yes — text is encoded as UTF-8 before Base64 conversion."
       },
       {
         "q": "How large a file can I convert?",
@@ -463,7 +463,7 @@
     "faqs": [
       {
         "q": "Does this verify the signature?",
-        "a": "No \u2014 signature verification needs the issuer's secret/key and happens server-side. This tool only decodes."
+        "a": "No — signature verification needs the issuer's secret/key and happens server-side. This tool only decodes."
       },
       {
         "q": "Is my token sent anywhere?",
@@ -492,7 +492,7 @@
     "faqs": [
       {
         "q": "Can I add more color stops?",
-        "a": "Yes \u2014 add, remove and reposition stops; the CSS updates live."
+        "a": "Yes — add, remove and reposition stops; the CSS updates live."
       },
       {
         "q": "Does the output work in all browsers?",
@@ -521,7 +521,7 @@
     "faqs": [
       {
         "q": "Do QR codes expire?",
-        "a": "No \u2014 the content is encoded directly in the code; it works forever."
+        "a": "No — the content is encoded directly in the code; it works forever."
       },
       {
         "q": "What error correction should I pick?",
@@ -578,7 +578,7 @@
     "howToSteps": [
       "Generate a password or passphrase with your options.",
       "Or hash text/files with SHA-1, SHA-256 or SHA-512.",
-      "Copy the result \u2014 nothing leaves your browser."
+      "Copy the result — nothing leaves your browser."
     ],
     "faqs": [
       {
@@ -587,7 +587,444 @@
       },
       {
         "q": "Can I hash a file?",
-        "a": "Yes \u2014 drop a file and its SHA hashes are computed locally via Web Crypto."
+        "a": "Yes — drop a file and its SHA hashes are computed locally via Web Crypto."
+      }
+    ]
+  },
+  {
+    "slug": "age-calculator",
+    "name": "Age Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate your exact age in years, months and days, plus days until your next birthday.",
+    "keywords": [
+      "age",
+      "date of birth",
+      "birthday",
+      "how old"
+    ],
+    "featured": true,
+    "icon": "Cake",
+    "howToSteps": [
+      "Enter your date of birth.",
+      "Optionally change the “age at” date (defaults to today).",
+      "See your exact age, total days lived and next birthday."
+    ],
+    "faqs": [
+      {
+        "q": "How is exact age calculated?",
+        "a": "By calendar years, months and days between the two dates, accounting for different month lengths."
+      },
+      {
+        "q": "What about February 29 birthdays?",
+        "a": "In non-leap years the next birthday is shown on February 28."
+      }
+    ]
+  },
+  {
+    "slug": "bmi-calculator",
+    "name": "BMI Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate body mass index in metric or imperial units with WHO category and healthy weight range.",
+    "keywords": [
+      "bmi",
+      "body mass index",
+      "healthy weight",
+      "weight"
+    ],
+    "featured": true,
+    "icon": "HeartPulse",
+    "howToSteps": [
+      "Choose metric or imperial units.",
+      "Enter your weight and height.",
+      "See your BMI, category and healthy weight range."
+    ],
+    "faqs": [
+      {
+        "q": "What is a healthy BMI?",
+        "a": "For adults, the WHO healthy range is 18.5 to 24.9."
+      },
+      {
+        "q": "Is BMI accurate for everyone?",
+        "a": "BMI is a screening measure; it does not account for muscle mass, age or body composition."
+      }
+    ]
+  },
+  {
+    "slug": "percentage-calculator",
+    "name": "Percentage Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Find X% of Y, what percent X is of Y, and percentage increase or decrease.",
+    "keywords": [
+      "percent",
+      "percentage change",
+      "increase",
+      "decrease"
+    ],
+    "featured": true,
+    "icon": "Percent",
+    "howToSteps": [
+      "Pick the calculation type.",
+      "Enter the two numbers.",
+      "Read the result instantly and copy it if needed."
+    ],
+    "faqs": [
+      {
+        "q": "How is percentage change calculated?",
+        "a": "(New − Original) / |Original| × 100."
+      },
+      {
+        "q": "Can I use negative numbers?",
+        "a": "Yes, except percentage change from zero, which is undefined."
+      }
+    ]
+  },
+  {
+    "slug": "loan-emi-calculator",
+    "name": "Loan / EMI Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate monthly loan payments (EMI), total interest and a yearly amortization summary.",
+    "keywords": [
+      "emi",
+      "loan",
+      "mortgage",
+      "interest",
+      "amortization"
+    ],
+    "featured": true,
+    "icon": "Landmark",
+    "howToSteps": [
+      "Enter the loan amount and annual interest rate.",
+      "Enter the term in years or months.",
+      "See the monthly payment, total interest and yearly breakdown."
+    ],
+    "faqs": [
+      {
+        "q": "What formula is used?",
+        "a": "The standard amortizing-loan formula with monthly compounding: EMI = P·i·(1+i)^n / ((1+i)^n − 1)."
+      },
+      {
+        "q": "Are fees included?",
+        "a": "No — only principal and interest at a fixed rate."
+      }
+    ]
+  },
+  {
+    "slug": "discount-calculator",
+    "name": "Discount Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Find the final price after a discount, your savings, or the original price before a sale.",
+    "keywords": [
+      "discount",
+      "sale price",
+      "savings",
+      "percent off"
+    ],
+    "featured": false,
+    "icon": "BadgePercent",
+    "howToSteps": [
+      "Choose whether to find the final or original price.",
+      "Enter the price and discount percentage.",
+      "See the result and how much you save."
+    ],
+    "faqs": [
+      {
+        "q": "How do I find the original price?",
+        "a": "Divide the price paid by (1 − discount/100); the reverse mode does this for you."
+      },
+      {
+        "q": "Can the discount be 100%?",
+        "a": "In final-price mode yes; the original price cannot be recovered from a 100% discount."
+      }
+    ]
+  },
+  {
+    "slug": "gst-vat-calculator",
+    "name": "GST / VAT Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Add or remove GST/VAT at any rate, with net, tax and gross amounts.",
+    "keywords": [
+      "gst",
+      "vat",
+      "tax",
+      "sales tax"
+    ],
+    "featured": false,
+    "icon": "Receipt",
+    "howToSteps": [
+      "Choose add tax or remove tax.",
+      "Enter the amount and tax rate (or tap a preset).",
+      "See net, tax and gross amounts."
+    ],
+    "faqs": [
+      {
+        "q": "How is tax removed from a gross amount?",
+        "a": "Net = Gross / (1 + rate/100)."
+      },
+      {
+        "q": "Which rate should I use?",
+        "a": "Use your country or state's GST/VAT rate; presets cover common rates."
+      }
+    ]
+  },
+  {
+    "slug": "tip-calculator",
+    "name": "Tip Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate the tip, total bill and fair split per person.",
+    "keywords": [
+      "tip",
+      "split bill",
+      "restaurant",
+      "gratuity"
+    ],
+    "featured": false,
+    "icon": "HandCoins",
+    "howToSteps": [
+      "Enter the bill amount.",
+      "Pick or type a tip percentage.",
+      "Enter how many people are splitting."
+    ],
+    "faqs": [
+      {
+        "q": "Is tax included?",
+        "a": "Enter the bill total you want to tip on; the calculator tips on that amount."
+      },
+      {
+        "q": "How is the split rounded?",
+        "a": "Amounts are shown to 2 decimals; per-person values may differ by a cent when multiplied back."
+      }
+    ]
+  },
+  {
+    "slug": "compound-interest-calculator",
+    "name": "Compound Interest Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Grow savings with compound interest, any compounding frequency and monthly contributions.",
+    "keywords": [
+      "compound interest",
+      "investment",
+      "savings",
+      "growth"
+    ],
+    "featured": true,
+    "icon": "TrendingUp",
+    "howToSteps": [
+      "Enter principal, annual rate and years.",
+      "Choose compounding frequency and monthly contribution.",
+      "See future value, interest earned and yearly balances."
+    ],
+    "faqs": [
+      {
+        "q": "When are contributions added?",
+        "a": "At the end of each compounding period."
+      },
+      {
+        "q": "Is this financial advice?",
+        "a": "No — it assumes a constant return, which real investments do not guarantee."
+      }
+    ]
+  },
+  {
+    "slug": "simple-interest-calculator",
+    "name": "Simple Interest Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate simple interest I = P × R × T for years, months or days.",
+    "keywords": [
+      "simple interest",
+      "interest",
+      "principal"
+    ],
+    "featured": false,
+    "icon": "PiggyBank",
+    "howToSteps": [
+      "Enter principal and annual rate.",
+      "Enter the time and choose years, months or days.",
+      "See interest earned and total amount."
+    ],
+    "faqs": [
+      {
+        "q": "What is the formula?",
+        "a": "I = P × R × T / 100, where T is in years."
+      },
+      {
+        "q": "How are days converted?",
+        "a": "Days are divided by 365; months by 12."
+      }
+    ]
+  },
+  {
+    "slug": "gpa-calculator",
+    "name": "GPA Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Calculate GPA on the 4.0 scale from course grades and credit hours.",
+    "keywords": [
+      "gpa",
+      "grades",
+      "credits",
+      "cgpa",
+      "grade point"
+    ],
+    "featured": false,
+    "icon": "GraduationCap",
+    "howToSteps": [
+      "Add each course with its grade and credits.",
+      "Add or remove rows as needed.",
+      "Your GPA updates instantly."
+    ],
+    "faqs": [
+      {
+        "q": "Which grade scale is used?",
+        "a": "Standard 4.0: A=4.0, A−=3.7, B+=3.3, B=3.0, B−=2.7, C+=2.3, C=2.0, C−=1.7, D+=1.3, D=1.0, F=0."
+      },
+      {
+        "q": "Can I calculate cumulative GPA?",
+        "a": "Add all courses from every term; the result is the credit-weighted average."
+      }
+    ]
+  },
+  {
+    "slug": "unit-price-calculator",
+    "name": "Unit Price Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Compare two products by price per kg, litre or piece to find the better deal.",
+    "keywords": [
+      "unit price",
+      "compare price",
+      "better deal",
+      "per kg"
+    ],
+    "featured": false,
+    "icon": "Scale",
+    "howToSteps": [
+      "Enter price and quantity for product A.",
+      "Do the same for product B (units may differ, e.g. g vs kg).",
+      "See which is cheaper per unit and by how much."
+    ],
+    "faqs": [
+      {
+        "q": "Can I compare grams with kilograms?",
+        "a": "Yes — weights are normalized to per-kg, volumes to per-litre."
+      },
+      {
+        "q": "Can I compare weight with volume?",
+        "a": "No, the units must be the same kind for a fair comparison."
+      }
+    ]
+  },
+  {
+    "slug": "salary-calculator",
+    "name": "Salary Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Convert salary between hourly, weekly, monthly and yearly pay.",
+    "keywords": [
+      "salary",
+      "hourly wage",
+      "pay",
+      "income"
+    ],
+    "featured": false,
+    "icon": "Wallet",
+    "howToSteps": [
+      "Enter your salary amount and pay period.",
+      "Set hours per week and weeks per year.",
+      "See every equivalent pay rate."
+    ],
+    "faqs": [
+      {
+        "q": "Is this before or after tax?",
+        "a": "Gross pay, before tax and deductions."
+      },
+      {
+        "q": "How is monthly pay derived?",
+        "a": "Yearly salary divided by 12."
+      }
+    ]
+  },
+  {
+    "slug": "fuel-cost-calculator",
+    "name": "Fuel Cost Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Estimate trip fuel cost from distance, efficiency (km/L, L/100km or mpg) and fuel price.",
+    "keywords": [
+      "fuel cost",
+      "petrol",
+      "gas",
+      "mileage",
+      "trip cost"
+    ],
+    "featured": false,
+    "icon": "Fuel",
+    "howToSteps": [
+      "Enter trip distance and unit.",
+      "Enter fuel efficiency and fuel price in your units.",
+      "See fuel needed and total trip cost."
+    ],
+    "faqs": [
+      {
+        "q": "Which gallon is used for mpg?",
+        "a": "The US gallon (3.785 litres)."
+      },
+      {
+        "q": "Can I include the return journey?",
+        "a": "Yes — tick round trip to double the distance."
+      }
+    ]
+  },
+  {
+    "slug": "date-difference-calculator",
+    "name": "Date Difference Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Count days, weeks, months and business days between two dates.",
+    "keywords": [
+      "date difference",
+      "days between",
+      "business days",
+      "duration"
+    ],
+    "featured": false,
+    "icon": "CalendarRange",
+    "howToSteps": [
+      "Pick the start and end dates.",
+      "Optionally include the end date in the count.",
+      "See total days, breakdown and business days."
+    ],
+    "faqs": [
+      {
+        "q": "Are weekends excluded anywhere?",
+        "a": "Only in the business-days figure, which counts Monday to Friday."
+      },
+      {
+        "q": "What if the end date is earlier?",
+        "a": "The absolute difference is shown with a note."
+      }
+    ]
+  },
+  {
+    "slug": "time-duration-calculator",
+    "name": "Time Duration Calculator",
+    "categoryId": "calculators",
+    "shortDescription": "Add or subtract a duration from a time, or find the duration between two times.",
+    "keywords": [
+      "time duration",
+      "add time",
+      "hours minutes",
+      "shift"
+    ],
+    "featured": false,
+    "icon": "Timer",
+    "howToSteps": [
+      "Choose add/subtract or between two times.",
+      "Enter the time(s) and duration.",
+      "See the resulting time or total duration."
+    ],
+    "faqs": [
+      {
+        "q": "How are overnight shifts handled?",
+        "a": "In between mode, tick “end time is on the next day”."
+      },
+      {
+        "q": "What does +1 day mean?",
+        "a": "The result falls on the following calendar day."
       }
     ]
   }

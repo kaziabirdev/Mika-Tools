@@ -18,6 +18,7 @@ const CATEGORIES = [
   { id: 'social', name: 'Social & Mockups', slug: 'social', description: 'Code cards and chat mockups ready to share.' },
   { id: 'developer', name: 'Developer & CSS', slug: 'developer', description: 'JSON, Base64, JWT and CSS generators for builders.' },
   { id: 'security', name: 'Color, QR & Security', slug: 'security', description: 'QR codes, color palettes, passwords and hashes.' },
+  { id: 'calculators', name: 'Calculators', slug: 'calculators', description: 'Age, BMI, loans, interest, salary and everyday math.' },
 ];
 
 const SITE_NAME = 'Mika Tools';

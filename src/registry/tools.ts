@@ -2,7 +2,10 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import {
   CaseSensitive, WholeWord, GitCompareArrows, Eraser, Shrink, Crop, Wand2, Repeat,
   Files, Scissors, FileImage, Code, MessagesSquare, Braces, Binary, KeyRound,
-  Paintbrush, QrCode, Palette, Lock, Wrench, type LucideIcon,
+  Paintbrush, QrCode, Palette, Lock, Wrench,
+  Cake, HeartPulse, Percent, Landmark, BadgePercent, Receipt, HandCoins,
+  TrendingUp, PiggyBank, GraduationCap, Scale, Wallet, Fuel, CalendarRange, Timer,
+  type LucideIcon,
 } from 'lucide-react';
 import meta from './tools-meta.json';
 
@@ -27,6 +30,8 @@ const ICONS: Record<string, LucideIcon> = {
   CaseSensitive, WholeWord, GitCompareArrows, Eraser, Shrink, Crop, Wand2, Repeat,
   Files, Scissors, FileImage, Code, MessagesSquare, Braces, Binary, KeyRound,
   Paintbrush, QrCode, Palette, Lock,
+  Cake, HeartPulse, Percent, Landmark, BadgePercent, Receipt, HandCoins,
+  TrendingUp, PiggyBank, GraduationCap, Scale, Wallet, Fuel, CalendarRange, Timer,
 };
 
 // Every tool is code-split: heavy libraries load only on that tool's page.
@@ -51,6 +56,21 @@ const COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
   'qr-generator': lazy(() => import('../tools/qr-generator')),
   'color-palette-tool': lazy(() => import('../tools/color-palette-tool')),
   'password-hash-generator': lazy(() => import('../tools/password-hash-generator')),
+  'age-calculator': lazy(() => import('../tools/age-calculator')),
+  'bmi-calculator': lazy(() => import('../tools/bmi-calculator')),
+  'percentage-calculator': lazy(() => import('../tools/percentage-calculator')),
+  'loan-emi-calculator': lazy(() => import('../tools/loan-emi-calculator')),
+  'discount-calculator': lazy(() => import('../tools/discount-calculator')),
+  'gst-vat-calculator': lazy(() => import('../tools/gst-vat-calculator')),
+  'tip-calculator': lazy(() => import('../tools/tip-calculator')),
+  'compound-interest-calculator': lazy(() => import('../tools/compound-interest-calculator')),
+  'simple-interest-calculator': lazy(() => import('../tools/simple-interest-calculator')),
+  'gpa-calculator': lazy(() => import('../tools/gpa-calculator')),
+  'unit-price-calculator': lazy(() => import('../tools/unit-price-calculator')),
+  'salary-calculator': lazy(() => import('../tools/salary-calculator')),
+  'fuel-cost-calculator': lazy(() => import('../tools/fuel-cost-calculator')),
+  'date-difference-calculator': lazy(() => import('../tools/date-difference-calculator')),
+  'time-duration-calculator': lazy(() => import('../tools/time-duration-calculator')),
 };
 
 export const TOOLS: Tool[] = (meta as ToolMeta[]).map((m) => ({

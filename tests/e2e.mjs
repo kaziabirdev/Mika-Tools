@@ -125,7 +125,7 @@ const btn = (name, exact = false) => page.getByRole('button', { name, exact }).f
 // ================= HOMEPAGE =================
 current = 'homepage';
 await goto('');
-check('hero + 20 tool count', /20/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
+check('hero + 35 tool count', /35/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
 await page.screenshot({ path: path.join(SHOTS, 'homepage.png') });
 // search
 const heroSearch = page.getByLabel('Search tools').last();
@@ -425,10 +425,45 @@ dl = await downloadFrom(() => btn(/Download PNG/).click(), 'chat.png');
 const chatBuf = await readFile(dl.file);
 check('chat PNG download valid', chatBuf.subarray(1, 4).toString() === 'PNG' && dl.size > 2000, `${dl.size}B`);
 
+// ================= CALCULATORS (Batch 1, known-answer) =================
+async function calcCheck(slug, name, setup, expectRe) {
+  current = slug;
+  await goto(slug);
+  if (setup) await setup();
+  await sleep(400);
+  const text = await bodyText();
+  check(name, expectRe.test(text), text.match(expectRe)?.[0]);
+}
+await calcCheck('age-calculator', 'age 2000-01-15 at 2026-01-15 = 26y 0m 0d, 9,497 days', async () => {
+  await page.getByLabel('Date of birth').fill('2000-01-15');
+  await page.getByLabel('Age at date').fill('2026-01-15');
+}, /26 years, 0 months, 0 days/);
+check('age total days 9,497', /9,497/.test(await bodyText()));
+await calcCheck('bmi-calculator', 'BMI 70kg/175cm = 22.9 healthy', null, /22\.9/);
+check('BMI category healthy', /Healthy weight/.test(await bodyText()));
+await calcCheck('percentage-calculator', '15% of 200 = 30', null, /15% of 200[\s\S]{0,40}\b30\b/i);
+await calcCheck('loan-emi-calculator', 'EMI 500k 9% 5y = 10,379.18', null, /10,379\.18/);
+await calcCheck('discount-calculator', '1200 -25% = 900.00, save 300', null, /900\.00/);
+await calcCheck('gst-vat-calculator', '1000 +15% tax = 1,150.00', null, /1,150\.00/);
+await calcCheck('tip-calculator', '850 +10% /4 people = 233.75 each', null, /233\.75/);
+await calcCheck('compound-interest-calculator', '100k 8% 10y monthly = 221,964.02', null, /221,964\.02/);
+await calcCheck('simple-interest-calculator', '50k 10% 3y interest = 15,000.00', null, /15,000\.00/);
+await calcCheck('gpa-calculator', 'default courses GPA = 3.63', null, /3\.63/);
+await calcCheck('unit-price-calculator', 'B 820/kg beats A 900/kg by 8.9%', null, /Product B[\s\S]{0,60}8\.9% cheaper/);
+await calcCheck('salary-calculator', '60,000/mo = 720,000/yr, 346.15/hr', null, /720,000\.00/);
+check('salary hourly 346.15', /346\.15/.test(await bodyText()));
+await calcCheck('fuel-cost-calculator', '300km @15km/L, 130/L = 20L, 2,600.00', null, /2,600\.00/);
+check('fuel needed 20.00 L', /20\.00 L/.test(await bodyText()));
+await calcCheck('date-difference-calculator', '2026-01-01..2026-12-31 = 364 days', null, /\b364\b/);
+await calcCheck('time-duration-calculator', '09:30 + 2h45m = 12:15:00', null, /12:15:00/);
+current = 'time-duration-calculator';
+await page.getByRole('tab', { name: 'Between two times' }).click(); await sleep(400);
+check('between 09:30 and 17:45 = 8h 15m', /8h 15m 0s/.test(await bodyText()));
+
 // ================= MOBILE =================
 current = 'mobile-viewport';
 await page.setViewportSize({ width: 390, height: 844 });
-for (const slug of ['', 'word-counter', 'image-compressor', 'qr-generator']) {
+for (const slug of ['', 'word-counter', 'image-compressor', 'qr-generator', 'loan-emi-calculator', 'gpa-calculator']) {
   await goto(slug);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(`no horizontal overflow: ${slug || 'home'}`, overflow <= 1, `overflow=${overflow}px`);
