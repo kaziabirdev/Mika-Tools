@@ -1,5 +1,5 @@
 /* Mika Tools service worker: cache app shell, runtime-cache tool pages. */
-const CACHE = 'mika-tools-v2';
+const CACHE = 'mika-tools-v3';
 const SHELL = [
   './', 'index.html', 'qrcode.html', 'password.html', 'privacy.html', 'terms.html', '404.html',
   'favicon.svg', 'manifest.webmanifest',
