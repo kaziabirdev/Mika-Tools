@@ -360,7 +360,7 @@ clothing-size-converter, color-code-converter, timestamp-converter
 User target (2026-12-18): maximum 600 tools, built slowly, quality first,
 one task finished 100% before starting the next. Accuracy rule: any tool
 that cannot be 100% accurate in-browser is skipped, never approximated.
-Current count: **495 / 600**.
+Current count: **600 / 600 — COMPLETE**.
 
 Scale architecture already in place:
 - Registry-driven: adding a tool = 1 folder + 1 metadata entry + 1 lazy import.
@@ -580,5 +580,64 @@ update this file → next tool; batch sizes ~10–20 tools):
     score], meta-description checker + SERP preview, tweet/X weighted length
     [URLs=23, CJK/emoji=2]). Shared src/components/textbatch25.tsx.
     Count 495 → 515.
-Repeat category deepening until 600 accurate tools or the accurate-tool
-space is exhausted — whichever comes first. Count tracked here after each batch.
+28. [x] Generators & games — DONE 2026-12-19 (Batch 26): 20 tools
+    (random country [67 countries+capitals], capital-city quiz, flag quiz
+    [emoji, Windows caveat labelled], trivia quiz [40 questions/5
+    categories], riddles, jokes, quotes [classic authors], affirmations,
+    fortune cookies + lucky numbers, Magic 8 Ball [classic 20 answers],
+    daily challenges, bodyweight workout generator [disclaimer],
+    stretching routines [disclaimer], meal ideas, mocktails
+    [alcohol-free], travel destinations, classic book recommendations,
+    song names, album cover maker [1000×1000 canvas], playlist names).
+    Shared src/components/batch26.tsx. Count 515 → 535.
+29. [x] Finance, home, study & health calculators — DONE 2026-12-19
+    (Batch 27): 20 tools (debt snowball + avalanche multi-debt simulator
+    [fixed budget, freed minimums roll over], FIRE number + coast FIRE
+    [guideline labelled], rent vs buy [assumptions labelled], home
+    affordability 28/36, closing costs itemised, escrow + cushion, PMI
+    removal at 80/78% LTV, mortgage points break-even; test score,
+    grade curving [mean-shift + square-root], homework Pomodoro planner,
+    screen time; protein/fiber/sugar/sodium guideline checkers,
+    cholesterol ratios + waist-hip ratio [information only, not medical
+    advice]). Shared src/components/batch27.tsx. Count 535 → 555.
+30. [x] Developer generators + file tools — DONE 2026-12-19 (Batch 28):
+    20 tools (regex pattern library + tester [email/phone/URL/date/IPv4/
+    hex/username/strong-password/slug/number], systemd .service+.timer
+    units, GitHub Actions workflows [Node CI/Pages/Python/Docker],
+    package.json, tsconfig, ESLint flat config, Prettier, Vite and
+    webpack config generators, .env.example secret stripper, license
+    texts [MIT/ISC/BSD-2/BSD-3/Unlicense full standard texts; GPL/Apache
+    pointed to choosealicense], README + changelog [Keep a Changelog]
+    + conventional-commit + branch-name generators; text→PDF and
+    Markdown→PDF [basic renderer labelled, selectable text, WinAnsi
+    limits labelled], CSV splitter [ZIP, header repeated] + merger
+    [header-match enforced, dedupe], JSON array splitter/merger [ZIP]).
+    Shared src/components/batch28.tsx (fields, RFC4180 CSV, pdf-lib
+    text layout). Count 555 → 575.
+31. [x] FINAL batch — DONE 2026-12-19 (Batch 29): exactly 25 tools
+    (EXIF remover [re-encode strips metadata], image DPI converter
+    [PNG pHYs / JPEG JFIF written exactly + read-back verified],
+    SVG optimizer [basic, labelled] + SVG→CSS background data URI,
+    gradient border / list / table / form / card CSS generators,
+    navbar / footer / hero / pricing / FAQ HTML sections, modal
+    [<dialog>] / toast / countdown widget / back-to-top / cookie
+    consent [no tracking] snippets with sandboxed live previews,
+    social share buttons + WhatsApp / Telegram / mailto / SMS /
+    Google Maps link generators). Shared src/components/batch29.tsx.
+    Count 575 → 600. **600-tool maximum target reached.**
+
+## Batch 29 (FINAL) verification (2026-12-19)
+- Exactly 25 tools added: 575 → **600 / 600 COMPLETE**.
+- `npx tsc --noEmit` clean; `npm run build` clean (600 tool pages,
+  11 category pages, sitemap 612 URLs).
+- E2E known-answer checks for every new tool: EXIF-clean JPEG has no
+  Exif block; PNG pHYs read back at 11811 ppm = 300 DPI with verified
+  status; SVG optimizer strips comments/metadata; exact CSS/HTML/JS
+  snippet strings for all generators; share/link URLs percent-encoded
+  exactly (wa.me digits normalized, Maps coords link); sandboxed live
+  preview present; mobile overflow on 9 new tools.
+- First full run: 891/891 with 2 console errors (cookie banner preview
+  touched localStorage inside the sandboxed iframe) — fixed with a
+  try/catch storage wrapper in the generated snippet, rebuilt, and the
+  full suite re-run: **891/891 checks passed, 0 console errors.**
+- Publish pending user approval (local only, not pushed).

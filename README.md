@@ -3,7 +3,7 @@
 Free all-in-one online tools that run **100% in your browser** — no uploads,
 no sign-up, no ads, no server. Built with Vite + React + TypeScript + Tailwind CSS.
 
-**515 tools across 11 categories:** text, image, PDF, social mockups, calculators,
+**600 tools across 11 categories:** text, image, PDF, social mockups, calculators,
 converters, generators, developer/CSS, color/QR/security, audio & file, and
 education & everyday. Every tool is code-split and lazy-loaded,
 so heavy libraries (pdf-lib, image compression, QR) never load on the homepage.
@@ -16,7 +16,7 @@ npm run dev        # start dev server
 npx tsc --noEmit   # typecheck
 npm run build      # production build + SEO prerender into dist/
 npm run preview    # preview the production build
-npm run test:e2e   # real-browser E2E tests (Playwright, all 515 tools)
+npm run test:e2e   # real-browser E2E tests (Playwright, all 600 tools)
 ```
 
 E2E tests (`tests/e2e.mjs`) drive the production build in headless Chromium:

@@ -14185,5 +14185,2145 @@
     "a": "Uses X's published weighted rules; platform rules can change, so treat it as a close check."
    }
   ]
+ },
+ {
+  "slug": "random-country-generator",
+  "name": "Random Country Generator",
+  "categoryId": "generators",
+  "shortDescription": "Pick random countries with capitals and flags, by region.",
+  "keywords": [
+   "country",
+   "random",
+   "geography",
+   "capital"
+  ],
+  "featured": false,
+  "icon": "Globe",
+  "howToSteps": [
+   "Choose a region.",
+   "Generate countries.",
+   "Copy the list for a quiz or trip ideas."
+  ],
+  "faqs": [
+   {
+    "q": "How many countries are included?",
+    "a": "67 countries with capitals across five regions."
+   }
+  ]
+ },
+ {
+  "slug": "capital-city-quiz",
+  "name": "Capital City Quiz",
+  "categoryId": "education",
+  "shortDescription": "Test yourself: name the capital city, build a streak.",
+  "keywords": [
+   "quiz",
+   "capitals",
+   "geography"
+  ],
+  "featured": true,
+  "icon": "Earth",
+  "howToSteps": [
+   "Read the country.",
+   "Pick its capital from four options.",
+   "Keep your streak going."
+  ],
+  "faqs": [
+   {
+    "q": "What if a country has several capitals?",
+    "a": "The quiz uses the main seat of government, e.g. Pretoria for South Africa."
+   }
+  ]
+ },
+ {
+  "slug": "flag-quiz",
+  "name": "Flag Quiz",
+  "categoryId": "education",
+  "shortDescription": "Guess the country from its flag emoji.",
+  "keywords": [
+   "quiz",
+   "flags",
+   "geography"
+  ],
+  "featured": false,
+  "icon": "Globe",
+  "howToSteps": [
+   "Look at the flag.",
+   "Pick the country.",
+   "Learn its capital from the feedback."
+  ],
+  "faqs": [
+   {
+    "q": "Why do flags show as letters on Windows?",
+    "a": "Windows does not render flag emoji as images; the two letters are the country code."
+   }
+  ]
+ },
+ {
+  "slug": "trivia-quiz-generator",
+  "name": "Trivia Quiz Generator",
+  "categoryId": "education",
+  "shortDescription": "Multiple-choice trivia in science, geography, history, arts and sport.",
+  "keywords": [
+   "trivia",
+   "quiz",
+   "questions"
+  ],
+  "featured": false,
+  "icon": "BookOpen",
+  "howToSteps": [
+   "Pick a category.",
+   "Answer each question.",
+   "Track your score and streak."
+  ],
+  "faqs": [
+   {
+    "q": "How many questions are there?",
+    "a": "40 built-in questions, 8 per category, drawn at random."
+   }
+  ]
+ },
+ {
+  "slug": "riddle-generator",
+  "name": "Riddle Generator",
+  "categoryId": "generators",
+  "shortDescription": "Classic riddles with answers, for family fun.",
+  "keywords": [
+   "riddles",
+   "brain teasers",
+   "puzzles"
+  ],
+  "featured": false,
+  "icon": "Drama",
+  "howToSteps": [
+   "Generate riddles.",
+   "Cover the answer and guess.",
+   "Share one with a friend."
+  ],
+  "faqs": [
+   {
+    "q": "Are these suitable for kids?",
+    "a": "Yes, they are classic family-friendly riddles."
+   }
+  ]
+ },
+ {
+  "slug": "joke-generator",
+  "name": "Joke Generator",
+  "categoryId": "generators",
+  "shortDescription": "Family-friendly jokes: animals, school, food and tech.",
+  "keywords": [
+   "jokes",
+   "funny",
+   "humour"
+  ],
+  "featured": true,
+  "icon": "Laugh",
+  "howToSteps": [
+   "Pick a category.",
+   "Generate jokes.",
+   "Copy your favourite."
+  ],
+  "faqs": [
+   {
+    "q": "Are the jokes clean?",
+    "a": "Yes, all jokes are family-friendly groaners."
+   }
+  ]
+ },
+ {
+  "slug": "quote-generator",
+  "name": "Quote Generator",
+  "categoryId": "generators",
+  "shortDescription": "Famous quotations by classic authors, by theme.",
+  "keywords": [
+   "quotes",
+   "inspiration",
+   "famous"
+  ],
+  "featured": false,
+  "icon": "Quote",
+  "howToSteps": [
+   "Pick a theme.",
+   "Generate quotes.",
+   "Copy one for a card or caption."
+  ],
+  "faqs": [
+   {
+    "q": "Who wrote these quotes?",
+    "a": "Classic authors such as Shakespeare, Twain, Emerson and Laozi, with commonly credited attribution."
+   }
+  ]
+ },
+ {
+  "slug": "affirmation-generator",
+  "name": "Affirmation Generator",
+  "categoryId": "generators",
+  "shortDescription": "Positive affirmations for confidence, calm, success and health.",
+  "keywords": [
+   "affirmations",
+   "positive",
+   "mindset"
+  ],
+  "featured": false,
+  "icon": "HeartHandshake",
+  "howToSteps": [
+   "Pick a focus.",
+   "Generate affirmations.",
+   "Say one out loud each morning."
+  ],
+  "faqs": [
+   {
+    "q": "Do affirmations work?",
+    "a": "They work best paired with small real actions that prove them true."
+   }
+  ]
+ },
+ {
+  "slug": "fortune-cookie-generator",
+  "name": "Fortune Cookie Generator",
+  "categoryId": "generators",
+  "shortDescription": "Crack open fortune cookies with lucky numbers.",
+  "keywords": [
+   "fortune",
+   "cookie",
+   "lucky numbers"
+  ],
+  "featured": false,
+  "icon": "Sparkles",
+  "howToSteps": [
+   "Generate fortunes.",
+   "Read your message.",
+   "Note the lucky numbers for fun."
+  ],
+  "faqs": [
+   {
+    "q": "Can I rely on the fortune?",
+    "a": "It is entertainment only — but a good mood is real."
+   }
+  ]
+ },
+ {
+  "slug": "magic-8-ball",
+  "name": "Magic 8 Ball",
+  "categoryId": "generators",
+  "shortDescription": "Ask a yes-or-no question and shake the classic Magic 8 Ball.",
+  "keywords": [
+   "magic 8 ball",
+   "decision",
+   "fortune"
+  ],
+  "featured": true,
+  "icon": "Dices",
+  "howToSteps": [
+   "Type a yes-or-no question.",
+   "Shake the ball.",
+   "Accept your fate (for fun)."
+  ],
+  "faqs": [
+   {
+    "q": "How many answers are there?",
+    "a": "The classic 20: 10 positive, 5 neutral, 5 negative."
+   }
+  ]
+ },
+ {
+  "slug": "random-challenge-generator",
+  "name": "Random Challenge Generator",
+  "categoryId": "generators",
+  "shortDescription": "Daily challenges: easy, medium, hard and kindness.",
+  "keywords": [
+   "challenge",
+   "daily",
+   "habits"
+  ],
+  "featured": false,
+  "icon": "Award",
+  "howToSteps": [
+   "Pick a difficulty.",
+   "Generate challenges.",
+   "Do one today."
+  ],
+  "faqs": [
+   {
+    "q": "Which level should I start with?",
+    "a": "Easy or Kindness — small wins build momentum."
+   }
+  ]
+ },
+ {
+  "slug": "workout-generator",
+  "name": "Workout Generator",
+  "categoryId": "generators",
+  "shortDescription": "Bodyweight workouts by focus and level, no equipment.",
+  "keywords": [
+   "workout",
+   "exercise",
+   "fitness"
+  ],
+  "featured": false,
+  "icon": "Dumbbell",
+  "howToSteps": [
+   "Pick a focus and level.",
+   "Generate your workout.",
+   "Do the rounds with rest between."
+  ],
+  "faqs": [
+   {
+    "q": "Do I need equipment?",
+    "a": "No, every exercise is bodyweight. Warm up first and stop if anything hurts."
+   }
+  ]
+ },
+ {
+  "slug": "stretching-routine-generator",
+  "name": "Stretching Routine Generator",
+  "categoryId": "generators",
+  "shortDescription": "Gentle stretching routines for morning, desk, evening and runners.",
+  "keywords": [
+   "stretching",
+   "flexibility",
+   "routine"
+  ],
+  "featured": false,
+  "icon": "Leaf",
+  "howToSteps": [
+   "Pick a routine.",
+   "Generate stretches.",
+   "Move gently, never bounce."
+  ],
+  "faqs": [
+   {
+    "q": "Should stretching hurt?",
+    "a": "No — ease into each stretch and stop if you feel pain."
+   }
+  ]
+ },
+ {
+  "slug": "meal-idea-generator",
+  "name": "Meal Idea Generator",
+  "categoryId": "generators",
+  "shortDescription": "Meal ideas by diet and style when you cannot decide dinner.",
+  "keywords": [
+   "meal ideas",
+   "dinner",
+   "cooking"
+  ],
+  "featured": false,
+  "icon": "ChefHat",
+  "howToSteps": [
+   "Pick a diet and style.",
+   "Generate ideas.",
+   "Cook your favourite your way."
+  ],
+  "faqs": [
+   {
+    "q": "Are these full recipes?",
+    "a": "No, they are idea starters: a protein, a style and a twist."
+   }
+  ]
+ },
+ {
+  "slug": "mocktail-generator",
+  "name": "Mocktail Generator",
+  "categoryId": "generators",
+  "shortDescription": "Alcohol-free mocktail ideas with names and serves.",
+  "keywords": [
+   "mocktail",
+   "drinks",
+   "non-alcoholic"
+  ],
+  "featured": false,
+  "icon": "Coffee",
+  "howToSteps": [
+   "Generate mocktails.",
+   "Mix base, flavour and finish.",
+   "Adjust sweetness to taste."
+  ],
+  "faqs": [
+   {
+    "q": "Are these really alcohol-free?",
+    "a": "Yes, every idea is 100% alcohol-free."
+   }
+  ]
+ },
+ {
+  "slug": "travel-destination-generator",
+  "name": "Travel Destination Generator",
+  "categoryId": "generators",
+  "shortDescription": "Dream destinations by vibe: beach, mountains, city or wild nature.",
+  "keywords": [
+   "travel",
+   "destination",
+   "holiday"
+  ],
+  "featured": false,
+  "icon": "MapPin",
+  "howToSteps": [
+   "Pick a vibe.",
+   "Generate destinations.",
+   "Start dreaming and planning."
+  ],
+  "faqs": [
+   {
+    "q": "Should I book straight away?",
+    "a": "Check visas, seasons and safety advice first."
+   }
+  ]
+ },
+ {
+  "slug": "book-recommendation-generator",
+  "name": "Book Recommendation Generator",
+  "categoryId": "generators",
+  "shortDescription": "Classic books to read next, by genre.",
+  "keywords": [
+   "books",
+   "reading",
+   "classics"
+  ],
+  "featured": false,
+  "icon": "BookOpen",
+  "howToSteps": [
+   "Pick a genre.",
+   "Generate recommendations.",
+   "Most are free public-domain reads."
+  ],
+  "faqs": [
+   {
+    "q": "Where can I read them?",
+    "a": "Most are public domain and free on sites like Project Gutenberg."
+   }
+  ]
+ },
+ {
+  "slug": "song-name-generator",
+  "name": "Song Name Generator",
+  "categoryId": "generators",
+  "shortDescription": "Song title ideas for pop, rock, folk, electronic and romantic tracks.",
+  "keywords": [
+   "song names",
+   "music",
+   "titles"
+  ],
+  "featured": false,
+  "icon": "Music",
+  "howToSteps": [
+   "Pick a genre.",
+   "Generate titles.",
+   "Name your next track."
+  ],
+  "faqs": [
+   {
+    "q": "Can I release under these names?",
+    "a": "Titles are ideas; check streaming platforms for clashes."
+   }
+  ]
+ },
+ {
+  "slug": "album-cover-maker",
+  "name": "Album Cover Maker",
+  "categoryId": "social",
+  "shortDescription": "Design a square album cover with title, artist and art styles.",
+  "keywords": [
+   "album cover",
+   "music",
+   "artwork"
+  ],
+  "featured": false,
+  "icon": "Music",
+  "howToSteps": [
+   "Enter title and artist.",
+   "Pick a style and gradient or photo.",
+   "Download the 1000×1000 PNG."
+  ],
+  "faqs": [
+   {
+    "q": "Is 1000×1000 enough for streaming release?",
+    "a": "Platforms usually want 3000×3000 for release; this size suits demos and social posts."
+   }
+  ]
+ },
+ {
+  "slug": "playlist-name-generator",
+  "name": "Playlist Name Generator",
+  "categoryId": "generators",
+  "shortDescription": "Playlist names by mood: chill, workout, focus, party and more.",
+  "keywords": [
+   "playlist",
+   "music",
+   "names"
+  ],
+  "featured": false,
+  "icon": "Music",
+  "howToSteps": [
+   "Pick a mood.",
+   "Generate names.",
+   "Name your playlist."
+  ],
+  "faqs": [
+   {
+    "q": "Which mood fits studying?",
+    "a": "Focus names pair well with lo-fi and ambient playlists."
+   }
+  ]
+ },
+ {
+  "slug": "debt-snowball-calculator",
+  "name": "Debt Snowball Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Pay off debts smallest-first: payoff order, debt-free date and total interest.",
+  "keywords": [
+   "debt snowball",
+   "payoff",
+   "debt free"
+  ],
+  "featured": true,
+  "icon": "TrendingDown",
+  "howToSteps": [
+   "Add each debt with balance, APR and minimum payment.",
+   "Set your extra monthly payment.",
+   "See the payoff order and debt-free date."
+  ],
+  "faqs": [
+   {
+    "q": "Snowball or avalanche?",
+    "a": "Snowball targets the smallest balance for quick wins; avalanche targets the highest APR and costs less interest."
+   }
+  ]
+ },
+ {
+  "slug": "debt-avalanche-calculator",
+  "name": "Debt Avalanche Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Pay off debts highest-APR-first to minimise total interest.",
+  "keywords": [
+   "debt avalanche",
+   "payoff",
+   "interest"
+  ],
+  "featured": true,
+  "icon": "Zap",
+  "howToSteps": [
+   "Add each debt with balance, APR and minimum payment.",
+   "Set your extra monthly payment.",
+   "See the payoff order and interest saved."
+  ],
+  "faqs": [
+   {
+    "q": "Why avalanche?",
+    "a": "Attacking the highest interest rate first minimises the total interest you pay."
+   }
+  ]
+ },
+ {
+  "slug": "fire-number-calculator",
+  "name": "FIRE Number Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Financial independence number from spending and withdrawal rate, plus years to reach it.",
+  "keywords": [
+   "fire",
+   "financial independence",
+   "retire early"
+  ],
+  "featured": true,
+  "icon": "Flame",
+  "howToSteps": [
+   "Enter yearly retirement spending and withdrawal rate.",
+   "Add current savings and monthly saving.",
+   "See your FIRE number and timeline."
+  ],
+  "faqs": [
+   {
+    "q": "Is 4% safe?",
+    "a": "It is a historical guideline, not a guarantee — many planners use 3–3.5% for very long retirements."
+   }
+  ]
+ },
+ {
+  "slug": "coast-fire-calculator",
+  "name": "Coast FIRE Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "How much invested today grows to your FIRE number by retirement with no new saving.",
+  "keywords": [
+   "coast fire",
+   "compound growth"
+  ],
+  "featured": false,
+  "icon": "PiggyBank",
+  "howToSteps": [
+   "Enter ages, spending and withdrawal rate.",
+   "Add current savings and expected return.",
+   "See your coast number."
+  ],
+  "faqs": [
+   {
+    "q": "What is coast FIRE?",
+    "a": "Having enough invested that compound growth alone reaches your FIRE number by retirement age."
+   }
+  ]
+ },
+ {
+  "slug": "rent-vs-buy-calculator",
+  "name": "Rent vs Buy Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Compare total renting cost with the net cost of buying over your stay.",
+  "keywords": [
+   "rent vs buy",
+   "home buying"
+  ],
+  "featured": true,
+  "icon": "Home",
+  "howToSteps": [
+   "Enter rent and home price details.",
+   "Set how many years you will stay.",
+   "Compare net costs with assumptions shown."
+  ],
+  "faqs": [
+   {
+    "q": "What assumptions are used?",
+    "a": "2% closing, 1.1% tax, 1% maintenance, 6% selling costs — all labelled on the page."
+   }
+  ]
+ },
+ {
+  "slug": "home-affordability-calculator",
+  "name": "Home Affordability Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Maximum home price by the 28/36 lender rule.",
+  "keywords": [
+   "affordability",
+   "28/36 rule",
+   "mortgage"
+  ],
+  "featured": false,
+  "icon": "Landmark",
+  "howToSteps": [
+   "Enter income, debts and down payment.",
+   "Set rate, term and tax/insurance.",
+   "See your affordable price."
+  ],
+  "faqs": [
+   {
+    "q": "What is the 28/36 rule?",
+    "a": "Housing ≤28% of gross income and housing plus debts ≤36%."
+   }
+  ]
+ },
+ {
+  "slug": "closing-cost-calculator",
+  "name": "Closing Cost Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Itemised estimate of mortgage closing costs and cash to close.",
+  "keywords": [
+   "closing costs",
+   "cash to close"
+  ],
+  "featured": false,
+  "icon": "Receipt",
+  "howToSteps": [
+   "Enter price and down payment.",
+   "Adjust fee percentages.",
+   "See itemised costs and cash to close."
+  ],
+  "faqs": [
+   {
+    "q": "How much are closing costs usually?",
+    "a": "Commonly 2–5% of the price, varying by lender and location."
+   }
+  ]
+ },
+ {
+  "slug": "escrow-calculator",
+  "name": "Escrow Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Monthly escrow for tax, insurance and PMI plus the initial cushion.",
+  "keywords": [
+   "escrow",
+   "property tax",
+   "insurance"
+  ],
+  "featured": false,
+  "icon": "Wallet",
+  "howToSteps": [
+   "Enter yearly tax and insurance.",
+   "Add PMI and cushion months.",
+   "See monthly escrow and cushion."
+  ],
+  "faqs": [
+   {
+    "q": "Why a cushion?",
+    "a": "US rules allow lenders to hold up to 2 months of escrow as a buffer."
+   }
+  ]
+ },
+ {
+  "slug": "pmi-calculator",
+  "name": "PMI Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Monthly PMI and when it can be removed at 80% / 78% LTV.",
+  "keywords": [
+   "pmi",
+   "private mortgage insurance"
+  ],
+  "featured": false,
+  "icon": "ShieldCheck",
+  "howToSteps": [
+   "Enter price, down payment and rate.",
+   "Enter your quoted PMI rate.",
+   "See monthly PMI and removal timing."
+  ],
+  "faqs": [
+   {
+    "q": "When does PMI end?",
+    "a": "Request removal at 80% LTV; automatic termination at 78% scheduled."
+   }
+  ]
+ },
+ {
+  "slug": "mortgage-points-calculator",
+  "name": "Mortgage Points Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Break-even time for buying down your mortgage rate with points.",
+  "keywords": [
+   "mortgage points",
+   "buydown",
+   "break even"
+  ],
+  "featured": false,
+  "icon": "Percent",
+  "howToSteps": [
+   "Enter loan and both rates.",
+   "Enter points bought.",
+   "See break-even months."
+  ],
+  "faqs": [
+   {
+    "q": "What is one point?",
+    "a": "1% of the loan amount, paid at closing for a lower rate."
+   }
+  ]
+ },
+ {
+  "slug": "test-score-calculator",
+  "name": "Test Score Calculator",
+  "categoryId": "education",
+  "shortDescription": "Percentage and letter grade from correct answers.",
+  "keywords": [
+   "test score",
+   "grade",
+   "percentage"
+  ],
+  "featured": false,
+  "icon": "GraduationCap",
+  "howToSteps": [
+   "Enter correct answers.",
+   "Enter total questions.",
+   "See percentage and grade."
+  ],
+  "faqs": [
+   {
+    "q": "Which grade scale?",
+    "a": "The common 90/80/70/60 A–F scale."
+   }
+  ]
+ },
+ {
+  "slug": "curve-grade-calculator",
+  "name": "Curve Grade Calculator",
+  "categoryId": "education",
+  "shortDescription": "Mean-shift and square-root grade curving.",
+  "keywords": [
+   "curve grade",
+   "grading curve"
+  ],
+  "featured": false,
+  "icon": "ChartColumn",
+  "howToSteps": [
+   "Pick a curving method.",
+   "Enter your raw score.",
+   "See the curved grade."
+  ],
+  "faqs": [
+   {
+    "q": "Which curve is fairer?",
+    "a": "Shift gives everyone equal points; square-root helps low scores most."
+   }
+  ]
+ },
+ {
+  "slug": "homework-time-planner",
+  "name": "Homework Time Planner",
+  "categoryId": "education",
+  "shortDescription": "Plan homework in focus sessions with breaks and a finish time.",
+  "keywords": [
+   "homework",
+   "pomodoro",
+   "study plan"
+  ],
+  "featured": false,
+  "icon": "BookOpen",
+  "howToSteps": [
+   "Enter assignments and minutes each.",
+   "Set focus and break lengths.",
+   "See sessions and finish time."
+  ],
+  "faqs": [
+   {
+    "q": "Why 25-minute sessions?",
+    "a": "The Pomodoro technique uses 25-minute focus blocks with short breaks."
+   }
+  ]
+ },
+ {
+  "slug": "screen-time-calculator",
+  "name": "Screen Time Calculator",
+  "categoryId": "education",
+  "shortDescription": "Daily screen hours expanded to weekly, yearly and waking-day share.",
+  "keywords": [
+   "screen time",
+   "phone usage"
+  ],
+  "featured": false,
+  "icon": "Smartphone",
+  "howToSteps": [
+   "Enter phone, TV and computer hours.",
+   "See weekly and yearly totals."
+  ],
+  "faqs": [
+   {
+    "q": "Is all screen time bad?",
+    "a": "Work/school use differs from recreational use; guidelines target the latter."
+   }
+  ]
+ },
+ {
+  "slug": "protein-intake-calculator",
+  "name": "Protein Intake Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Daily protein target by body weight and goal.",
+  "keywords": [
+   "protein",
+   "nutrition",
+   "muscle"
+  ],
+  "featured": false,
+  "icon": "Dumbbell",
+  "howToSteps": [
+   "Enter body weight.",
+   "Pick your goal.",
+   "See grams per day and per meal."
+  ],
+  "faqs": [
+   {
+    "q": "How much protein for muscle?",
+    "a": "Research supports about 1.6–2.2 g/kg/day for muscle gain."
+   }
+  ]
+ },
+ {
+  "slug": "fiber-intake-calculator",
+  "name": "Fiber Intake Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Daily fiber target from calories (14 g per 1,000 kcal).",
+  "keywords": [
+   "fiber",
+   "nutrition"
+  ],
+  "featured": false,
+  "icon": "Leaf",
+  "howToSteps": [
+   "Enter daily calories.",
+   "Enter current fiber.",
+   "See target and shortfall."
+  ],
+  "faqs": [
+   {
+    "q": "What is the guideline?",
+    "a": "About 14 g per 1,000 kcal, roughly 25–38 g/day for adults."
+   }
+  ]
+ },
+ {
+  "slug": "sugar-intake-checker",
+  "name": "Sugar Intake Checker",
+  "categoryId": "calculators",
+  "shortDescription": "Added sugar in teaspoons and percent of the daily guideline.",
+  "keywords": [
+   "sugar",
+   "added sugar"
+  ],
+  "featured": false,
+  "icon": "Coffee",
+  "howToSteps": [
+   "Enter added sugar grams.",
+   "Pick the guideline group.",
+   "See teaspoons and percent."
+  ],
+  "faqs": [
+   {
+    "q": "Does fruit sugar count?",
+    "a": "No — the guideline covers added sugar, not sugar in whole fruit or milk."
+   }
+  ]
+ },
+ {
+  "slug": "sodium-intake-checker",
+  "name": "Sodium Intake Checker",
+  "categoryId": "calculators",
+  "shortDescription": "Sodium versus the 2,300 mg guideline, converted to salt grams.",
+  "keywords": [
+   "sodium",
+   "salt"
+  ],
+  "featured": false,
+  "icon": "Droplet",
+  "howToSteps": [
+   "Enter sodium in mg.",
+   "See percent of guideline and salt equivalent."
+  ],
+  "faqs": [
+   {
+    "q": "Sodium vs salt?",
+    "a": "Salt is about 40% sodium; multiply sodium by 2.54 to get salt."
+   }
+  ]
+ },
+ {
+  "slug": "cholesterol-ratio-calculator",
+  "name": "Cholesterol Ratio Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "TC/HDL, LDL/HDL, non-HDL and TG/HDL ratios from a lipid panel.",
+  "keywords": [
+   "cholesterol",
+   "hdl",
+   "ldl"
+  ],
+  "featured": false,
+  "icon": "HeartPulse",
+  "howToSteps": [
+   "Enter your lipid panel values.",
+   "See the ratios."
+  ],
+  "faqs": [
+   {
+    "q": "Is this medical advice?",
+    "a": "No — information only; discuss results with your clinician."
+   }
+  ]
+ },
+ {
+  "slug": "waist-hip-ratio-calculator",
+  "name": "Waist-Hip Ratio Calculator",
+  "categoryId": "calculators",
+  "shortDescription": "Waist-to-hip ratio against WHO reference cut-offs.",
+  "keywords": [
+   "waist hip ratio",
+   "whr"
+  ],
+  "featured": false,
+  "icon": "Scale",
+  "howToSteps": [
+   "Measure waist and hip.",
+   "Enter both values.",
+   "See ratio vs WHO reference."
+  ],
+  "faqs": [
+   {
+    "q": "How do I measure?",
+    "a": "Waist at narrowest point, hips at widest, tape level."
+   }
+  ]
+ },
+ {
+  "slug": "regex-generator-basic",
+  "name": "Regex Generator (Basic)",
+  "categoryId": "developer",
+  "shortDescription": "Ready-made regex patterns for email, phone, URL, date and more, with a live tester.",
+  "keywords": [
+   "regex",
+   "pattern",
+   "email regex",
+   "validation"
+  ],
+  "featured": true,
+  "icon": "Regex",
+  "howToSteps": [
+   "Pick what you want to match.",
+   "Test it against your own string.",
+   "Copy the pattern."
+  ],
+  "faqs": [
+   {
+    "q": "Is the email pattern fully RFC-correct?",
+    "a": "No regex fully is — it is a practical pattern; confirm addresses by sending mail."
+   }
+  ]
+ },
+ {
+  "slug": "systemd-timer-generator",
+  "name": "systemd Timer Generator",
+  "categoryId": "developer",
+  "shortDescription": "Generate .service and .timer units to schedule jobs on Linux.",
+  "keywords": [
+   "systemd",
+   "timer",
+   "cron alternative",
+   "linux schedule"
+  ],
+  "featured": false,
+  "icon": "AlarmClock",
+  "howToSteps": [
+   "Name the job and command.",
+   "Pick a schedule.",
+   "Save both units and enable the timer."
+  ],
+  "faqs": [
+   {
+    "q": "Which timezone do times use?",
+    "a": "The server local timezone, unless you append a zone to OnCalendar."
+   }
+  ]
+ },
+ {
+  "slug": "github-actions-workflow-generator",
+  "name": "GitHub Actions Workflow Generator",
+  "categoryId": "developer",
+  "shortDescription": "CI, Pages deploy, Python and Docker workflow YAML templates.",
+  "keywords": [
+   "github actions",
+   "ci",
+   "workflow",
+   "yaml"
+  ],
+  "featured": true,
+  "icon": "GitBranch",
+  "howToSteps": [
+   "Pick a template.",
+   "Set branch and options.",
+   "Save as .github/workflows/main.yml."
+  ],
+  "faqs": [
+   {
+    "q": "Where does the file go?",
+    "a": "In .github/workflows/ in your repository."
+   }
+  ]
+ },
+ {
+  "slug": "package-json-generator",
+  "name": "package.json Generator",
+  "categoryId": "developer",
+  "shortDescription": "Build a valid package.json with scripts, license and module type.",
+  "keywords": [
+   "package.json",
+   "npm",
+   "node"
+  ],
+  "featured": false,
+  "icon": "FileJson",
+  "howToSteps": [
+   "Fill in name, version and author.",
+   "Toggle the scripts you need.",
+   "Download package.json."
+  ],
+  "faqs": [
+   {
+    "q": "How do I add dependencies?",
+    "a": "Run npm install <package> so versions are recorded accurately."
+   }
+  ]
+ },
+ {
+  "slug": "tsconfig-generator",
+  "name": "tsconfig Generator",
+  "categoryId": "developer",
+  "shortDescription": "TypeScript config with target, module, JSX and strict options.",
+  "keywords": [
+   "tsconfig",
+   "typescript",
+   "config"
+  ],
+  "featured": false,
+  "icon": "FileCode2",
+  "howToSteps": [
+   "Choose target and module system.",
+   "Toggle strict and declarations.",
+   "Download tsconfig.json."
+  ],
+  "faqs": [
+   {
+    "q": "Which moduleResolution should I use?",
+    "a": "bundler for Vite/webpack, node for CommonJS — the generator picks for you."
+   }
+  ]
+ },
+ {
+  "slug": "eslint-config-generator",
+  "name": "ESLint Config Generator",
+  "categoryId": "developer",
+  "shortDescription": "Modern flat eslint.config.js for JS, TS and React stacks.",
+  "keywords": [
+   "eslint",
+   "flat config",
+   "lint"
+  ],
+  "featured": false,
+  "icon": "ListChecks",
+  "howToSteps": [
+   "Pick your stack and environment.",
+   "Copy the config.",
+   "Install the listed packages."
+  ],
+  "faqs": [
+   {
+    "q": "Is this the new flat config?",
+    "a": "Yes, eslint.config.js for ESLint 9+."
+   }
+  ]
+ },
+ {
+  "slug": "prettier-config-generator",
+  "name": "Prettier Config Generator",
+  "categoryId": "developer",
+  "shortDescription": "Build a .prettierrc with width, quotes, semicolons and commas.",
+  "keywords": [
+   "prettier",
+   "formatter",
+   "code style"
+  ],
+  "featured": false,
+  "icon": "Paintbrush",
+  "howToSteps": [
+   "Adjust the style options.",
+   "Preview the sample line.",
+   "Download .prettierrc."
+  ],
+  "faqs": [
+   {
+    "q": "Do I need every option listed?",
+    "a": "No, but listing them makes the team style explicit."
+   }
+  ]
+ },
+ {
+  "slug": "vite-config-generator",
+  "name": "Vite Config Generator",
+  "categoryId": "developer",
+  "shortDescription": "vite.config.ts for React, Vue or vanilla with alias and base path.",
+  "keywords": [
+   "vite",
+   "config",
+   "bundler"
+  ],
+  "featured": false,
+  "icon": "Zap",
+  "howToSteps": [
+   "Pick framework and port.",
+   "Set the base path.",
+   "Download vite.config.ts."
+  ],
+  "faqs": [
+   {
+    "q": "What base for GitHub Pages?",
+    "a": "Use /your-repo-name/ so assets resolve under the project path."
+   }
+  ]
+ },
+ {
+  "slug": "webpack-config-generator",
+  "name": "Webpack Config Generator",
+  "categoryId": "developer",
+  "shortDescription": "webpack.config.js with loaders, HTML plugin and dev server.",
+  "keywords": [
+   "webpack",
+   "config",
+   "bundler"
+  ],
+  "featured": false,
+  "icon": "Boxes",
+  "howToSteps": [
+   "Set entry and mode.",
+   "Toggle CSS/TypeScript/images.",
+   "Download config and install packages."
+  ],
+  "faqs": [
+   {
+    "q": "Vite or webpack?",
+    "a": "Vite for most new projects; webpack for complex custom pipelines."
+   }
+  ]
+ },
+ {
+  "slug": "env-example-generator",
+  "name": ".env.example Generator",
+  "categoryId": "developer",
+  "shortDescription": "Strip secret values from a .env file, keep keys and comments.",
+  "keywords": [
+   "env",
+   "dotenv",
+   "secrets",
+   "example"
+  ],
+  "featured": false,
+  "icon": "KeyRound",
+  "howToSteps": [
+   "Paste your .env contents.",
+   "Check the stripped output.",
+   "Commit .env.example, never the real .env."
+  ],
+  "faqs": [
+   {
+    "q": "Are my secrets uploaded?",
+    "a": "No — stripping happens entirely in your browser."
+   }
+  ]
+ },
+ {
+  "slug": "license-generator",
+  "name": "License Generator",
+  "categoryId": "developer",
+  "shortDescription": "Full MIT, ISC, BSD and Unlicense texts with your name and year.",
+  "keywords": [
+   "license",
+   "mit",
+   "open source"
+  ],
+  "featured": true,
+  "icon": "ScrollText",
+  "howToSteps": [
+   "Pick a license.",
+   "Enter holder and year.",
+   "Save as LICENSE in your repo."
+  ],
+  "faqs": [
+   {
+    "q": "Where is GPL/Apache?",
+    "a": "Those texts are long — get the official text from choosealicense.com."
+   }
+  ]
+ },
+ {
+  "slug": "readme-generator",
+  "name": "README Generator",
+  "categoryId": "developer",
+  "shortDescription": "Project README with features, install, usage, badges and license.",
+  "keywords": [
+   "readme",
+   "markdown",
+   "github"
+  ],
+  "featured": true,
+  "icon": "BookOpen",
+  "howToSteps": [
+   "Fill in project details.",
+   "Toggle badges and contributing.",
+   "Download README.md."
+  ],
+  "faqs": [
+   {
+    "q": "Why are badges broken?",
+    "a": "They need a public repo matching the owner/name you entered."
+   }
+  ]
+ },
+ {
+  "slug": "changelog-generator",
+  "name": "Changelog Generator",
+  "categoryId": "developer",
+  "shortDescription": "Keep a Changelog format release notes from Added/Changed/Fixed lists.",
+  "keywords": [
+   "changelog",
+   "release notes",
+   "keep a changelog"
+  ],
+  "featured": false,
+  "icon": "ListOrdered",
+  "howToSteps": [
+   "Enter version and date.",
+   "List changes per section.",
+   "Download CHANGELOG.md."
+  ],
+  "faqs": [
+   {
+    "q": "How do I add the next release?",
+    "a": "Prepend a new version block above the previous one."
+   }
+  ]
+ },
+ {
+  "slug": "commit-message-generator",
+  "name": "Commit Message Generator",
+  "categoryId": "developer",
+  "shortDescription": "Conventional Commits messages with scope and breaking changes.",
+  "keywords": [
+   "git",
+   "commit",
+   "conventional commits"
+  ],
+  "featured": false,
+  "icon": "GitBranch",
+  "howToSteps": [
+   "Pick type and scope.",
+   "Write an imperative subject.",
+   "Copy the message."
+  ],
+  "faqs": [
+   {
+    "q": "Why 72 characters?",
+    "a": "Longer headers wrap badly in git log and GitHub lists."
+   }
+  ]
+ },
+ {
+  "slug": "branch-name-generator",
+  "name": "Branch Name Generator",
+  "categoryId": "developer",
+  "shortDescription": "Consistent feature/ticket/description branch names plus git commands.",
+  "keywords": [
+   "git",
+   "branch",
+   "naming"
+  ],
+  "featured": false,
+  "icon": "Merge",
+  "howToSteps": [
+   "Pick branch type.",
+   "Add ticket and description.",
+   "Copy the git commands."
+  ],
+  "faqs": [
+   {
+    "q": "Why lowercase kebab-case?",
+    "a": "It avoids case-sensitivity surprises across operating systems."
+   }
+  ]
+ },
+ {
+  "slug": "text-to-pdf-converter",
+  "name": "Text to PDF Converter",
+  "categoryId": "pdf",
+  "shortDescription": "Turn plain text into a clean, selectable-text PDF.",
+  "keywords": [
+   "text to pdf",
+   "txt to pdf",
+   "document"
+  ],
+  "featured": true,
+  "icon": "FileText",
+  "howToSteps": [
+   "Paste text or drop a .txt file.",
+   "Set title, size and page.",
+   "Download the PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Is the text selectable?",
+    "a": "Yes — real PDF text, not a screenshot."
+   }
+  ]
+ },
+ {
+  "slug": "markdown-to-pdf",
+  "name": "Markdown to PDF",
+  "categoryId": "pdf",
+  "shortDescription": "Render Markdown headings, lists and code into a PDF.",
+  "keywords": [
+   "markdown to pdf",
+   "md to pdf"
+  ],
+  "featured": false,
+  "icon": "FileText",
+  "howToSteps": [
+   "Paste Markdown or drop a .md file.",
+   "Pick page size.",
+   "Download the PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Are tables and images rendered?",
+    "a": "No — basic renderer; use browser Print to PDF for full styling."
+   }
+  ]
+ },
+ {
+  "slug": "csv-splitter",
+  "name": "CSV Splitter",
+  "categoryId": "audio-file",
+  "shortDescription": "Split a CSV into row chunks, each with the header, as a ZIP.",
+  "keywords": [
+   "csv",
+   "split",
+   "zip"
+  ],
+  "featured": false,
+  "icon": "Scissors",
+  "howToSteps": [
+   "Paste or drop a CSV.",
+   "Set rows per file.",
+   "Download the ZIP."
+  ],
+  "faqs": [
+   {
+    "q": "Are quoted commas handled?",
+    "a": "Yes, RFC 4180 parsing and re-escaping."
+   }
+  ]
+ },
+ {
+  "slug": "csv-merger",
+  "name": "CSV Merger",
+  "categoryId": "audio-file",
+  "shortDescription": "Merge CSV files with matching headers, optional dedupe.",
+  "keywords": [
+   "csv",
+   "merge",
+   "combine"
+  ],
+  "featured": false,
+  "icon": "Merge",
+  "howToSteps": [
+   "Drop files or paste two CSVs.",
+   "Check headers match.",
+   "Download merged.csv."
+  ],
+  "faqs": [
+   {
+    "q": "What if headers differ?",
+    "a": "The tool refuses and names the mismatched file."
+   }
+  ]
+ },
+ {
+  "slug": "json-splitter-merger",
+  "name": "JSON Splitter & Merger",
+  "categoryId": "audio-file",
+  "shortDescription": "Split a JSON array into chunk files, or merge arrays into one.",
+  "keywords": [
+   "json",
+   "split",
+   "merge",
+   "array"
+  ],
+  "featured": false,
+  "icon": "FileJson",
+  "howToSteps": [
+   "Pick split or merge mode.",
+   "Paste JSON or drop files.",
+   "Download ZIP or merged.json."
+  ],
+  "faqs": [
+   {
+    "q": "Does merge flatten deeply?",
+    "a": "One level only — nested arrays inside items stay intact."
+   }
+  ]
+ },
+ {
+  "slug": "image-exif-remover",
+  "name": "EXIF Remover",
+  "categoryId": "image",
+  "shortDescription": "Strip EXIF, GPS and camera metadata from photos by re-encoding locally.",
+  "keywords": [
+   "exif",
+   "metadata",
+   "privacy",
+   "gps"
+  ],
+  "featured": true,
+  "icon": "FileImage",
+  "howToSteps": [
+   "Open the EXIF Remover and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "image-dpi-converter",
+  "name": "Image DPI Converter",
+  "categoryId": "image",
+  "shortDescription": "Set PNG pHYs or JPEG JFIF DPI metadata exactly, without recompression.",
+  "keywords": [
+   "dpi",
+   "print",
+   "png",
+   "jpeg",
+   "300 dpi"
+  ],
+  "featured": true,
+  "icon": "Ratio",
+  "howToSteps": [
+   "Open the Image DPI Converter and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "svg-optimizer",
+  "name": "SVG Optimizer",
+  "categoryId": "developer",
+  "shortDescription": "Remove SVG comments, metadata and whitespace for smaller files.",
+  "keywords": [
+   "svg",
+   "minify",
+   "optimize"
+  ],
+  "featured": false,
+  "icon": "CodeXml",
+  "howToSteps": [
+   "Open the SVG Optimizer and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "svg-to-css-background",
+  "name": "SVG to CSS Background",
+  "categoryId": "developer",
+  "shortDescription": "Turn SVG markup into a CSS background data URI.",
+  "keywords": [
+   "svg",
+   "css",
+   "background",
+   "data uri"
+  ],
+  "featured": false,
+  "icon": "Paintbrush",
+  "howToSteps": [
+   "Open the SVG to CSS Background and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "border-image-generator",
+  "name": "Gradient Border Generator",
+  "categoryId": "developer",
+  "shortDescription": "Gradient, striped and radial borders with rounded corners in CSS.",
+  "keywords": [
+   "css",
+   "border",
+   "gradient"
+  ],
+  "featured": false,
+  "icon": "Square",
+  "howToSteps": [
+   "Open the Gradient Border Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "list-style-generator",
+  "name": "List Style Generator",
+  "categoryId": "developer",
+  "shortDescription": "Style list markers: bullets, numbers, checkmarks and stars.",
+  "keywords": [
+   "css",
+   "list",
+   "marker"
+  ],
+  "featured": false,
+  "icon": "ListOrdered",
+  "howToSteps": [
+   "Open the List Style Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "table-style-generator",
+  "name": "Table Style Generator",
+  "categoryId": "developer",
+  "shortDescription": "Striped, hoverable HTML tables with rounded corners.",
+  "keywords": [
+   "css",
+   "table"
+  ],
+  "featured": false,
+  "icon": "Table",
+  "howToSteps": [
+   "Open the Table Style Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "form-style-generator",
+  "name": "Form Style Generator",
+  "categoryId": "developer",
+  "shortDescription": "Clean form inputs, focus rings and buttons in pure CSS.",
+  "keywords": [
+   "css",
+   "form",
+   "input"
+  ],
+  "featured": false,
+  "icon": "FilePen",
+  "howToSteps": [
+   "Open the Form Style Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "card-ui-generator",
+  "name": "Card UI Generator",
+  "categoryId": "developer",
+  "shortDescription": "Content cards with shadow, radius and hover lift.",
+  "keywords": [
+   "css",
+   "card",
+   "ui"
+  ],
+  "featured": false,
+  "icon": "LayoutGrid",
+  "howToSteps": [
+   "Open the Card UI Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "navbar-generator",
+  "name": "Navbar Generator",
+  "categoryId": "developer",
+  "shortDescription": "Responsive sticky navigation bar HTML and CSS.",
+  "keywords": [
+   "html",
+   "navbar",
+   "navigation",
+   "header"
+  ],
+  "featured": false,
+  "icon": "Monitor",
+  "howToSteps": [
+   "Open the Navbar Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "footer-generator",
+  "name": "Footer Generator",
+  "categoryId": "developer",
+  "shortDescription": "Multi-column responsive website footer snippet.",
+  "keywords": [
+   "html",
+   "footer"
+  ],
+  "featured": false,
+  "icon": "RectangleHorizontal",
+  "howToSteps": [
+   "Open the Footer Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "hero-section-generator",
+  "name": "Hero Section Generator",
+  "categoryId": "developer",
+  "shortDescription": "Landing-page hero with fluid headline and CTA buttons.",
+  "keywords": [
+   "html",
+   "hero",
+   "landing"
+  ],
+  "featured": true,
+  "icon": "Sparkles",
+  "howToSteps": [
+   "Open the Hero Section Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "pricing-table-generator",
+  "name": "Pricing Table Generator",
+  "categoryId": "developer",
+  "shortDescription": "Three-plan pricing table with a highlighted tier.",
+  "keywords": [
+   "html",
+   "pricing",
+   "plans"
+  ],
+  "featured": false,
+  "icon": "ChartColumn",
+  "howToSteps": [
+   "Open the Pricing Table Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "faq-section-generator",
+  "name": "FAQ Section Generator",
+  "categoryId": "developer",
+  "shortDescription": "Accessible FAQ accordion with native details elements.",
+  "keywords": [
+   "html",
+   "faq",
+   "accordion"
+  ],
+  "featured": false,
+  "icon": "ListChecks",
+  "howToSteps": [
+   "Open the FAQ Section Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "modal-generator",
+  "name": "Modal Generator",
+  "categoryId": "developer",
+  "shortDescription": "Accessible dialog modal with backdrop and result handling.",
+  "keywords": [
+   "html",
+   "modal",
+   "dialog",
+   "popup"
+  ],
+  "featured": false,
+  "icon": "MousePointerClick",
+  "howToSteps": [
+   "Open the Modal Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "toast-notification-generator",
+  "name": "Toast Notification Generator",
+  "categoryId": "developer",
+  "shortDescription": "Success, error, info and warning toast notifications.",
+  "keywords": [
+   "javascript",
+   "toast",
+   "notification"
+  ],
+  "featured": false,
+  "icon": "Megaphone",
+  "howToSteps": [
+   "Open the Toast Notification Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "countdown-timer-widget-generator",
+  "name": "Countdown Timer Widget",
+  "categoryId": "developer",
+  "shortDescription": "Embeddable days/hours/minutes/seconds countdown snippet.",
+  "keywords": [
+   "countdown",
+   "timer",
+   "widget",
+   "embed"
+  ],
+  "featured": false,
+  "icon": "Timer",
+  "howToSteps": [
+   "Open the Countdown Timer Widget and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "back-to-top-button-generator",
+  "name": "Back to Top Button",
+  "categoryId": "developer",
+  "shortDescription": "Smooth scroll-to-top button that appears on scroll.",
+  "keywords": [
+   "javascript",
+   "scroll",
+   "button"
+  ],
+  "featured": false,
+  "icon": "RotateCw",
+  "howToSteps": [
+   "Open the Back to Top Button and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "cookie-consent-banner-generator",
+  "name": "Cookie Consent Banner",
+  "categoryId": "developer",
+  "shortDescription": "Consent banner that remembers the choice, no tracking.",
+  "keywords": [
+   "cookie",
+   "consent",
+   "gdpr",
+   "banner"
+  ],
+  "featured": false,
+  "icon": "ShieldCheck",
+  "howToSteps": [
+   "Open the Cookie Consent Banner and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "social-share-buttons-generator",
+  "name": "Social Share Buttons",
+  "categoryId": "social",
+  "shortDescription": "Share-intent buttons for X, Facebook, LinkedIn, WhatsApp and more.",
+  "keywords": [
+   "share",
+   "social",
+   "buttons"
+  ],
+  "featured": true,
+  "icon": "Link2",
+  "howToSteps": [
+   "Open the Social Share Buttons and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "whatsapp-link-generator",
+  "name": "WhatsApp Link Generator",
+  "categoryId": "generators",
+  "shortDescription": "Create wa.me chat links with a prefilled message.",
+  "keywords": [
+   "whatsapp",
+   "wa.me",
+   "chat",
+   "link"
+  ],
+  "featured": true,
+  "icon": "MessagesSquare",
+  "howToSteps": [
+   "Open the WhatsApp Link Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "telegram-link-generator",
+  "name": "Telegram Link Generator",
+  "categoryId": "generators",
+  "shortDescription": "Telegram share links and profile or channel links.",
+  "keywords": [
+   "telegram",
+   "share",
+   "link"
+  ],
+  "featured": false,
+  "icon": "AtSign",
+  "howToSteps": [
+   "Open the Telegram Link Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "mailto-link-generator",
+  "name": "Mailto Link Generator",
+  "categoryId": "generators",
+  "shortDescription": "Email links with subject, body and CC prefilled.",
+  "keywords": [
+   "mailto",
+   "email",
+   "link"
+  ],
+  "featured": false,
+  "icon": "Mail",
+  "howToSteps": [
+   "Open the Mailto Link Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "sms-link-generator",
+  "name": "SMS Link Generator",
+  "categoryId": "generators",
+  "shortDescription": "Text-message links with a prefilled body for iOS and Android.",
+  "keywords": [
+   "sms",
+   "text",
+   "link"
+  ],
+  "featured": false,
+  "icon": "MessagesSquare",
+  "howToSteps": [
+   "Open the SMS Link Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
+ },
+ {
+  "slug": "google-maps-link-generator",
+  "name": "Google Maps Link Generator",
+  "categoryId": "generators",
+  "shortDescription": "Maps links for places, coordinates and directions.",
+  "keywords": [
+   "google maps",
+   "location",
+   "directions",
+   "link"
+  ],
+  "featured": false,
+  "icon": "MapPin",
+  "howToSteps": [
+   "Open the Google Maps Link Generator and adjust the options.",
+   "Check the live preview or result.",
+   "Copy the generated code or download the result."
+  ],
+  "faqs": [
+   {
+    "q": "Does this run on a server?",
+    "a": "No — everything runs locally in your browser. Nothing is uploaded."
+   },
+   {
+    "q": "Is it free?",
+    "a": "Yes, completely free with no sign-up."
+   }
+  ]
  }
 ]

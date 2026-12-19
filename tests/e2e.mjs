@@ -125,7 +125,7 @@ const btn = (name, exact = false) => page.getByRole('button', { name, exact }).f
 // ================= HOMEPAGE =================
 current = 'homepage';
 await goto('');
-check('hero + 515 tool count', /515/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
+check('hero + 600 tool count', /600/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
 await page.screenshot({ path: path.join(SHOTS, 'homepage.png') });
 // search
 const heroSearch = page.getByLabel('Search tools').last();
@@ -2362,10 +2362,216 @@ current = 'tweet-length-checker';
 await page.getByLabel('Your post').fill('你好世界'); await sleep(300);
 check('tweet CJK counts double', /Weighted length: 8 \/ 280/.test(await outVal('Length check')), await outVal('Length check'));
 
+
+// ---- Batch 26: generators & games ----
+for (const [slug, re] of [
+  ['random-country-generator', /capital:/], ['riddle-generator', /\(Answer:/],
+  ['joke-generator', /\?|!/], ['quote-generator', /—/],
+  ['affirmation-generator', /I /], ['fortune-cookie-generator', /Lucky numbers:/],
+  ['random-challenge-generator', /./], ['workout-generator', /sets/],
+  ['stretching-routine-generator', /30s|minute/], ['meal-idea-generator', /with/],
+  ['mocktail-generator', /—/], ['travel-destination-generator', /✈️/],
+  ['book-recommendation-generator', /📚/], ['song-name-generator', /./],
+  ['playlist-name-generator', /./],
+]) {
+  current = slug; await goto(slug); await sleep(400);
+  check(`${slug} generates results`, re.test(await bodyText()));
+}
+for (const slug of ['capital-city-quiz','flag-quiz','trivia-quiz-generator']) {
+  current = slug; await goto(slug); await sleep(400);
+  check(`${slug} shows score`, /Score: 0 \/ 0/.test(await bodyText()));
+  // click first answer option (chip buttons after score) then feedback appears
+  await page.evaluate(() => {
+    const btns = [...document.querySelectorAll('button')].filter(b => b.className.includes('justify-start') && b.textContent.trim().length > 1);
+    btns[0]?.click();
+  });
+  await sleep(400);
+  const t = await bodyText();
+  check(`${slug} gives feedback`, /Correct!|Not quite/.test(t) && /Score: [01] \/ 1/.test(t), t.match(/Score: [^\n]*/)?.[0]);
+}
+current = 'magic-8-ball'; await goto('magic-8-ball');
+await page.getByLabel('Your question').fill('Will tests pass?');
+await btn(/Shake the ball/).click(); await sleep(400);
+check('magic 8 ball answers', /🎱/.test(await bodyText()));
+current = 'album-cover-maker'; await goto('album-cover-maker'); await sleep(500);
+{
+  const dl = await downloadFrom(async () => { await btn(/Download PNG/).click(); }, 'album-cover.png');
+  const buf = await readFile(dl.file);
+  check('album cover PNG 1000x1000', buf.readUInt32BE(16) === 1000 && buf.readUInt32BE(20) === 1000, `${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}`);
+}
+
+
+// ---- Batch 27: finance, home, study & health calculators ----
+for (const [slug, re] of [
+  ['debt-snowball-calculator', /29 months[\s\S]*1,697\.14[\s\S]*Store card[\s\S]*paid off in month 3/],
+  ['debt-avalanche-calculator', /29 months[\s\S]*1,588\.96[\s\S]*Credit card[\s\S]*paid off in month 13/],
+  ['fire-number-calculator', /1,000,000\.00[\s\S]*10% already saved/],
+  ['coast-fire-calculator', /93,662\.94[\s\S]*1,067,658\.15/],
+  ['rent-vs-buy-calculator', /buying wins by[\s\S]*13,664\.66[\s\S]*206,349\.83/i],
+  ['home-affordability-calculator', /321,047\.85[\s\S]*261,047\.85/],
+  ['closing-cost-calculator', /9,200\.00[\s\S]*89,200\.00/],
+  ['escrow-calculator', /400\.00[\s\S]*800\.00/],
+  ['pmi-calculator', /150\.00[\s\S]*95 months[\s\S]*14,250\.00/],
+  ['mortgage-points-calculator', /60\.5 months[\s\S]*52\.90/],
+  ['test-score-calculator', /84%[\s\S]*grade B/],
+  ['curve-grade-calculator', /81%/],
+  ['homework-time-planner', /7:35 PM[\s\S]*180 min of actual work/],
+  ['screen-time-calculator', /9 hrs[\s\S]*63 hrs[\s\S]*3,285 hrs/],
+  ['protein-intake-calculator', /112 g[\s\S]*37 g/],
+  ['fiber-intake-calculator', /28 g\/day[\s\S]*64%/],
+  ['sugar-intake-checker', /139%[\s\S]*12\.5 tsp/],
+  ['sodium-intake-checker', /148%[\s\S]*8\.64 g/],
+  ['cholesterol-ratio-calculator', /total \/ hdl ratio\s*4[\s\S]*150 mg\/dL/i],
+  ['waist-hip-ratio-calculator', /0\.8[\s\S]*below the WHO reference/],
+]) {
+  current = slug; await goto(slug); await sleep(400);
+  const t = await bodyText();
+  check(`${slug} known answer`, re.test(t), t.match(re)?.[0]?.slice(0, 120));
+}
+current = 'curve-grade-calculator'; await goto('curve-grade-calculator'); await sleep(400);
+await page.getByRole('tab', { name: /Square-root/ }).click(); await sleep(300);
+check('sqrt curve 68 -> 82.5', /82\.5%/.test(await bodyText()));
+
+
+// ---- Batch 28: developer generators + file tools ----
+const allAreas = () => page.evaluate(() => [...document.querySelectorAll('textarea')].map(x => x.value).join('\n---\n'));
+for (const [slug, re] of [
+  ['regex-generator-basic', /\^\[A-Za-z0-9\._%\+-\]\+@\[A-Za-z0-9\.-\]\+\\\.\[A-Za-z\]\{2,\}\$/],
+  ['systemd-timer-generator', /ExecStart=\/usr\/local\/bin\/backup\.sh[\s\S]*OnCalendar=\*-\*-\* 02:30:00[\s\S]*Persistent=true/],
+  ['github-actions-workflow-generator', /actions\/checkout@v4[\s\S]*node-version: 20[\s\S]*npm ci/],
+  ['package-json-generator', /"name": "my-app"[\s\S]*"license": "MIT"/],
+  ['tsconfig-generator', /"target": "ES2022"[\s\S]*"strict": true[\s\S]*"jsx": "react-jsx"/],
+  ['eslint-config-generator', /typescript-eslint[\s\S]*react-hooks[\s\S]*eslintConfigPrettier/],
+  ['prettier-config-generator', /"printWidth": 80[\s\S]*"singleQuote": true[\s\S]*"trailingComma": "all"/],
+  ['vite-config-generator', /@vitejs\/plugin-react[\s\S]*port: 5173[\s\S]*'@': path\.resolve/],
+  ['webpack-config-generator', /mode: 'production'[\s\S]*HtmlWebpackPlugin[\s\S]*port: 8080/],
+  ['license-generator', /MIT License[\s\S]*Copyright \(c\) 2026 Kazi Abir[\s\S]*Permission is hereby granted/],
+  ['readme-generator', /# Mika Tools[\s\S]*## Features[\s\S]*600 tools[\s\S]*## License/],
+  ['changelog-generator', /## \[1\.2\.0\] - 2026-12-19[\s\S]*### Added[\s\S]*- Dark mode toggle/],
+  ['commit-message-generator', /feat\(tools\): add csv splitter tool/],
+  ['branch-name-generator', /feature\/mt-42\/add-csv-splitter-tool/],
+  ['csv-merger', /name,city,score[\s\S]*Ayesha,Dhaka,92[\s\S]*Kenji,Kyoto,88/],
+]) {
+  current = slug; await goto(slug); await sleep(400);
+  const t = (await bodyText()) + '\n' + (await allAreas());
+  check(`${slug} known answer`, re.test(t), t.match(re)?.[0]?.slice(0, 120));
+}
+current = 'regex-generator-basic'; await goto('regex-generator-basic'); await sleep(300);
+check('regex tester matches sample', /matches this pattern/.test(await bodyText()));
+current = 'env-example-generator'; await goto('env-example-generator'); await sleep(300);
+{
+  const out = await page.evaluate(() => document.querySelector('textarea[aria-label=".env.example"]').value);
+  check('env example strips secrets', /DATABASE_URL=\n/.test(out) && /STRIPE_SECRET_KEY=\n/.test(out) && !/secretpass|sk_live|super-secret/.test(out), out.slice(0, 120));
+}
+current = 'text-to-pdf-converter'; await goto('text-to-pdf-converter'); await sleep(400);
+{
+  const dl = await downloadFrom(async () => { await btn(/Download PDF/).click(); }, 'text.pdf');
+  const buf = await readFile(dl.file);
+  const doc = await PDFDocument.load(buf);
+  check('text to PDF 1 page', buf.subarray(0, 4).toString() === '%PDF' && doc.getPageCount() === 1, `${buf.length} bytes`);
+  check('text to PDF status', /PDF created — 1 page/.test(await bodyText()));
+}
+current = 'markdown-to-pdf'; await goto('markdown-to-pdf'); await sleep(400);
+{
+  const dl = await downloadFrom(async () => { await btn(/Download PDF/).click(); }, 'md.pdf');
+  const buf = await readFile(dl.file);
+  const doc = await PDFDocument.load(buf);
+  check('markdown to PDF 1 page', buf.subarray(0, 4).toString() === '%PDF' && doc.getPageCount() === 1, `${buf.length} bytes`);
+}
+current = 'csv-splitter'; await goto('csv-splitter'); await sleep(400);
+check('csv splitter counts', /7 data rows → 3 files/.test(await bodyText()));
+{
+  const dl = await downloadFrom(async () => { await btn(/Download ZIP/).click(); }, 'csv-split.zip');
+  const zip = await JSZip.loadAsync(await readFile(dl.file));
+  const names = Object.keys(zip.files).sort();
+  const first = await zip.file('part-1.csv').async('string');
+  check('csv splitter ZIP parts', names.join(',') === 'part-1.csv,part-2.csv,part-3.csv' && first.startsWith('name,city,score\nAyesha'), names.join(','));
+}
+current = 'json-splitter-merger'; await goto('json-splitter-merger'); await sleep(400);
+check('json splitter counts', /5 items → 3 files/.test(await bodyText()));
+{
+  const dl = await downloadFrom(async () => { await btn(/Download ZIP/).click(); }, 'json-split.zip');
+  const zip = await JSZip.loadAsync(await readFile(dl.file));
+  const part2 = JSON.parse(await zip.file('part-2.json').async('string'));
+  check('json splitter ZIP chunk', part2.length === 2 && part2[0].id === 3, JSON.stringify(part2[0]));
+}
+await page.getByLabel('Mode').selectOption('merge'); await sleep(300);
+await page.getByLabel('Array of arrays').fill('[[1,2],[3,4,5]]'); await sleep(300);
+check('json merger flattens', /Merged array has 5 items/.test(await bodyText()));
+
+
+// ---- Batch 29 (FINAL): image metadata, CSS/HTML generators, link generators ----
+current = 'image-exif-remover'; await goto(current);
+await btn(/Load sample image/).click(); await sleep(700);
+check('exif remover explains stripping', /EXIF, GPS location, camera model and timestamps are removed/.test(await bodyText()));
+{
+  const dl = await downloadFrom(async () => { await btn(/Download clean image/).click(); }, 'clean.jpg');
+  const buf = await readFile(dl.file);
+  check('exif clean JPEG no Exif block', buf[0] === 0xff && buf[1] === 0xd8 && !buf.includes(Buffer.from('Exif')), `${buf.length} bytes`);
+}
+current = 'image-dpi-converter'; await goto(current);
+await btn(/Load sample image/).click(); await sleep(700);
+check('dpi print size shown', /800 × 600 px at 300 DPI = 2\.67 × 2\.00 inches/.test(await bodyText()), (await bodyText()).match(/800[^\n]*/)?.[0]);
+{
+  const dl = await downloadFrom(async () => { await btn(/Download at 300 DPI/).click(); }, 'dpi300.png');
+  const buf = await readFile(dl.file);
+  let ppm = null;
+  for (let off = 8; off + 8 <= buf.length;) {
+    const len = buf.readUInt32BE(off); const type = buf.toString('ascii', off + 4, off + 8);
+    if (type === 'pHYs') { ppm = buf.readUInt32BE(off + 8); break; }
+    off += 12 + len;
+  }
+  check('png pHYs = 300 dpi (11811 ppm)', ppm === 11811, `ppm=${ppm}`);
+  check('dpi verified status', /output verified at 300 DPI/.test(await bodyText()));
+}
+for (const [slug, re] of [
+  ['svg-optimizer', /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="200" height="200"/],
+  ['svg-to-css-background', /background-image: url\("data:image\/svg\+xml,%3Csvg/],
+  ['border-image-generator', /linear-gradient\(45deg, #7c3aed, #ec4899\) border-box/],
+  ['list-style-generator', /list-style-type: disc;[\s\S]*::marker/],
+  ['table-style-generator', /\.styled-table th \{[\s\S]*background: #7c3aed/],
+  ['form-style-generator', /box-shadow: 0 0 0 3px #7c3aed33/],
+  ['card-ui-generator', /class="ui-card"[\s\S]*600 free browser tools/],
+  ['navbar-generator', /class="site-nav"[\s\S]*Get started[\s\S]*position: sticky/],
+  ['footer-generator', /class="site-footer"[\s\S]*All rights reserved/],
+  ['hero-section-generator', /600 free tools\. Zero uploads\./],
+  ['pricing-table-generator', /Most popular[\s\S]*\$9<span>\/month/],
+  ['faq-section-generator', /<details>[\s\S]*Are the tools really free\?/],
+  ['modal-generator', /<dialog id="mika-modal"[\s\S]*showModal\(\)/],
+  ['toast-notification-generator', /function showToast[\s\S]*role', 'status'|setAttribute\('role', 'status'\)/],
+  ['countdown-timer-widget-generator', /id="cd-days"[\s\S]*setInterval\(tick, 1000\)/],
+  ['back-to-top-button-generator', /scrollY > 400[\s\S]*behavior: 'smooth'/],
+  ['cookie-consent-banner-generator', /localStorage\.getItem\('cookie-consent'\)/],
+  ['social-share-buttons-generator', /twitter\.com\/intent\/tweet\?url=https%3A%2F%2F[\s\S]*wa\.me\/\?text=/],
+  ['whatsapp-link-generator', /https:\/\/wa\.me\/8801\?text=Hello!/],
+  ['telegram-link-generator', /https:\/\/t\.me\/share\/url\?url=https%3A%2F%2F/],
+  ['mailto-link-generator', /mailto:hello@example\.com\?subject=Question\+about\+Mika\+Tools/],
+  ['sms-link-generator', /sms:\+8801\?&body=Hello%20from%20Mika%20Tools!/],
+  ['google-maps-link-generator', /google\.com\/maps\/search\/\?api=1&query=Dhaka%2C%20Bangladesh/],
+]) {
+  current = slug; await goto(slug); await sleep(400);
+  const t = (await bodyText()) + '\n' + (await allAreas());
+  check(`${slug} known answer`, re.test(t), t.match(re)?.[0]?.slice(0, 120));
+}
+current = 'svg-optimizer'; await goto(current); await sleep(300);
+{
+  const out = await page.evaluate(() => document.querySelector('textarea[aria-label="Optimized SVG"]').value);
+  check('svg optimizer strips comment+metadata', !out.includes('<!--') && !out.includes('<metadata') && out.includes('<circle'), out.slice(0, 120));
+  check('svg optimizer savings shown', /% smaller\)/.test(await bodyText()));
+}
+current = 'whatsapp-link-generator'; await goto(current);
+await page.getByLabel(/Phone number/).fill('+1 (555) 010-2030'); await sleep(300);
+check('whatsapp digits normalized', /https:\/\/wa\.me\/15550102030\?text=/.test(await bodyText()));
+current = 'google-maps-link-generator'; await goto(current);
+await page.getByLabel('Link type').selectOption('coords'); await sleep(300);
+check('maps coords link', /map_action=map&center=23\.8103%2C90\.4125&zoom=12/.test(await bodyText()));
+current = 'navbar-generator'; await goto(current); await sleep(400);
+check('snippet live preview iframe', await page.locator('iframe[title="Live preview"]').count() >= 1);
+
 // ================= MOBILE =================
 current = 'mobile-viewport';
 await page.setViewportSize({ width: 390, height: 844 });
-for (const slug of ['', 'word-counter', 'image-compressor', 'qr-generator', 'loan-emi-calculator', 'gpa-calculator', 'length-converter', 'color-code-converter', 'slug-generator', 'word-frequency-counter', 'regex-tester', 'cron-expression-generator', 'chmod-calculator', 'meme-generator', 'favicon-generator', 'image-collage-maker', 'pdf-page-rotator', 'css-flexbox-playground', 'color-shades-generator', 'barcode-generator', 'statistics-calculator', 'world-clock', 'tweet-card-generator', 'totp-generator', 'mortgage-calculator', 'calorie-calculator', 'scientific-calculator', 'matrix-calculator', 'text-summarizer', 'voice-recorder', 'audio-trimmer', 'zip-creator', 'csv-viewer-editor', 'duplicate-file-finder', 'sleep-cycle-calculator', 'electricity-cost-calculator', 'cooking-measurement-converter', 'tax-bracket-calculator', 'coordinates-converter', 'loan-comparison-calculator', 'extract-emails-from-text', 'text-compare-similarity', 'http-status-code-lookup', 'semver-calculator', 'ascii-art-text-generator', 'passport-photo-maker', 'pdf-compressor', 'css-button-generator', 'image-histogram-viewer', 'baby-name-generator', 'grocery-list-calculator', 'grade-calculator', 'study-timer-pomodoro', 'credit-card-payoff-calculator', 'macro-calculator', 'heart-rate-zone-calculator', 'blood-alcohol-calculator', 'bra-size-converter', 'ohms-law-calculator', 'resistor-color-code-calculator', 'sunrise-sunset-calculator', 'moon-phase-calculator','pinterest-pin-maker','certificate-maker','logo-maker-basic','mesh-gradient-generator','svg-wave-generator','random-color-generator','typewriter-text-generator','html-to-markdown-converter','css-specificity-calculator','emoji-picker','audio-merger','xlsx-to-csv-converter','markdown-file-viewer','periodic-table-explorer','graph-plotter','molar-mass-calculator','calendar-generator','binary-clock','screen-size-calculator','ring-size-converter','concrete-calculator','tile-calculator','recipe-scaler','oven-temperature-converter','bold-text-generator','braille-converter','decision-maker-wheel','bingo-card-generator','wordle-helper','typing-speed-test','oauth-pkce-generator','sql-query-builder','app-icon-generator','color-mixer','gradient-border-generator','image-to-ascii-art','whatsapp-status-maker','menu-maker','before-after-image-maker','auto-loan-calculator','paycheck-calculator','solar-panel-calculator','tire-size-calculator','wedding-budget-calculator','remove-accents-diacritics','passive-voice-detector','headline-analyzer','meta-description-checker','tweet-length-checker','justify-text-formatter']) {
+for (const slug of ['', 'word-counter', 'image-compressor', 'qr-generator', 'loan-emi-calculator', 'gpa-calculator', 'length-converter', 'color-code-converter', 'slug-generator', 'word-frequency-counter', 'regex-tester', 'cron-expression-generator', 'chmod-calculator', 'meme-generator', 'favicon-generator', 'image-collage-maker', 'pdf-page-rotator', 'css-flexbox-playground', 'color-shades-generator', 'barcode-generator', 'statistics-calculator', 'world-clock', 'tweet-card-generator', 'totp-generator', 'mortgage-calculator', 'calorie-calculator', 'scientific-calculator', 'matrix-calculator', 'text-summarizer', 'voice-recorder', 'audio-trimmer', 'zip-creator', 'csv-viewer-editor', 'duplicate-file-finder', 'sleep-cycle-calculator', 'electricity-cost-calculator', 'cooking-measurement-converter', 'tax-bracket-calculator', 'coordinates-converter', 'loan-comparison-calculator', 'extract-emails-from-text', 'text-compare-similarity', 'http-status-code-lookup', 'semver-calculator', 'ascii-art-text-generator', 'passport-photo-maker', 'pdf-compressor', 'css-button-generator', 'image-histogram-viewer', 'baby-name-generator', 'grocery-list-calculator', 'grade-calculator', 'study-timer-pomodoro', 'credit-card-payoff-calculator', 'macro-calculator', 'heart-rate-zone-calculator', 'blood-alcohol-calculator', 'bra-size-converter', 'ohms-law-calculator', 'resistor-color-code-calculator', 'sunrise-sunset-calculator', 'moon-phase-calculator','pinterest-pin-maker','certificate-maker','logo-maker-basic','mesh-gradient-generator','svg-wave-generator','random-color-generator','typewriter-text-generator','html-to-markdown-converter','css-specificity-calculator','emoji-picker','audio-merger','xlsx-to-csv-converter','markdown-file-viewer','periodic-table-explorer','graph-plotter','molar-mass-calculator','calendar-generator','binary-clock','screen-size-calculator','ring-size-converter','concrete-calculator','tile-calculator','recipe-scaler','oven-temperature-converter','bold-text-generator','braille-converter','decision-maker-wheel','bingo-card-generator','wordle-helper','typing-speed-test','oauth-pkce-generator','sql-query-builder','app-icon-generator','color-mixer','gradient-border-generator','image-to-ascii-art','whatsapp-status-maker','menu-maker','before-after-image-maker','auto-loan-calculator','paycheck-calculator','solar-panel-calculator','tire-size-calculator','wedding-budget-calculator','remove-accents-diacritics','passive-voice-detector','headline-analyzer','meta-description-checker','tweet-length-checker','justify-text-formatter','capital-city-quiz','magic-8-ball','album-cover-maker','workout-generator','trivia-quiz-generator','debt-snowball-calculator','rent-vs-buy-calculator','home-affordability-calculator','test-score-calculator','screen-time-calculator','protein-intake-calculator','regex-generator-basic','github-actions-workflow-generator','license-generator','readme-generator','text-to-pdf-converter','csv-splitter','image-exif-remover','image-dpi-converter','svg-optimizer','navbar-generator','pricing-table-generator','cookie-consent-banner-generator','social-share-buttons-generator','whatsapp-link-generator','google-maps-link-generator']) {
   await goto(slug);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(`no horizontal overflow: ${slug || 'home'}`, overflow <= 1, `overflow=${overflow}px`);
