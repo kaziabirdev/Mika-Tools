@@ -370,7 +370,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             <h3 className="mb-3 text-xs font-bold uppercase tracking-wider opacity-55">Privacy promise</h3>
             <p className="text-sm leading-relaxed opacity-65">
               Every tool runs 100% in your browser. Files and text are never uploaded,
-              there are no accounts and no tracking of your content.
+              there are no accounts and no tracking of your content. We only count
+              anonymous visits (GoatCounter, no cookies) to see which tools help most.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" onClick={() => setSearchOpen(true)} className="btn-secondary !px-4 !py-2 text-xs">
