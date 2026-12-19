@@ -741,3 +741,28 @@ fixed one at a time, each verified before the next:
   full e2e 914/914 (10 new QA regression checks), UX suite 25/25,
   audit passes clean (normal, empty-input all tools, 0/-5 calc+converters).
   Not pushed — parent publishes (note: public/sw.js is a new file).
+
+## Info pages: About / Contact / Privacy / Terms (2026-12-19)
+- Audit found the React app had NO About/Contact/Privacy/Terms pages.
+  Added src/pages/InfoPages.tsx with 4 routes (/about /contact /privacy
+  /terms), shared page shell (breadcrumb, cards, dark mode, mobile).
+- Contact: admin@mika-ai.xyz (mailto), WhatsApp +880 1729-728454
+  (https://wa.me/8801729728454), GitHub kaziabirdev — contact cards.
+  Footer: About/Contact/Privacy/Terms nav row + email/WhatsApp in the
+  brand column.
+- Privacy: honest policy (local-only tools, no accounts, localStorage
+  favorites/theme, anonymous GoatCounter counting no cookies, external
+  Buy Me a Coffee/GitHub links). Terms: free as-is, estimates not
+  professional advice, user responsibility, acceptable use.
+- postbuild prerenders the 4 pages with unique title/meta/canonical/OG
+  + JSON-LD (AboutPage/ContactPage/WebPage); sitemap now 616 URLs.
+  GSC verification meta + GoatCounter script untouched (in template).
+- E2E: new checks for 4 routes rendering, footer links, wa.me/mailto
+  hrefs, prerender + sitemap 616.
+- X (Twitter) https://x.com/kazi_abir_labs added: Contact card, About
+  page, footer brand column; e2e href checks cover it.
+- E2E harness: external requests (GoatCounter count.js) now fulfilled
+  with empty JS instead of 404.html fallback (was 769 fake
+  "Unexpected token '<'" pageerrors; live script is fine).
+- Verification: tsc clean, build clean (sitemap 616), full e2e
+  921/921 passed (7 new info-page checks). Not pushed — parent publishes.

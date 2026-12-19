@@ -196,6 +196,53 @@ for (const cat of CATEGORIES) {
   urls.push(`${SITE_URL}${base}${path}`);
 }
 
+// Static info pages (About / Contact / Privacy / Terms)
+const INFO_PAGES = [
+  {
+    slug: 'about',
+    title: `About — ${SITE_NAME}`,
+    description: `About ${SITE_NAME}: ${tools.length} free browser tools built by Kazi Abir. Privacy-first, no uploads, no sign-up, no ads.`,
+    type: 'AboutPage',
+  },
+  {
+    slug: 'contact',
+    title: `Contact — ${SITE_NAME}`,
+    description: `Contact ${SITE_NAME}: email admin@mika-ai.xyz, WhatsApp +880 1729-728454, or GitHub kaziabirdev. Bug reports and tool requests welcome.`,
+    type: 'ContactPage',
+  },
+  {
+    slug: 'privacy',
+    title: `Privacy Policy — ${SITE_NAME}`,
+    description: `${SITE_NAME} privacy policy: tools run 100% in your browser, files are never uploaded, no accounts, anonymous GoatCounter visit counting only.`,
+    type: 'WebPage',
+  },
+  {
+    slug: 'terms',
+    title: `Terms of Use — ${SITE_NAME}`,
+    description: `${SITE_NAME} terms of use: free as-is tools, calculator estimates are not professional advice, acceptable use and your responsibility for outputs.`,
+    type: 'WebPage',
+  },
+];
+for (const page of INFO_PAGES) {
+  const path = `${page.slug}/`;
+  writePage(join(path, 'index.html'), renderPage({
+    title: page.title,
+    description: page.description,
+    path,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': page.type,
+      name: page.title,
+      description: page.description,
+      url: `${SITE_URL}${base}${path}`,
+      inLanguage: 'en',
+      image: OG_IMAGE,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: HOME_URL },
+    },
+  }));
+  urls.push(`${SITE_URL}${base}${path}`);
+}
+
 // SPA fallback for unknown routes on GitHub Pages (kept out of the index).
 writeFileSync(join(dist, '404.html'),
   template.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>'));
@@ -210,4 +257,4 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}${base}sitemap.xml\n`);
 
-console.log(`[postbuild] ${tools.length} tool pages, ${CATEGORIES.length} category pages, 404.html, sitemap.xml (${urls.length} URLs), robots.txt — base "${base}"`);
+console.log(`[postbuild] ${tools.length} tool pages, ${CATEGORIES.length} category pages, ${INFO_PAGES.length} info pages, 404.html, sitemap.xml (${urls.length} URLs), robots.txt — base "${base}"`);

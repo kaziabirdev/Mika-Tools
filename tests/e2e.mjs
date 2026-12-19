@@ -68,6 +68,12 @@ await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE
 const page = await ctx.newPage();
 page.setDefaultTimeout(12000);
 await ctx.route('**/*', async route => {
+  // External requests (e.g. GoatCounter count.js) are not part of dist/;
+  // fulfil with empty JS so they don't 404-fallback into HTML parse errors.
+  if (!route.request().url().startsWith(BASE)) {
+    await route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+    return;
+  }
   const urlPath = decodeURIComponent(new URL(route.request().url()).pathname);
   let file = path.join(DIST, urlPath);
   const st = await stat(file).catch(() => null);
@@ -168,6 +174,45 @@ await page.screenshot({ path: path.join(SHOTS, 'homepage.png') });
   await page.goto(BASE + '/?q=qr', { waitUntil: 'networkidle' }); await sleep(500);
   check('seo ?q= search prefill', /QR Code Generator/.test(await bodyText())
     && (await page.getByLabel('Search tools').last().inputValue()) === 'qr');
+  await goto('');
+}
+// info pages: About/Contact/Privacy/Terms routes, footer links, contact hrefs, prerender+sitemap
+{
+  const footer = await page.evaluate(() => {
+    const f = document.querySelector('footer');
+    const hrefs = [...f.querySelectorAll('a')].map(a => a.getAttribute('href'));
+    return {
+      pages: ['/about', '/contact', '/privacy', '/terms'].every(p => hrefs.some(h => h.endsWith(p))),
+      email: hrefs.includes('mailto:admin@mika-ai.xyz'),
+      whatsapp: hrefs.includes('https://wa.me/8801729728454'),
+      x: hrefs.includes('https://x.com/kazi_abir_labs'),
+    };
+  });
+  check('footer info-page links + email + whatsapp + x', footer.pages && footer.email && footer.whatsapp && footer.x, JSON.stringify(footer));
+  const expectations = [
+    ['about', /About Mika Tools/, /Kazi Abir/],
+    ['contact', /Contact/, /admin@mika-ai\.xyz/],
+    ['privacy', /Privacy Policy/, /GoatCounter/],
+    ['terms', /Terms of Use/, /not.*professional advice/i],
+  ];
+  for (const [slug, heading, content] of expectations) {
+    await page.goto(BASE + '/' + slug, { waitUntil: 'networkidle' }); await sleep(300);
+    const text = await bodyText();
+    check(`info page /${slug} renders`, heading.test(text) && content.test(text));
+  }
+  check('contact wa.me + mailto + x hrefs', await page.evaluate(() =>
+    !!document.querySelector('a[href="https://wa.me/8801729728454"]')
+    && !!document.querySelector('a[href="mailto:admin@mika-ai.xyz"]')
+    && !!document.querySelector('a[href="https://x.com/kazi_abir_labs"]')));
+  const sitemap = await readFile(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const contactHtml = await readFile(path.join(DIST, 'contact/index.html'), 'utf8');
+  check('info pages prerendered + sitemap 616',
+    (sitemap.match(/<url>/g) || []).length === 616
+    && ['about', 'contact', 'privacy', 'terms'].every(s =>
+      sitemap.includes(`https://kaziabirdev.github.io/Mika-Tools/${s}/`))
+    && /<title>Contact — Mika Tools<\/title>/.test(contactHtml)
+    && /rel="canonical" href="https:\/\/kaziabirdev\.github\.io\/Mika-Tools\/contact\/"/.test(contactHtml)
+    && /property="og:title" content="Contact — Mika Tools"/.test(contactHtml));
   await goto('');
 }
 // header mega-menu: opens with all 11 categories + counts, Esc closes, link navigates

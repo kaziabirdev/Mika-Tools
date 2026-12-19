@@ -349,6 +349,27 @@ export default function Layout({ children }: { children: ReactNode }) {
             <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" /> {TOOLS.length} tools · 100% private
             </p>
+            <p className="mt-4 space-y-1 text-sm">
+              <a className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" href="mailto:admin@mika-ai.xyz">
+                admin@mika-ai.xyz
+              </a>
+              <a
+                className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300"
+                href="https://wa.me/8801729728454"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +880 1729-728454
+              </a>
+              <a
+                className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300"
+                href="https://x.com/kazi_abir_labs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                X: @kazi_abir_labs
+              </a>
+            </p>
           </div>
           {[CATEGORIES.slice(0, 6), CATEGORIES.slice(6)].map((group, gi) => (
             <div key={gi}>
@@ -388,8 +409,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-        <div className="border-t border-neutral-200 py-4 text-center text-xs opacity-55 dark:border-neutral-800">
-          {SITE.name} — {TOOLS.length} free tools, private by design.
+        <div className="border-t border-neutral-200 px-4 py-4 text-center text-xs dark:border-neutral-800">
+          <nav aria-label="Site pages" className="mb-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-semibold">
+            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/about">About</Link>
+            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/contact">Contact</Link>
+            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/privacy">Privacy Policy</Link>
+            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/terms">Terms of Use</Link>
+          </nav>
+          <p className="opacity-55">{SITE.name} — {TOOLS.length} free tools, private by design.</p>
         </div>
       </footer>
 
