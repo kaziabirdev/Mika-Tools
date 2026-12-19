@@ -26,13 +26,19 @@ const CATEGORIES = [
 ];
 
 const SITE_NAME = 'Mika Tools';
-const SITE_URL = (process.env.SITE_URL || 'https://kaziabirdev.github.io/Mika-Tools').replace(/\/$/, '');
+const rawSiteUrl = (process.env.SITE_URL || 'https://kaziabirdev.github.io/Mika-Tools').replace(/\/$/, '');
 // Base path the site is served under (mirrors vite.config.ts logic).
 const base = process.env.CUSTOM_DOMAIN === 'true'
   ? '/'
   : process.env.GITHUB_REPOSITORY?.includes('/')
     ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/`
     : '/';
+// SITE_URL already includes the repo base path (…github.io/Mika-Tools), and
+// every URL below appends `base` again — strip the duplicate segment so
+// canonical/OG/sitemap URLs don't become …/Mika-Tools/Mika-Tools/…
+const SITE_URL = base !== '/' && rawSiteUrl.endsWith(base.slice(0, -1))
+  ? rawSiteUrl.slice(0, -(base.length - 1))
+  : rawSiteUrl;
 
 const templatePath = join(dist, 'index.html');
 if (!existsSync(templatePath)) {
