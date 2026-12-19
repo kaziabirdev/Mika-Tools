@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CopyButton } from './ui/primitives';
+import CustomSelect from './CustomSelect';
 
 /** Parse a numeric input string; returns null for empty/invalid. */
 export const num = (s: string): number | null => {
@@ -52,12 +53,10 @@ export function SelectField<T extends string>({ label, value, onChange, options 
   label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[];
 }) {
   return (
-    <label className="block">
+    <div className="block">
       <span className="label">{label}</span>
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)} className="input w-full">
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-    </label>
+      <CustomSelect ariaLabel={label} value={value} onChange={(v) => onChange(v as T)} options={options} />
+    </div>
   );
 }
 

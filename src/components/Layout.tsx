@@ -76,6 +76,21 @@ export default function Layout({ children }: { children: ReactNode }) {
   // Close menus on navigation.
   useEffect(() => { setMegaOpen(false); setMenuOpen(false); }, [location.pathname]);
 
+  // New page starts at the top (related-tool clicks used to land mid-page).
+  // Back/forward keeps the browser's own scroll restoration.
+  const popRef = useRef(false);
+  useEffect(() => {
+    const onPop = () => { popRef.current = true; };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  const firstPath = useRef(true);
+  useEffect(() => {
+    if (firstPath.current) { firstPath.current = false; return; }
+    if (popRef.current) { popRef.current = false; return; }
+    if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location.pathname, location.hash]);
+
   // Smooth-scroll to in-page anchors (/#categories, /#featured).
   useEffect(() => {
     if (!location.hash) return;
@@ -228,7 +243,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               )}
             </div>
 
-            <Link to="/#categories" className={navLinkClass(false)}>All Tools</Link>
+            <Link to="/#browse" className={navLinkClass(false)}>All Tools</Link>
             <Link to="/#featured" className={navLinkClass(false)}>
               <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-amber-500" /> Featured</span>
             </Link>
@@ -280,7 +295,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div id="mobile-menu" className="mega-menu max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-neutral-200 bg-white/95 px-4 py-4 dark:border-neutral-800 dark:bg-neutral-950/95 lg:hidden">
             <div className="mb-3 grid grid-cols-3 gap-2">
               <NavLink to="/" end onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">Home</NavLink>
-              <Link to="/#categories" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">All Tools</Link>
+              <Link to="/#browse" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">All Tools</Link>
               <Link to="/#featured" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">Featured</Link>
             </div>
             <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider opacity-50">Categories · {TOOLS.length} tools</p>

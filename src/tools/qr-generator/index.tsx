@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { CopyButton, useToast } from '../../components/ui/primitives';
 import { downloadBlob, downloadText } from '../../lib/utils';
+import CustomSelect from '../../components/CustomSelect';
 
 type Tab = 'url' | 'text' | 'wifi';
 type Encryption = 'WPA' | 'WEP' | 'nopass';
@@ -268,12 +269,12 @@ export default function QrGenerator() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="qr-encryption">Security</label>
-                  <select id="qr-encryption" className="input" value={encryption}
-                    onChange={(e) => setEncryption(e.target.value as Encryption)}>
-                    <option value="WPA">WPA / WPA2 / WPA3</option>
-                    <option value="WEP">WEP</option>
-                    <option value="nopass">None (open network)</option>
-                  </select>
+                  <CustomSelect id="qr-encryption" ariaLabel="Security" value={encryption}
+                    onChange={(v) => setEncryption(v as Encryption)}
+                    options={[
+                      { value: 'WPA', label: 'WPA / WPA2 / WPA3' }, { value: 'WEP', label: 'WEP' },
+                      { value: 'nopass', label: 'None (open network)' },
+                    ]} />
                 </div>
                 <div>
                   <label className="label" htmlFor="qr-wifi-password">Password</label>
@@ -319,22 +320,15 @@ export default function QrGenerator() {
             <ColorField id="qr-bg" label="Background" value={bg} fallback="#ffffff" onChange={setBg} />
             <div>
               <label className="label" htmlFor="qr-size">PNG size</label>
-              <select id="qr-size" className="input" value={size}
-                onChange={(e) => setSize(Number(e.target.value))}>
-                <option value={256}>256 × 256 px</option>
-                <option value={512}>512 × 512 px</option>
-                <option value={1024}>1024 × 1024 px</option>
-                <option value={2048}>2048 × 2048 px</option>
-              </select>
+              <CustomSelect id="qr-size" ariaLabel="PNG size" value={String(size)}
+                onChange={(v) => setSize(Number(v))}
+                options={[256, 512, 1024, 2048].map((n) => ({ value: String(n), label: `${n} × ${n} px` }))} />
             </div>
             <div>
               <label className="label" htmlFor="qr-ec">Error correction</label>
-              <select id="qr-ec" className="input" value={ecLevel}
-                onChange={(e) => setEcLevel(e.target.value as EcLevel)}>
-                {(Object.keys(EC_LABELS) as EcLevel[]).map((level) => (
-                  <option key={level} value={level}>{EC_LABELS[level]}</option>
-                ))}
-              </select>
+              <CustomSelect id="qr-ec" ariaLabel="Error correction" value={ecLevel}
+                onChange={(v) => setEcLevel(v as EcLevel)}
+                options={(Object.keys(EC_LABELS) as EcLevel[]).map((level) => ({ value: level, label: EC_LABELS[level] }))} />
             </div>
           </div>
           {(lowContrast || inverted) && (

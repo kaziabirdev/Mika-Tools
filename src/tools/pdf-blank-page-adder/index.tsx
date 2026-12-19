@@ -4,6 +4,7 @@ import { Download, FilePlus2 } from 'lucide-react';
 import { Field, PdfNotes, PdfUpload, downloadPdf, usePdf } from '../../components/pdftool';
 import { Segmented, SliderField } from '../../components/csstool';
 import { baseName } from '../../lib/utils';
+import CustomSelect from '../../components/CustomSelect';
 
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792], a5: [419.53, 595.28] } as const;
 
@@ -50,14 +51,15 @@ export default function PdfBlankPageAdder() {
               </Field>
             )}
             <Field label="Blank page size">
-              <select className="input" value={sizeMode} aria-label="Blank page size"
-                onChange={(e) => setSizeMode(e.target.value as typeof sizeMode)}>
-                <option value="match-first">Match first page ({Math.round(pdf.source.pageSizes[0].width)}×{Math.round(pdf.source.pageSizes[0].height)} pt)</option>
-                <option value="match-last">Match last page</option>
-                <option value="a4">A4 (595×842 pt)</option>
-                <option value="letter">US Letter (612×792 pt)</option>
-                <option value="a5">A5 (420×595 pt)</option>
-              </select>
+              <CustomSelect ariaLabel="Blank page size" value={sizeMode}
+                onChange={(v) => setSizeMode(v as typeof sizeMode)}
+                options={[
+                  { value: 'match-first', label: `Match first page (${Math.round(pdf.source.pageSizes[0].width)}×${Math.round(pdf.source.pageSizes[0].height)} pt)` },
+                  { value: 'match-last', label: 'Match last page' },
+                  { value: 'a4', label: 'A4 (595×842 pt)' },
+                  { value: 'letter', label: 'US Letter (612×792 pt)' },
+                  { value: 'a5', label: 'A5 (420×595 pt)' },
+                ]} />
             </Field>
           </div>
           <button type="button" disabled={pdf.working} onClick={apply} className="btn-primary">

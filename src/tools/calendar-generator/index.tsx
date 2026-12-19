@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CalcError, ModeTabs, NumField, num } from '../../components/calc';
 import { btnRow } from '../../components/edu';
+import CustomSelect from '../../components/CustomSelect';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 export default function CalendarGenerator() {
@@ -25,10 +26,9 @@ export default function CalendarGenerator() {
     <div className="space-y-5">
       <div className="panel space-y-4">
         <div className="grid gap-4 sm:grid-cols-3">
-          <label className="block"><span className="label">Month</span>
-            <select aria-label="Month" value={monthS} onChange={(e) => setMonth(e.target.value)} className="input w-full">
-              {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-            </select></label>
+          <div className="block"><span className="label">Month</span>
+            <CustomSelect ariaLabel="Month" value={monthS} onChange={setMonth}
+              options={MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))} /></div>
           <NumField label="Year" value={yearS} onChange={setYear} />
           <div><span className="label">Week starts on</span>
             <ModeTabs value={start} onChange={setStart} options={[{ value: 'sun', label: 'Sunday' }, { value: 'mon', label: 'Monday' }]} /></div>

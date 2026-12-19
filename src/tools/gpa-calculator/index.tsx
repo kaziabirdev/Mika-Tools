@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { CalcError, ResultPanel, Stat, fmt, grid3, num } from '../../components/calc';
+import CustomSelect from '../../components/CustomSelect';
 
 const GRADES: { label: string; points: number }[] = [
   { label: 'A+ / A (4.0)', points: 4.0 }, { label: 'A− (3.7)', points: 3.7 },
@@ -45,13 +46,12 @@ export default function GpaCalculator() {
               <input aria-label={`Course ${i + 1} name`} value={row.course} placeholder="Course name"
                 onChange={(e) => update(row.id, { course: e.target.value })} className="input w-full" />
             </label>
-            <label className="block">
+            <div className="block">
               <span className="label">Grade</span>
-              <select aria-label={`Course ${i + 1} grade`} value={row.grade}
-                onChange={(e) => update(row.id, { grade: e.target.value })} className="input">
-                {GRADES.map((g) => <option key={g.label} value={g.points}>{g.label}</option>)}
-              </select>
-            </label>
+              <CustomSelect ariaLabel={`Course ${i + 1} grade`} value={row.grade}
+                onChange={(v) => update(row.id, { grade: v })}
+                options={GRADES.map((g) => ({ value: String(g.points), label: g.label }))} />
+            </div>
             <label className="block w-24">
               <span className="label">Credits</span>
               <input type="number" inputMode="decimal" min="0" step="0.5" aria-label={`Course ${i + 1} credits`}

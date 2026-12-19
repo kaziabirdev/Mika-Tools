@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CodeOutput, SliderField, Stage } from '../../components/csstool';
+import CustomSelect from '../../components/CustomSelect';
 
 const PROPERTIES = ['all', 'transform', 'opacity', 'background-color', 'width', 'box-shadow'] as const;
 const EASINGS = ['ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear'] as const;
@@ -49,16 +50,14 @@ export default function CssTransitionGenerator() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <span className="label">Property</span>
-          <select className="input" value={property} onChange={(e) => setProperty(e.target.value as typeof property)} aria-label="Property">
-            {PROPERTIES.map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
+          <CustomSelect ariaLabel="Property" value={property} onChange={(v) => setProperty(v as typeof property)}
+            options={PROPERTIES.map((p) => ({ value: p, label: p }))} />
         </div>
         <div>
           <span className="label">Easing</span>
-          <select className="input" value={easing} disabled={useBezier}
-            onChange={(e) => setEasing(e.target.value as typeof easing)} aria-label="Easing">
-            {EASINGS.map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
+          <CustomSelect ariaLabel="Easing" value={easing} disabled={useBezier}
+            onChange={(v) => setEasing(v as typeof easing)}
+            options={EASINGS.map((p) => ({ value: p, label: p }))} />
         </div>
         <SliderField label="Duration" value={duration} min={0.05} max={3} step={0.05} unit="s" onChange={setDuration} />
         <SliderField label="Delay" value={delay} min={0} max={2} step={0.05} unit="s" onChange={setDelay} />

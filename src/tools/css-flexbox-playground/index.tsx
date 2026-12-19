@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CodeOutput, Segmented, SliderField } from '../../components/csstool';
+import CustomSelect from '../../components/CustomSelect';
 
 const COLORS = ['#8b5cf6', '#ec4899', '#0ea5e9', '#22c55e', '#f59e0b', '#ef4444', '#14b8a6', '#6366f1'];
 
@@ -44,17 +45,13 @@ export default function CssFlexboxPlayground() {
           options={[{ value: 'nowrap', label: 'nowrap' }, { value: 'wrap', label: 'wrap' }]} />
         <div>
           <span className="label">justify-content</span>
-          <select className="input" value={justify} onChange={(e) => setJustify(e.target.value)} aria-label="justify-content">
-            {['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'].map((v) =>
-              <option key={v} value={v}>{v}</option>)}
-          </select>
+          <CustomSelect ariaLabel="justify-content" value={justify} onChange={setJustify}
+            options={['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'].map((v) => ({ value: v, label: v }))} />
         </div>
         <div>
           <span className="label">align-items</span>
-          <select className="input" value={align} onChange={(e) => setAlign(e.target.value)} aria-label="align-items">
-            {['stretch', 'flex-start', 'center', 'flex-end', 'baseline'].map((v) =>
-              <option key={v} value={v}>{v}</option>)}
-          </select>
+          <CustomSelect ariaLabel="align-items" value={align} onChange={setAlign}
+            options={['stretch', 'flex-start', 'center', 'flex-end', 'baseline'].map((v) => ({ value: v, label: v }))} />
         </div>
         <SliderField label="gap" value={gap} min={0} max={48} unit="px" onChange={setGap} />
         <SliderField label="Items" value={count} min={2} max={8} onChange={setCount} />

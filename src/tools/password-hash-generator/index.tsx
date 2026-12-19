@@ -5,6 +5,7 @@ import {
 import { CopyButton, Dropzone, LoadingSpinner, useToast } from '../../components/ui/primitives';
 import { formatBytes } from '../../lib/utils';
 import { WORDLIST } from './wordlist';
+import CustomSelect from '../../components/CustomSelect';
 
 /* ------------------------------------------------------------------ */
 /* Cryptographically secure randomness (rejection sampling, no bias)  */
@@ -335,14 +336,12 @@ export default function PasswordHashGenerator() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="label" htmlFor="pp-separator">Separator</label>
-                <select id="pp-separator" className="input" value={separator}
-                  onChange={(e) => setSeparator(e.target.value)}>
-                  <option value="-">Hyphen ( - )</option>
-                  <option value="_">Underscore ( _ )</option>
-                  <option value=".">Dot ( . )</option>
-                  <option value=" ">Space</option>
-                  <option value="">None</option>
-                </select>
+                <CustomSelect id="pp-separator" ariaLabel="Separator" value={separator}
+                  onChange={setSeparator}
+                  options={[
+                    { value: '-', label: 'Hyphen ( - )' }, { value: '_', label: 'Underscore ( _ )' },
+                    { value: '.', label: 'Dot ( . )' }, { value: ' ', label: 'Space' }, { value: '', label: 'None' },
+                  ]} />
               </div>
               <div className="grid gap-2">
                 {toggleRow('pp-capitalize', 'Capitalize each word', capitalize, setCapitalize)}

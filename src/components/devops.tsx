@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CopyButton, DownloadButton, Dropzone } from './ui/primitives';
 import { ErrorBox, Field, OutputPanel, Stat } from './devtool';
 import { canvasToBlob, downloadBlob, loadImage } from '../lib/utils';
+import CustomSelect from './CustomSelect';
 
 /* Shared primitives + components for Batch 22 (developer + design tools). */
 
@@ -104,9 +105,8 @@ export function ApiKeyGenerator() {
         <div className="grid gap-4 sm:grid-cols-4">
           <Field label="Prefix"><input aria-label="Key prefix" className="input font-mono" value={prefix} onChange={(e) => setPrefix(e.target.value)} /></Field>
           <Field label="Format">
-            <select aria-label="Key format" className="input" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
-              <option value="base62">Base62 (A–Z a–z 0–9)</option><option value="hex">Hex</option><option value="base64url">Base64url</option>
-            </select>
+            <CustomSelect ariaLabel="Key format" value={format} onChange={(v) => setFormat(v as typeof format)}
+              options={[{ value: 'base62', label: 'Base62 (A–Z a–z 0–9)' }, { value: 'hex', label: 'Hex' }, { value: 'base64url', label: 'Base64url' }]} />
           </Field>
           <Field label="Random bytes"><input aria-label="Random bytes" type="number" min={8} max={64} className="input" value={bytes} onChange={(e) => setBytes(Math.max(8, Math.min(64, Number(e.target.value) || 24)))} /></Field>
           <Field label="How many"><input aria-label="Key count" type="number" min={1} max={100} className="input" value={count} onChange={(e) => setCount(Number(e.target.value) || 1)} /></Field>
@@ -146,9 +146,8 @@ export function WebhookSignatureTester() {
         <div className={grid2}>
           <Field label="Signing secret"><input aria-label="Signing secret" className="input font-mono text-sm" value={secret} onChange={(e) => setSecret(e.target.value)} /></Field>
           <Field label="Algorithm">
-            <select aria-label="HMAC algorithm" className="input" value={algo} onChange={(e) => setAlgo(e.target.value as typeof algo)}>
-              <option>SHA-256</option><option>SHA-1</option><option>SHA-512</option>
-            </select>
+            <CustomSelect ariaLabel="HMAC algorithm" value={algo} onChange={(v) => setAlgo(v as typeof algo)}
+              options={['SHA-256', 'SHA-1', 'SHA-512'].map((a) => ({ value: a, label: a }))} />
           </Field>
         </div>
         <Field label="Raw payload"><textarea aria-label="Raw payload" className="input min-h-28 font-mono text-sm" value={payload} onChange={(e) => setPayload(e.target.value)} /></Field>
@@ -181,9 +180,8 @@ function RequestFields({ r }: { r: ReturnType<typeof useRequest> }) {
     <>
       <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
         <Field label="Method">
-          <select aria-label="HTTP method" className="input" value={r.method} onChange={(e) => r.setMethod(e.target.value)}>
-            {['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map((m) => <option key={m}>{m}</option>)}
-          </select>
+          <CustomSelect ariaLabel="HTTP method" value={r.method} onChange={r.setMethod}
+            options={['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].map((m) => ({ value: m, label: m }))} />
         </Field>
         <Field label="URL"><input aria-label="Request URL" className="input font-mono text-sm" value={r.url} onChange={(e) => r.setUrl(e.target.value)} /></Field>
       </div>
@@ -310,14 +308,12 @@ ENTRYPOINT ["/app"]`;
       <Panel>
         <div className="grid gap-4 sm:grid-cols-4">
           <Field label="Stack">
-            <select aria-label="Docker stack" className="input" value={stack} onChange={(e) => { const s = e.target.value as typeof stack; setStack(s); setVersion(versions[s][0] === '18' ? '20' : versions[s][versions[s].length - 1]); }}>
-              <option value="node">Node.js</option><option value="python">Python</option><option value="nginx">Nginx (static)</option><option value="go">Go</option>
-            </select>
+            <CustomSelect ariaLabel="Docker stack" value={stack} onChange={(v) => { const s = v as typeof stack; setStack(s); setVersion(versions[s][0] === '18' ? '20' : versions[s][versions[s].length - 1]); }}
+              options={[{ value: 'node', label: 'Node.js' }, { value: 'python', label: 'Python' }, { value: 'nginx', label: 'Nginx (static)' }, { value: 'go', label: 'Go' }]} />
           </Field>
           <Field label="Version">
-            <select aria-label="Runtime version" className="input" value={version} onChange={(e) => setVersion(e.target.value)}>
-              {versions[stack].map((v) => <option key={v}>{v}</option>)}
-            </select>
+            <CustomSelect ariaLabel="Runtime version" value={version} onChange={setVersion}
+              options={versions[stack].map((v) => ({ value: v, label: v }))} />
           </Field>
           <Field label="Port"><input aria-label="Exposed port" type="number" className="input" value={port} onChange={(e) => setPort(Number(e.target.value) || 3000)} /></Field>
           <Field label="Start command"><input aria-label="Start command" className="input font-mono text-sm" value={start} onChange={(e) => setStart(e.target.value)} /></Field>
@@ -442,9 +438,8 @@ ${common}
         <div className={grid2}>
           <Field label="Domain"><input aria-label="Domain" className="input font-mono text-sm" value={domain} onChange={(e) => setDomain(e.target.value)} /></Field>
           <Field label="Mode">
-            <select aria-label="Nginx mode" className="input" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
-              <option value="proxy">Reverse proxy</option><option value="static">Static site / SPA</option>
-            </select>
+            <CustomSelect ariaLabel="Nginx mode" value={mode} onChange={(v) => setMode(v as typeof mode)}
+              options={[{ value: 'proxy', label: 'Reverse proxy' }, { value: 'static', label: 'Static site / SPA' }]} />
           </Field>
           {mode === 'proxy'
             ? <Field label="Upstream URL"><input aria-label="Upstream URL" className="input font-mono text-sm" value={upstream} onChange={(e) => setUpstream(e.target.value)} /></Field>
@@ -493,19 +488,16 @@ export function SecurityHeadersGenerator() {
         </Field>
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Output format">
-            <select aria-label="Header output format" className="input" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
-              <option value="nginx">Nginx</option><option value="apache">Apache .htaccess</option><option value="nextjs">Next.js</option><option value="raw">Raw headers</option>
-            </select>
+            <CustomSelect ariaLabel="Header output format" value={format} onChange={(v) => setFormat(v as typeof format)}
+              options={[{ value: 'nginx', label: 'Nginx' }, { value: 'apache', label: 'Apache .htaccess' }, { value: 'nextjs', label: 'Next.js' }, { value: 'raw', label: 'Raw headers' }]} />
           </Field>
           <Field label="X-Frame-Options">
-            <select aria-label="Frame options" className="input" value={frame} onChange={(e) => setFrame(e.target.value as typeof frame)}>
-              <option>DENY</option><option>SAMEORIGIN</option><option value="off">Off</option>
-            </select>
+            <CustomSelect ariaLabel="Frame options" value={frame} onChange={(v) => setFrame(v as typeof frame)}
+              options={[{ value: 'DENY', label: 'DENY' }, { value: 'SAMEORIGIN', label: 'SAMEORIGIN' }, { value: 'off', label: 'Off' }]} />
           </Field>
           <Field label="Referrer-Policy">
-            <select aria-label="Referrer policy" className="input" value={referrer} onChange={(e) => setReferrer(e.target.value)}>
-              {['strict-origin-when-cross-origin', 'no-referrer', 'same-origin', 'origin'].map((r) => <option key={r}>{r}</option>)}
-            </select>
+            <CustomSelect ariaLabel="Referrer policy" value={referrer} onChange={setReferrer}
+              options={['strict-origin-when-cross-origin', 'no-referrer', 'same-origin', 'origin'].map((r) => ({ value: r, label: r }))} />
           </Field>
         </div>
         <Field label="Permissions-Policy"><input aria-label="Permissions policy" className="input font-mono text-sm" value={permissions} onChange={(e) => setPermissions(e.target.value)} /></Field>
@@ -548,9 +540,8 @@ export function CorsHeaderGenerator() {
         <div className={grid2}>
           <Field label="Allowed origin" hint="Exact origin, or * for public APIs without credentials."><input aria-label="Allowed origin" className="input font-mono text-sm" value={origin} onChange={(e) => setOrigin(e.target.value)} /></Field>
           <Field label="Output format">
-            <select aria-label="CORS output format" className="input" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
-              <option value="raw">Raw headers</option><option value="express">Express (cors package)</option><option value="nginx">Nginx</option>
-            </select>
+            <CustomSelect ariaLabel="CORS output format" value={format} onChange={(v) => setFormat(v as typeof format)}
+              options={[{ value: 'raw', label: 'Raw headers' }, { value: 'express', label: 'Express (cors package)' }, { value: 'nginx', label: 'Nginx' }]} />
           </Field>
           <Field label="Allowed methods"><input aria-label="Allowed methods" className="input font-mono text-sm" value={methods} onChange={(e) => setMethods(e.target.value)} /></Field>
           <Field label="Allowed headers"><input aria-label="Allowed headers" className="input font-mono text-sm" value={allowHeaders} onChange={(e) => setAllowHeaders(e.target.value)} /></Field>
@@ -623,13 +614,11 @@ export function SqlQueryBuilder() {
           {wheres.map((w, i) => (
             <div key={i} className="grid grid-cols-[1fr_5rem_1fr_7rem_auto] gap-2">
               <input aria-label={`Where column ${i + 1}`} className="input font-mono text-sm" value={w.col} onChange={(e) => setWheres((x) => x.map((y, j) => j === i ? { ...y, col: e.target.value } : y))} />
-              <select aria-label={`Where operator ${i + 1}`} className="input" value={w.op} onChange={(e) => setWheres((x) => x.map((y, j) => j === i ? { ...y, op: e.target.value } : y))}>
-                {['=', '!=', '<>', '>', '>=', '<', '<=', 'LIKE'].map((o) => <option key={o}>{o}</option>)}
-              </select>
+              <CustomSelect ariaLabel={`Where operator ${i + 1}`} value={w.op} onChange={(v) => setWheres((x) => x.map((y, j) => j === i ? { ...y, op: v } : y))}
+                options={['=', '!=', '<>', '>', '>=', '<', '<=', 'LIKE'].map((o) => ({ value: o, label: o }))} />
               <input aria-label={`Where value ${i + 1}`} className="input font-mono text-sm" value={w.val} onChange={(e) => setWheres((x) => x.map((y, j) => j === i ? { ...y, val: e.target.value } : y))} />
-              <select aria-label={`Where value type ${i + 1}`} className="input" value={w.type} onChange={(e) => setWheres((x) => x.map((y, j) => j === i ? { ...y, type: e.target.value } : y))}>
-                <option value="string">string</option><option value="number">number</option><option value="null">NULL</option>
-              </select>
+              <CustomSelect ariaLabel={`Where value type ${i + 1}`} value={w.type} onChange={(v) => setWheres((x) => x.map((y, j) => j === i ? { ...y, type: v } : y))}
+                options={[{ value: 'string', label: 'string' }, { value: 'number', label: 'number' }, { value: 'null', label: 'NULL' }]} />
               <button type="button" className="btn-secondary" aria-label={`Remove condition ${i + 1}`} onClick={() => setWheres((x) => x.filter((_, j) => j !== i))}>✕</button>
             </div>
           ))}
@@ -638,7 +627,7 @@ export function SqlQueryBuilder() {
         <div className="grid gap-4 sm:grid-cols-4">
           <Field label="GROUP BY"><input aria-label="SQL group by" className="input font-mono text-sm" value={groupBy} onChange={(e) => setGroupBy(e.target.value)} /></Field>
           <Field label="ORDER BY"><input aria-label="SQL order by" className="input font-mono text-sm" value={orderBy} onChange={(e) => setOrderBy(e.target.value)} /></Field>
-          <Field label="Direction"><select aria-label="Sort direction" className="input" value={dir} onChange={(e) => setDir(e.target.value)}><option>DESC</option><option>ASC</option></select></Field>
+          <Field label="Direction"><CustomSelect ariaLabel="Sort direction" value={dir} onChange={setDir} options={[{ value: 'DESC', label: 'DESC' }, { value: 'ASC', label: 'ASC' }]} /></Field>
           <Field label="LIMIT (0 = none)"><input aria-label="SQL limit" type="number" min={0} className="input" value={limit} onChange={(e) => setLimit(Number(e.target.value) || 0)} /></Field>
         </div>
         <Check label="DISTINCT" checked={distinct} onChange={setDistinct} />
@@ -700,9 +689,8 @@ export function GraphqlFormatter() {
       <Panel>
         <Field label="GraphQL query / mutation / schema"><textarea aria-label="GraphQL input" className="input min-h-36 font-mono text-sm" value={input} onChange={(e) => setInput(e.target.value)} /></Field>
         <Field label="Indent">
-          <select aria-label="GraphQL indent" className="input w-32" value={indent} onChange={(e) => setIndent(Number(e.target.value))}>
-            <option value={2}>2 spaces</option><option value={4}>4 spaces</option>
-          </select>
+          <CustomSelect ariaLabel="GraphQL indent" className="w-32" value={String(indent)} onChange={(v) => setIndent(Number(v))}
+            options={[{ value: '2', label: '2 spaces' }, { value: '4', label: '4 spaces' }]} />
         </Field>
         <ErrorBox message={error} />
         <Note>Formatting only — this does not validate against a schema. Commas are insignificant in GraphQL and are removed.</Note>
@@ -1085,9 +1073,8 @@ export function SplashScreenGenerator() {
               </Field>
             </div>
             <Field label="Device size">
-              <select aria-label="Splash size" className="input" value={sizeIdx} onChange={(e) => setSizeIdx(Number(e.target.value))}>
-                {SPLASH_SIZES.map(([label], i) => <option key={label} value={i}>{label}</option>)}
-              </select>
+              <CustomSelect ariaLabel="Splash size" value={String(sizeIdx)} onChange={(v) => setSizeIdx(Number(v))}
+                options={SPLASH_SIZES.map(([label], i) => ({ value: String(i), label }))} />
             </Field>
             <div className="flex flex-wrap gap-2">
               <DownloadButton label={`Download PNG (${w}×${h})`} onClick={() => download(false)} />
@@ -1159,11 +1146,8 @@ export function DeviceFrameGenerator() {
           <canvas ref={previewRef} className="max-h-[28rem] w-auto rounded-2xl shadow-lg" aria-label="Device frame preview" />
           <div className="min-w-64 flex-1 space-y-4">
             <Field label="Device">
-              <select aria-label="Device type" className="input" value={device} onChange={(e) => setDevice(e.target.value as typeof device)}>
-                <option value="phone">Phone (900×1800)</option>
-                <option value="tablet">Tablet (1500×2000)</option>
-                <option value="laptop">Laptop (1920×1280)</option>
-              </select>
+              <CustomSelect ariaLabel="Device type" value={device} onChange={(v) => setDevice(v as typeof device)}
+                options={[{ value: 'phone', label: 'Phone (900×1800)' }, { value: 'tablet', label: 'Tablet (1500×2000)' }, { value: 'laptop', label: 'Laptop (1920×1280)' }]} />
             </Field>
             <Field label="Background colour">
               <input aria-label="Frame background" type="color" className="h-10 w-20 cursor-pointer rounded-lg border" value={bg} onChange={(e) => setBg(e.target.value)} />
@@ -1285,10 +1269,8 @@ export function GradientBorderGenerator() {
             <input aria-label="Border inner background" type="color" className="h-10 w-20 cursor-pointer rounded-lg border" value={bg} onChange={(e) => setBg(e.target.value)} />
           </Field>
           <Field label="Technique">
-            <select aria-label="Border technique" className="input" value={technique} onChange={(e) => setTechnique(e.target.value as typeof technique)}>
-              <option value="clip">background-clip (supports radius)</option>
-              <option value="image">border-image (square corners)</option>
-            </select>
+            <CustomSelect ariaLabel="Border technique" value={technique} onChange={(v) => setTechnique(v as typeof technique)}
+              options={[{ value: 'clip', label: 'background-clip (supports radius)' }, { value: 'image', label: 'border-image (square corners)' }]} />
           </Field>
           <Field label={`Angle ${angle}°`}><input aria-label="Gradient angle" type="range" min={0} max={360} className="w-full accent-violet-600" value={angle} onChange={(e) => setAngle(Number(e.target.value))} /></Field>
           <Field label={`Border width ${width}px`}><input aria-label="Border width" type="range" min={1} max={24} className="w-full accent-violet-600" value={width} onChange={(e) => setWidth(Number(e.target.value))} /></Field>

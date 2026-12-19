@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eraser, Pause, Play, Sparkles, Square } from 'lucide-react';
+import CustomSelect from '../../components/CustomSelect';
 
 const SAMPLE = 'Welcome to Mika Tools. Everything runs in your browser, so your text never leaves this device.';
 
@@ -76,19 +77,16 @@ export default function TextToSpeech() {
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="sm:col-span-1">
             <label htmlFor="tts-voice" className="label">Voice</label>
-            <select
+            <CustomSelect
               id="tts-voice"
-              className="input"
+              ariaLabel="Voice"
               value={voiceURI}
-              onChange={(e) => setVoiceURI(e.target.value)}
-            >
-              <option value="">Browser default voice</option>
-              {voices.map((v) => (
-                <option key={v.voiceURI} value={v.voiceURI}>
-                  {v.name} ({v.lang}){v.default ? ' — default' : ''}
-                </option>
-              ))}
-            </select>
+              onChange={setVoiceURI}
+              options={[
+                { value: '', label: 'Browser default voice' },
+                ...voices.map((v) => ({ value: v.voiceURI, label: `${v.name} (${v.lang})${v.default ? ' — default' : ''}` })),
+              ]}
+            />
           </div>
           <div>
             <label htmlFor="tts-rate" className="label">Speed: {rate.toFixed(2)}×</label>

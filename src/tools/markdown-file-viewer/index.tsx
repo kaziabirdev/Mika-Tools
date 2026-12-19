@@ -11,12 +11,15 @@ export default function MarkdownFileViewer() {
   const [name, setName] = useState('sample.md');
   const html = useMemo(() => {
     if (!input.trim()) return '';
-    return DOMPurify.sanitize(marked.parse(input, { async: false }) as string);
+    const clean = DOMPurify.sanitize(marked.parse(input, { async: false }) as string);
+    // External links open in a new tab so clicking one never loses the document.
+    return clean.replace(/<a href="(https?:[^"]*)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
   }, [input]);
   const words = input.trim() ? input.trim().split(/\s+/).length : 0;
 
   const exportHtml = () => {
-    const title = name.replace(/\.[^.]+$/, '');
+    const title = name.replace(/\.[^.]+$/, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     downloadText(
       `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${title}</title>` +
       `<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6}` +

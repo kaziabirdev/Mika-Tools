@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { CalcError, ResultPanel, Stat, grid3, num } from './calc';
+import CustomSelect from './CustomSelect';
 
 export interface UnitDef {
   id: string;
@@ -78,7 +79,6 @@ export function UnitConverter({ units, defaultValue, defaultFrom, defaultTo, neg
     if (!r.error && r.result !== undefined) setValue(String(Number(r.result.toPrecision(12))));
   };
 
-  const selectCls = 'input w-full';
   return (
     <div className="space-y-5">
       <div className="panel space-y-4">
@@ -92,12 +92,11 @@ export function UnitConverter({ units, defaultValue, defaultFrom, defaultTo, neg
                 className="input w-full"
               />
             </label>
-            <label className="block">
+            <div className="block">
               <span className="label">From</span>
-              <select aria-label="From unit" value={fromId} onChange={(e) => setFromId(e.target.value)} className={selectCls}>
-                {units.map((u) => <option key={u.id} value={u.id}>{u.label}</option>)}
-              </select>
-            </label>
+              <CustomSelect ariaLabel="From unit" value={fromId} onChange={setFromId}
+                options={units.map((u) => ({ value: u.id, label: u.label }))} />
+            </div>
           </div>
           <button
             type="button" onClick={swap} aria-label="Swap units" title="Swap units"
@@ -105,12 +104,11 @@ export function UnitConverter({ units, defaultValue, defaultFrom, defaultTo, neg
           >
             <ArrowLeftRight className="h-4 w-4" /> Swap
           </button>
-          <label className="block">
+          <div className="block">
             <span className="label">To</span>
-            <select aria-label="To unit" value={toId} onChange={(e) => setToId(e.target.value)} className={selectCls}>
-              {units.map((u) => <option key={u.id} value={u.id}>{u.label}</option>)}
-            </select>
-          </label>
+            <CustomSelect ariaLabel="To unit" value={toId} onChange={setToId}
+              options={units.map((u) => ({ value: u.id, label: u.label }))} />
+          </div>
         </div>
         {note && <p className="text-sm opacity-70">{note}</p>}
       </div>

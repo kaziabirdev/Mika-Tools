@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CodeOutput, Segmented, SliderField, Stage } from '../../components/csstool';
+import CustomSelect from '../../components/CustomSelect';
 
 type Kind = 'fade' | 'slide-up' | 'scale' | 'spin' | 'bounce' | 'pulse';
 
@@ -44,9 +45,8 @@ export default function CssAnimationGenerator() {
         <SliderField label="Delay" value={delay} min={0} max={3} step={0.1} unit="s" onChange={setDelay} />
         <div>
           <span className="label">Timing function</span>
-          <select className="input" value={timing} onChange={(e) => setTiming(e.target.value)} aria-label="Timing function">
-            {['ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear'].map((v) => <option key={v} value={v}>{v}</option>)}
-          </select>
+          <CustomSelect ariaLabel="Timing function" value={timing} onChange={setTiming}
+            options={['ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear'].map((v) => ({ value: v, label: v }))} />
         </div>
         <Segmented label="Direction" value={direction} onChange={setDirection}
           options={[{ value: 'normal', label: 'normal' }, { value: 'alternate', label: 'alternate' }, { value: 'reverse', label: 'reverse' }]} />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CodeOutput, ColorField, Segmented, SliderField } from '../../components/csstool';
+import CustomSelect from '../../components/CustomSelect';
 
 const KEYWORDS = ['pointer', 'grab', 'grabbing', 'crosshair', 'move', 'text', 'wait', 'progress',
   'not-allowed', 'help', 'zoom-in', 'zoom-out', 'cell', 'copy', 'alias', 'context-menu',
@@ -59,9 +60,8 @@ export default function CssCursorGenerator() {
               <SliderField label="Size" value={size} min={16} max={64} unit="px" onChange={setSize} />
               <div>
                 <label className="label" htmlFor="cursor-fallback">Fallback keyword</label>
-                <select id="cursor-fallback" className="input" value={fallback} onChange={(e) => setFallback(e.target.value)}>
-                  {KEYWORDS.map((k) => <option key={k} value={k}>{k}</option>)}
-                </select>
+                <CustomSelect id="cursor-fallback" ariaLabel="Fallback keyword" value={fallback} onChange={setFallback}
+                  options={KEYWORDS.map((k) => ({ value: k, label: k }))} />
               </div>
             </div>
             <p className="text-sm opacity-60">

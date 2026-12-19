@@ -67,7 +67,7 @@ const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, a
 await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE }).catch(() => {});
 const page = await ctx.newPage();
 page.setDefaultTimeout(12000);
-await page.route('**/*', async route => {
+await ctx.route('**/*', async route => {
   const urlPath = decodeURIComponent(new URL(route.request().url()).pathname);
   let file = path.join(DIST, urlPath);
   const st = await stat(file).catch(() => null);
@@ -121,6 +121,13 @@ async function downloadFrom(clickFn, name) {
   return { file: dest, name: cap.name, size: cap.size };
 }
 const btn = (name, exact = false) => page.getByRole('button', { name, exact }).first();
+// CustomSelect (styled dropdown replacing native <select>): open + click option by label.
+async function choose(label, optionLabel) {
+  await page.getByLabel(label, { exact: true }).click();
+  await sleep(200);
+  await page.getByRole('option', { name: optionLabel, exact: true }).click();
+  await sleep(200);
+}
 
 // ================= HOMEPAGE =================
 current = 'homepage';
@@ -902,7 +909,7 @@ await btn('Neon glow').click(); await sleep(300);
 check('text-shadow neon preset layers', /36px rgba\(8, 145, 178/.test(await bodyText()));
 
 current='css-flexbox-playground'; await goto(current); await sleep(400);
-await page.getByLabel('justify-content').selectOption('center');
+await choose('justify-content', 'center');
 await page.getByLabel('gap value').fill('20'); await sleep(300);
 t = await bodyText();
 check('flexbox css center + gap20', /justify-content: center;/.test(t) && /gap: 20px;/.test(t));
@@ -931,7 +938,7 @@ await page.getByLabel('Rotate value').fill('45'); await sleep(300);
 check('transform rotate45 scale', /transform: rotate\(45deg\) scale\(1\.1, 1\);/.test(await bodyText()));
 
 current='css-transition-generator'; await goto(current); await sleep(400);
-await page.getByLabel('Property').selectOption('opacity'); await sleep(300);
+await choose('Property', 'opacity'); await sleep(300);
 check('transition opacity 0.4s ease', /transition: opacity 0\.4s ease;/.test(await bodyText()));
 
 current='color-shades-generator'; await goto(current); await sleep(400);
@@ -950,12 +957,12 @@ current='business-name-generator'; await goto(current); await sleep(400);
 check('business names contain keyword', /Coffee/.test(await bodyText()));
 
 current='barcode-generator'; await goto(current); await sleep(500);
-await page.getByLabel('Barcode format').selectOption('EAN13'); await sleep(400);
+await choose('Barcode format', 'EAN-13'); await sleep(400);
 t = await page.evaluate(() => document.querySelector('svg[aria-label^="Barcode"]')?.textContent ?? '');
 check('EAN-13 check digit 5901234123457', /5901234123457/.test(t), t);
 const barRects = await page.evaluate(() => document.querySelectorAll('svg rect').length);
 check('barcode bars drawn', barRects > 20, `rects=${barRects}`);
-await page.getByLabel('Barcode format').selectOption('UPC'); await sleep(400);
+await choose('Barcode format', 'UPC-A'); await sleep(400);
 check('UPC-A check digit 036000291452', /036000291452/.test(await page.evaluate(() => document.querySelector('svg[aria-label^="Barcode"]')?.textContent ?? '')));
 
 current='random-number-generator'; await goto(current); await sleep(400);
@@ -1073,7 +1080,7 @@ await page.getByLabel(/Password to check/).fill('Tr0ub4dor&3-correct-HORSE-batte
 check('long passphrase strong/excellent', /(Strong|Excellent)/.test(await bodyText()));
 
 current='totp-generator'; await goto(current); await sleep(600);
-await page.getByLabel('Digits').selectOption('8');
+await choose('Digits', '8 digits');
 await page.getByLabel(/Test at Unix time/).fill('59'); await sleep(700);
 t = await bodyText();
 check('TOTP RFC6238 vector 94287082', /94287082/.test(t), t.slice(0, 300));
@@ -1670,7 +1677,7 @@ t = await bodyText();
 check('form filler detects 5 sample fields', /5 form fields found/i.test(t) && /fullname/i.test(t), t.slice(0, 300));
 await page.getByLabel('fullName').fill('Kazi Abir');
 await page.getByLabel('subscribe').check();
-await page.getByLabel('plan').selectOption('Pro');
+await choose('plan', 'Pro');
 r13 = await dlPdf(() => btn(/Fill form & download/).click());
 const filledForm = r13.doc.getForm();
 check('form values written back', filledForm.getTextField('fullName').getText() === 'Kazi Abir' &&
@@ -2094,7 +2101,7 @@ await page.getByRole('tab', { name: 'True binary' }).click(); await sleep(200); 
 check('binary clock true binary mode', /Hours/.test(t) && /one binary number/.test(t), t.slice(0, 200));
 // calendar Feb 2024 = 29 days
 current = 'calendar-generator'; await goto(current);
-await page.getByLabel('Month').selectOption('2');
+await choose('Month', 'February');
 await page.getByLabel('Year').fill('2024'); await sleep(200); t = await bodyText();
 check('calendar Feb 2024 has 29 days', /February 2024 has 29 days/.test(t), t.slice(0, 250));
 // birthday countdown: born exactly 25 years ago today
@@ -2551,7 +2558,7 @@ check('json splitter counts', /5 items → 3 files/.test(await bodyText()));
   const part2 = JSON.parse(await zip.file('part-2.json').async('string'));
   check('json splitter ZIP chunk', part2.length === 2 && part2[0].id === 3, JSON.stringify(part2[0]));
 }
-await page.getByLabel('Mode').selectOption('merge'); await sleep(300);
+await choose('Mode', 'Merge arrays into one'); await sleep(300);
 await page.getByLabel('Array of arrays').fill('[[1,2],[3,4,5]]'); await sleep(300);
 check('json merger flattens', /Merged array has 5 items/.test(await bodyText()));
 
@@ -2619,10 +2626,42 @@ current = 'whatsapp-link-generator'; await goto(current);
 await page.getByLabel(/Phone number/).fill('+1 (555) 010-2030'); await sleep(300);
 check('whatsapp digits normalized', /https:\/\/wa\.me\/15550102030\?text=/.test(await bodyText()));
 current = 'google-maps-link-generator'; await goto(current);
-await page.getByLabel('Link type').selectOption('coords'); await sleep(300);
+await choose('Link type', 'Coordinates with zoom'); await sleep(300);
 check('maps coords link', /map_action=map&center=23\.8103%2C90\.4125&zoom=12/.test(await bodyText()));
 current = 'navbar-generator'; await goto(current); await sleep(400);
 check('snippet live preview iframe', await page.locator('iframe[title="Live preview"]').count() >= 1);
+
+// ================= QA AUDIT REGRESSIONS (2026-12-19) =================
+current = 'qa-regressions';
+{
+  const readDist = (p) => readFile(path.join(DIST, p), 'utf8');
+  const homeHtml = await readDist('index.html');
+  check('theme pre-paint script in head', /mika-tools:theme/.test(homeHtml.split('</head>')[0]));
+  check('service worker shipped', (await readDist('sw.js')).includes('mika-tools-v1'));
+  check('GSC verification tag kept', homeHtml.includes('google-site-verification'));
+}
+await goto('image-dpi-converter'); await sleep(400);
+check('no native select (custom dropdown)', await page.locator('main select').count() === 0);
+{
+  const dd = page.locator('main button[aria-haspopup="listbox"]').first();
+  const before = await dd.innerText();
+  await dd.click(); await sleep(250);
+  check('dropdown opens listbox', await page.locator('[role="listbox"]').isVisible().catch(() => false));
+  await page.getByRole('option', { name: '600 DPI', exact: true }).click(); await sleep(250);
+  check('dropdown mouse select changes value', (await dd.innerText()) !== before, await dd.innerText());
+  await dd.focus(); await page.keyboard.press('ArrowDown'); await sleep(200);
+  await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter'); await sleep(250);
+  check('dropdown keyboard select', /300 DPI/.test(await dd.innerText()), await dd.innerText());
+  await dd.click(); await sleep(200); await page.keyboard.press('Escape'); await sleep(200);
+  check('dropdown Esc closes', !(await page.locator('[role="listbox"]').isVisible().catch(() => false)));
+}
+await goto(''); await sleep(300);
+check('All Tools links to #browse', await page.evaluate(() =>
+  [...document.querySelectorAll('a')].some((a) => a.textContent.trim() === 'All Tools' && a.getAttribute('href') === '/#browse')));
+await goto('word-counter'); await sleep(300);
+await page.evaluate(() => window.scrollTo(0, 1200)); await sleep(150);
+await page.locator('main a[href^="/tools/"]').last().click(); await sleep(800);
+check('tool navigation scrolls to top', (await page.evaluate(() => window.scrollY)) < 50);
 
 // ================= MOBILE =================
 current = 'mobile-viewport';

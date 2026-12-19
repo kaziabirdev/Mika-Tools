@@ -691,3 +691,53 @@ update this file → next tool; batch sizes ~10–20 tools):
 - No Bing verification placeholder (parent imports via Bing Webmaster).
 - E2E: SEO checks added (og/twitter single-set, JSON-LD types, manifest
   icons, 404 noindex, GSC tag present, ?q= prefill).
+
+## Full QA audit + fixes (2026-12-19)
+Method: scripted Playwright audit (`tests/audit.mjs`) against production
+build with GitHub Pages semantics — all 600 tool routes desktop (render +
+fill inputs + click primary action), 150-tool mobile sample, 11
+categories, home, 404; overflow, console/page errors, blank main,
+NaN/undefined-as-value, button names, input labels, internal-link crawl
+(612 links). Edge passes: calculators+converters (187) with 0 and -5
+inputs; all tools with empty inputs. UX behavior suite
+(`tests/ux-check.mjs`): search/?q=/Ctrl+K, favorites+recent persistence,
+theme persistence, mega-menu keyboard, mobile drawer, scroll, bundle
+(no tool chunk on home), offline, custom dropdown. Visual screenshots
+in tests/screenshots/qa/ (home/category/tool, light+dark+mobile).
+
+Audit result: 0 console errors, 0 overflow, 0 bad links, 0 blank tools.
+3 scripted flags were false positives (markdown task-list checkboxes =
+rendered content; slope "undefined (vertical)" = correct math; note text
+mentioning NaN). Real bugs found by audit + code review + UX checks,
+fixed one at a time, each verified before the next:
+1. markdown-file-viewer: exported HTML title was unescaped filename
+   (injection into exported file); preview external links navigated
+   away losing the document → escape title; links open new tab.
+2. "All Tools" header/mobile link pointed at #categories, which is
+   unmounted while searching/filtering → now #browse (always present).
+3. Dark-mode flash on load (theme applied in effect after paint) →
+   inline pre-paint script in index.html reading saved/system theme.
+4. Navigating between tools kept mid-page scroll position → scroll to
+   top on push navigation (back/forward keeps browser restoration).
+5. Homepage claimed "Works offline after first load" but no service
+   worker existed → added public/sw.js (navigations network-first,
+   assets stale-while-revalidate) + registration in main.tsx; verified
+   visited tool reloads fully offline. Test harnesses switched to
+   context.route so SW requests are intercepted like production.
+6. Native <select> menus did not match site UI (user-reported, Image
+   DPI Converter): new src/components/CustomSelect.tsx (rounded,
+   chevron, accent hover/selected, dark mode, aria listbox/option,
+   Arrow/Home/End/Enter/Esc/typeahead, outside-click close).
+   Migrated ALL 43 native selects in 21 files, category by category
+   with verification between: shared helpers (calc SelectField,
+   converter units, batch28 SelectField) → devops.tsx (17) → CSS
+   tools (8) → PDF tools (5) → QR/calendar/GPA/meta/password-hash/
+   periodic/TTS (9). ~127 tools render dropdowns via these paths.
+   Value/onChange behavior preserved exactly. E2E selectOption calls
+   updated to a choose() helper driving the custom dropdown.
+7. ToolShell privacy badge wrapped to 3 lines on mobile → nowrap +
+   smaller text on small screens.
+- Final verification: tsc clean, build clean (600+11 pages, sitemap 612),
+  full e2e 914/914 (10 new QA regression checks), UX suite 25/25,
+  audit passes clean (normal, empty-input all tools, 0/-5 calc+converters).
+  Not pushed — parent publishes (note: public/sw.js is a new file).

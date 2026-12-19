@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ELEMENTS, elementPos, groupOf, periodOf, type ElementInfo } from '../../components/elements';
+import CustomSelect from '../../components/CustomSelect';
 
 const COLORS: Record<string, string> = {
   'Alkali metal': '#fca5a5', 'Alkaline earth metal': '#fdba74', 'Transition metal': '#fde68a',
@@ -23,10 +24,9 @@ export default function PeriodicTable() {
           <label className="block"><span className="label">Search element</span>
             <input aria-label="Search element" value={query} onChange={(e) => setQuery(e.target.value)}
               className="input w-full" placeholder="Name, symbol or number — e.g. oxygen, O, 8" /></label>
-          <label className="block"><span className="label">Category</span>
-            <select aria-label="Category" value={cat} onChange={(e) => setCat(e.target.value)} className="input w-full">
-              {cats.map((c) => <option key={c}>{c}</option>)}
-            </select></label>
+          <div className="block"><span className="label">Category</span>
+            <CustomSelect ariaLabel="Category" value={cat} onChange={setCat}
+              options={cats.map((c) => ({ value: c, label: c }))} /></div>
         </div>
         <p className="text-sm opacity-70">{count} of 118 elements shown. Tap any element for details.</p>
         <div className="overflow-x-auto pb-2">

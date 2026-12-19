@@ -62,7 +62,7 @@ export default function ToolShell({ tool }: { tool: Tool }) {
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{tool.name}</h1>
           <p className="mt-1 opacity-70">{tool.shortDescription}</p>
-          <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <span className="mt-2.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-500/12 px-3 py-1 text-[11px] font-semibold text-emerald-700 sm:text-xs dark:text-emerald-400">
             <ShieldCheck className="h-3.5 w-3.5" /> 100% Browser-Based • No Data Uploaded
           </span>
         </div>

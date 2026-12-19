@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CodeOutput, Segmented, SliderField } from '../../components/csstool';
+import CustomSelect from '../../components/CustomSelect';
 
 const COLORS = ['#8b5cf6', '#ec4899', '#0ea5e9', '#22c55e', '#f59e0b', '#ef4444', '#14b8a6', '#6366f1', '#f97316', '#06b6d4', '#a855f7', '#84cc16'];
 
@@ -47,15 +48,13 @@ export default function CssGridPlayground() {
           options={[{ value: 'fr', label: 'Equal (1fr)' }, { value: 'auto', label: 'Auto' }]} />
         <div>
           <span className="label">justify-items</span>
-          <select className="input" value={justifyItems} onChange={(e) => setJustifyItems(e.target.value)} aria-label="justify-items">
-            {['stretch', 'start', 'center', 'end'].map((v) => <option key={v} value={v}>{v}</option>)}
-          </select>
+          <CustomSelect ariaLabel="justify-items" value={justifyItems} onChange={setJustifyItems}
+            options={['stretch', 'start', 'center', 'end'].map((v) => ({ value: v, label: v }))} />
         </div>
         <div>
           <span className="label">align-items</span>
-          <select className="input" value={alignItems} onChange={(e) => setAlignItems(e.target.value)} aria-label="align-items">
-            {['stretch', 'start', 'center', 'end'].map((v) => <option key={v} value={v}>{v}</option>)}
-          </select>
+          <CustomSelect ariaLabel="align-items" value={alignItems} onChange={setAlignItems}
+            options={['stretch', 'start', 'center', 'end'].map((v) => ({ value: v, label: v }))} />
         </div>
       </div>
       <p className="text-sm opacity-60">Preview shows {count} items ({cols} × {rows}).</p>

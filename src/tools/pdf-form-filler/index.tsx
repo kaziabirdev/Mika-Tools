@@ -5,6 +5,7 @@ import {
 import { Download, FilePen } from 'lucide-react';
 import { PdfNotes, PdfUpload, downloadPdf, usePdf } from '../../components/pdftool';
 import { baseName } from '../../lib/utils';
+import CustomSelect from '../../components/CustomSelect';
 
 interface FieldInfo { name: string; type: 'text' | 'checkbox' | 'dropdown' | 'radio' | 'optionlist' | 'other'; options: string[]; value: string }
 
@@ -113,12 +114,10 @@ export default function PdfFormFiller() {
                     checked={values[f.name] === 'true'}
                     onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.checked ? 'true' : 'false' }))} />
                 ) : f.options.length > 0 ? (
-                  <select id={`field-${f.name}`} className="input" aria-label={f.name}
+                  <CustomSelect id={`field-${f.name}`} ariaLabel={f.name}
                     value={values[f.name] ?? ''}
-                    onChange={(e) => setValues((v) => ({ ...v, [f.name]: e.target.value }))}>
-                    <option value="">— choose —</option>
-                    {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
-                  </select>
+                    onChange={(v) => setValues((s) => ({ ...s, [f.name]: v }))}
+                    options={[{ value: '', label: '— choose —' }, ...f.options.map((o) => ({ value: o, label: o }))]} />
                 ) : f.type === 'text' ? (
                   <input id={`field-${f.name}`} className="input" aria-label={f.name}
                     value={values[f.name] ?? ''}

@@ -4,6 +4,7 @@ import { Download, Type } from 'lucide-react';
 import { Field, PdfNotes, PdfUpload, RangeInput, downloadPdf, parseRanges, usePdf } from '../../components/pdftool';
 import { ColorField, Segmented, SliderField, hexToRgb } from '../../components/csstool';
 import { baseName } from '../../lib/utils';
+import CustomSelect from '../../components/CustomSelect';
 
 type Anchor = 'top-left' | 'top-center' | 'top-right' | 'center' | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
@@ -67,15 +68,13 @@ export default function PdfTextAdder() {
           </Field>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Position anchor">
-              <select className="input" value={anchor} onChange={(e) => setAnchor(e.target.value as Anchor)} aria-label="Position anchor">
-                <option value="top-left">Top left</option>
-                <option value="top-center">Top center</option>
-                <option value="top-right">Top right</option>
-                <option value="center">Center</option>
-                <option value="bottom-left">Bottom left</option>
-                <option value="bottom-center">Bottom center</option>
-                <option value="bottom-right">Bottom right</option>
-              </select>
+              <CustomSelect ariaLabel="Position anchor" value={anchor} onChange={(v) => setAnchor(v as Anchor)}
+                options={[
+                  { value: 'top-left', label: 'Top left' }, { value: 'top-center', label: 'Top center' },
+                  { value: 'top-right', label: 'Top right' }, { value: 'center', label: 'Center' },
+                  { value: 'bottom-left', label: 'Bottom left' }, { value: 'bottom-center', label: 'Bottom center' },
+                  { value: 'bottom-right', label: 'Bottom right' },
+                ]} />
             </Field>
             <ColorField label="Color" value={color} onChange={setColor} />
             <SliderField label="Horizontal offset" value={offsetX} min={0} max={200} unit="pt" onChange={setOffsetX} />

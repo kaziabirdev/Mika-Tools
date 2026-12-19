@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
+import CustomSelect from './CustomSelect';
 
 export const grid2 = 'grid gap-4 sm:grid-cols-2';
 export const grid3 = 'grid gap-4 sm:grid-cols-3';
@@ -39,9 +40,7 @@ export function SelectField<T extends string>({ label, value, onChange, options 
   return (
     <div>
       <span className="label">{label}</span>
-      <select aria-label={label} className="input" value={value} onChange={(e) => onChange(e.target.value as T)}>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      <CustomSelect ariaLabel={label} value={value} onChange={(v) => onChange(v as T)} options={options} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Field, OutputPanel } from '../../components/devtool';
+import CustomSelect from '../../components/CustomSelect';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -50,9 +51,8 @@ export default function MetaTagGenerator() {
               <input aria-label="Author" className="input" value={author} onChange={(e) => setAuthor(e.target.value)} />
             </Field>
             <Field label="OG type">
-              <select aria-label="OG type" className="input" value={type} onChange={(e) => setType(e.target.value)}>
-                <option value="website">website</option><option value="article">article</option><option value="product">product</option>
-              </select>
+              <CustomSelect ariaLabel="OG type" value={type} onChange={setType}
+                options={[{ value: 'website', label: 'website' }, { value: 'article', label: 'article' }, { value: 'product', label: 'product' }]} />
             </Field>
           </div>
         </div>

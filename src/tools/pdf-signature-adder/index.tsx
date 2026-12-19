@@ -4,6 +4,7 @@ import { Download, Eraser, PenLine } from 'lucide-react';
 import { Field, PdfNotes, PdfUpload, downloadPdf, usePdf } from '../../components/pdftool';
 import { ColorField, Segmented, SliderField, hexToRgb } from '../../components/csstool';
 import { baseName, canvasToBlob } from '../../lib/utils';
+import CustomSelect from '../../components/CustomSelect';
 
 type Pos = 'bottom-right' | 'bottom-left' | 'bottom-center' | 'top-right';
 
@@ -110,13 +111,12 @@ export default function PdfSignatureAdder() {
           <ColorField label="Ink colour" value={color} onChange={setColor} />
           <SliderField label="Signature width" value={widthPt} min={60} max={360} unit="pt" onChange={setWidthPt} />
           <Field label="Position">
-            <select className="input" value={pos} aria-label="Signature position"
-              onChange={(e) => setPos(e.target.value as Pos)}>
-              <option value="bottom-right">Bottom right</option>
-              <option value="bottom-left">Bottom left</option>
-              <option value="bottom-center">Bottom center</option>
-              <option value="top-right">Top right</option>
-            </select>
+            <CustomSelect ariaLabel="Signature position" value={pos}
+              onChange={(v) => setPos(v as Pos)}
+              options={[
+                { value: 'bottom-right', label: 'Bottom right' }, { value: 'bottom-left', label: 'Bottom left' },
+                { value: 'bottom-center', label: 'Bottom center' }, { value: 'top-right', label: 'Top right' },
+              ]} />
           </Field>
           {pdf.source && (
             <Field label={`Page (1–${pdf.source.pageCount})`}>
