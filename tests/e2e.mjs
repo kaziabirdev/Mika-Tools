@@ -125,8 +125,30 @@ const btn = (name, exact = false) => page.getByRole('button', { name, exact }).f
 // ================= HOMEPAGE =================
 current = 'homepage';
 await goto('');
+check('buy me a coffee link in header/footer', await page.evaluate(() =>
+  [...document.querySelectorAll('a[href="https://buymeacoffee.com/mika_ai"]')].filter(a => a.target === '_blank' && /noopener/.test(a.rel)).length >= 2));
 check('hero + 600 tool count', /600/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
 await page.screenshot({ path: path.join(SHOTS, 'homepage.png') });
+// header mega-menu: opens with all 11 categories + counts, Esc closes, link navigates
+await page.getByLabel('Browse categories').hover();
+await sleep(400);
+{
+  const menu = page.locator('#categories-mega-menu');
+  const menuText = await menu.innerText().catch(() => '');
+  check('mega menu opens with categories + counts',
+    await menu.isVisible().catch(() => false) && /Calculators/.test(menuText) && /146/.test(menuText) && /Education & Everyday/.test(menuText),
+    menuText.slice(0, 160).replace(/\n/g, ' '));
+  await page.screenshot({ path: path.join(SHOTS, 'homepage-mega-menu.png') });
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  check('mega menu Esc closes', !(await menu.isVisible().catch(() => false)));
+  await page.getByLabel('Browse categories').click();
+  await sleep(400);
+  await page.locator('#categories-mega-menu').getByLabel('PDF Tools, 21 tools').click();
+  await sleep(700);
+  check('mega menu category link navigates', /\/category\/pdf/.test(page.url()) && /PDF Tools/.test(await bodyText()), page.url());
+  await goto('');
+}
 // search
 const heroSearch = page.getByLabel('Search tools').last();
 await heroSearch.fill('json');
@@ -136,11 +158,11 @@ check('search filters to JSON Formatter', /JSON Formatter/.test(t) && !/Word Cou
 await heroSearch.fill('');
 await sleep(400);
 // category pill
-await page.getByRole('tab', { name: /PDF/i }).first().click().catch(async () => { await btn(/PDF Tools/).click(); });
+await btn(/PDF Tools/).click();
 await sleep(500);
 t = await bodyText();
 check('category pill filters PDF tools', /PDF Merger/.test(t) && /PDF Splitter/.test(t));
-await btn(/^All/).click().catch(() => {});
+await btn(/^All tools$/).click();
 await sleep(400);
 // favorite a tool then check Favorites section
 await page.getByLabel('Add to favorites').first().click();
@@ -2571,6 +2593,22 @@ check('snippet live preview iframe', await page.locator('iframe[title="Live prev
 // ================= MOBILE =================
 current = 'mobile-viewport';
 await page.setViewportSize({ width: 390, height: 844 });
+await goto('');
+await page.screenshot({ path: path.join(SHOTS, 'homepage-mobile.png') });
+await page.getByLabel('Menu').click();
+await sleep(400);
+{
+  const drawer = page.locator('#mobile-menu');
+  const drawerText = await drawer.innerText().catch(() => '');
+  check('mobile drawer has coffee link', await drawer.locator('a[href="https://buymeacoffee.com/mika_ai"]').count() >= 1);
+  check('mobile drawer lists categories with counts',
+    await drawer.isVisible().catch(() => false) && /Calculators/.test(drawerText) && /146/.test(drawerText) && /All Tools/.test(drawerText),
+    drawerText.slice(0, 160).replace(/\n/g, ' '));
+  await page.screenshot({ path: path.join(SHOTS, 'homepage-mobile-menu.png') });
+  await drawer.getByRole('link', { name: /Image Tools/ }).click();
+  await sleep(700);
+  check('mobile drawer category navigates', /\/category\/image/.test(page.url()), page.url());
+}
 for (const slug of ['', 'word-counter', 'image-compressor', 'qr-generator', 'loan-emi-calculator', 'gpa-calculator', 'length-converter', 'color-code-converter', 'slug-generator', 'word-frequency-counter', 'regex-tester', 'cron-expression-generator', 'chmod-calculator', 'meme-generator', 'favicon-generator', 'image-collage-maker', 'pdf-page-rotator', 'css-flexbox-playground', 'color-shades-generator', 'barcode-generator', 'statistics-calculator', 'world-clock', 'tweet-card-generator', 'totp-generator', 'mortgage-calculator', 'calorie-calculator', 'scientific-calculator', 'matrix-calculator', 'text-summarizer', 'voice-recorder', 'audio-trimmer', 'zip-creator', 'csv-viewer-editor', 'duplicate-file-finder', 'sleep-cycle-calculator', 'electricity-cost-calculator', 'cooking-measurement-converter', 'tax-bracket-calculator', 'coordinates-converter', 'loan-comparison-calculator', 'extract-emails-from-text', 'text-compare-similarity', 'http-status-code-lookup', 'semver-calculator', 'ascii-art-text-generator', 'passport-photo-maker', 'pdf-compressor', 'css-button-generator', 'image-histogram-viewer', 'baby-name-generator', 'grocery-list-calculator', 'grade-calculator', 'study-timer-pomodoro', 'credit-card-payoff-calculator', 'macro-calculator', 'heart-rate-zone-calculator', 'blood-alcohol-calculator', 'bra-size-converter', 'ohms-law-calculator', 'resistor-color-code-calculator', 'sunrise-sunset-calculator', 'moon-phase-calculator','pinterest-pin-maker','certificate-maker','logo-maker-basic','mesh-gradient-generator','svg-wave-generator','random-color-generator','typewriter-text-generator','html-to-markdown-converter','css-specificity-calculator','emoji-picker','audio-merger','xlsx-to-csv-converter','markdown-file-viewer','periodic-table-explorer','graph-plotter','molar-mass-calculator','calendar-generator','binary-clock','screen-size-calculator','ring-size-converter','concrete-calculator','tile-calculator','recipe-scaler','oven-temperature-converter','bold-text-generator','braille-converter','decision-maker-wheel','bingo-card-generator','wordle-helper','typing-speed-test','oauth-pkce-generator','sql-query-builder','app-icon-generator','color-mixer','gradient-border-generator','image-to-ascii-art','whatsapp-status-maker','menu-maker','before-after-image-maker','auto-loan-calculator','paycheck-calculator','solar-panel-calculator','tire-size-calculator','wedding-budget-calculator','remove-accents-diacritics','passive-voice-detector','headline-analyzer','meta-description-checker','tweet-length-checker','justify-text-formatter','capital-city-quiz','magic-8-ball','album-cover-maker','workout-generator','trivia-quiz-generator','debt-snowball-calculator','rent-vs-buy-calculator','home-affordability-calculator','test-score-calculator','screen-time-calculator','protein-intake-calculator','regex-generator-basic','github-actions-workflow-generator','license-generator','readme-generator','text-to-pdf-converter','csv-splitter','image-exif-remover','image-dpi-converter','svg-optimizer','navbar-generator','pricing-table-generator','cookie-consent-banner-generator','social-share-buttons-generator','whatsapp-link-generator','google-maps-link-generator']) {
   await goto(slug);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

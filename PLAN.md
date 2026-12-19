@@ -641,3 +641,29 @@ update this file → next tool; batch sizes ~10–20 tools):
   try/catch storage wrapper in the generated snippet, rebuilt, and the
   full suite re-run: **891/891 checks passed, 0 console errors.**
 - Publish pending user approval (local only, not pushed).
+
+## Design polish — header + homepage (2026-12-19)
+- Header rebuilt: gradient hairline, proper gradient "M" logo + tagline,
+  Home / Categories mega-menu / All Tools / Featured, Ctrl+K search,
+  theme toggle; sticky blur + shadow on scroll.
+- Mega-menu (desktop hover/click, keyboard accessible, Esc closes,
+  focus-out closes): all 11 categories with icon, accent color, tool
+  count, description and top-3 tool shortcuts, plus a 600-tools tile
+  and privacy footer strip. Active category highlighted on category
+  and tool pages.
+- Mobile drawer: Home/All Tools/Featured shortcuts + grouped category
+  list with icons and counts.
+- Homepage: gradient hero panel (CSS blobs, no assets), popular-search
+  chips, stats cards (600 tools / 11 categories / 100% browser-based /
+  0 uploads), category cards grid (11 + all-tools tile), featured
+  capped at 12 and per-category sections capped at 4 cards so the
+  homepage stays light. Category page banner + category jump chips.
+  Tool cards: accent hover bar, rounder corners. Footer: categorized
+  columns with counts. Light + dark polished, focus-visible outlines,
+  reduced-motion respected.
+- No tools added or removed (still 600). E2E: mega-menu open/Esc/
+  navigate + mobile drawer checks added; screenshots homepage,
+  homepage-mega-menu, homepage-dark, homepage-mobile,
+  homepage-mobile-menu in tests/screenshots/.
+- Buy me a coffee button (https://buymeacoffee.com/mika_ai, new tab,
+  rel noopener): desktop header, mobile drawer, footer; e2e href checks.
