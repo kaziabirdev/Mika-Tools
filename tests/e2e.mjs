@@ -129,6 +129,40 @@ check('buy me a coffee link in header/footer', await page.evaluate(() =>
   [...document.querySelectorAll('a[href="https://buymeacoffee.com/mika_ai"]')].filter(a => a.target === '_blank' && /noopener/.test(a.rel)).length >= 2));
 check('hero + 600 tool count', /600/.test(await bodyText()) && /tool/i.test(await page.title()), await page.title());
 await page.screenshot({ path: path.join(SHOTS, 'homepage.png') });
+// SEO/social completeness in prerendered dist HTML
+{
+  const readDist = (p) => readFile(path.join(DIST, p), 'utf8');
+  const ldOf = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const home = await readDist('index.html');
+  const tool = await readDist('tools/qr-generator/index.html');
+  const cat = await readDist('category/pdf/index.html');
+  const notFound = await readDist('404.html');
+  const ogOk = (h) => (h.match(/property="og:image" content="https:\/\/kaziabirdev\.github\.io\/Mika-Tools\/og-image\.png"/g) || []).length === 1
+    && /name="twitter:card" content="summary_large_image"/.test(h)
+    && /name="twitter:image" content="https:\/\/kaziabirdev\.github\.io\/Mika-Tools\/og-image\.png"/.test(h)
+    && !/Mika-Tools\/Mika-Tools/.test(h);
+  check('seo og:image + twitter large card home/tool/category', ogOk(home) && ogOk(tool) && ogOk(cat));
+  const homeLd = ldOf(home), toolLd = ldOf(tool), catLd = ldOf(cat);
+  check('seo JSON-LD WebSite+SearchAction', homeLd['@type'] === 'WebSite'
+    && homeLd.potentialAction?.['@type'] === 'SearchAction'
+    && /\?q=\{search_term_string\}$/.test(homeLd.potentialAction.target.urlTemplate), JSON.stringify(homeLd).slice(0, 160));
+  check('seo JSON-LD tool WebApplication free offer', toolLd['@type'] === 'WebApplication'
+    && toolLd.offers?.price === '0' && !!toolLd.applicationCategory
+    && /\/tools\/qr-generator\/$/.test(toolLd.url), JSON.stringify(toolLd).slice(0, 160));
+  check('seo JSON-LD category CollectionPage + 404 noindex + GSC tag kept',
+    catLd['@type'] === 'CollectionPage' && /name="robots" content="noindex"/.test(notFound)
+    && /name="google-site-verification"/.test(home));
+  const manifest = JSON.parse(await readDist('manifest.webmanifest'));
+  check('seo manifest png icons + apple-touch-icon link',
+    manifest.icons.some(i => i.sizes === '192x192') && manifest.icons.some(i => i.sizes === '512x512')
+    && /rel="apple-touch-icon"/.test(home) && existsSync(path.join(DIST, 'og-image.png'))
+    && existsSync(path.join(DIST, 'apple-touch-icon.png')));
+  // SearchAction target actually works: ?q= pre-fills homepage search
+  await page.goto(BASE + '/?q=qr', { waitUntil: 'networkidle' }); await sleep(500);
+  check('seo ?q= search prefill', /QR Code Generator/.test(await bodyText())
+    && (await page.getByLabel('Search tools').last().inputValue()) === 'qr');
+  await goto('');
+}
 // header mega-menu: opens with all 11 categories + counts, Esc closes, link navigates
 await page.getByLabel('Browse categories').hover();
 await sleep(400);

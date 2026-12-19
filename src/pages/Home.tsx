@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Clock, Grid2x2, Layers, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap,
 } from 'lucide-react';
@@ -28,7 +28,9 @@ function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: 
 }
 
 export default function Home() {
-  const [query, setQuery] = useState('');
+  // ?q= pre-fills search (target of the WebSite SearchAction structured data).
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [activeCat, setActiveCat] = useState<string>('all');
   const { favorites } = useFavorites();
   const { recent } = useRecentTools();

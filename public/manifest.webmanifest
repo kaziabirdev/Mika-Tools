@@ -1,10 +1,1 @@
-{
-  "name": "Mika Tools",
-  "short_name": "Mika Tools",
-  "description": "Free all-in-one online tools that run 100% in your browser.",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#6d28d9",
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
-}
+{"background_color":"#0a0a0a","description":"600 free all-in-one online tools that run 100% in your browser — no uploads, no sign-up.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"favicon.svg","type":"image/svg+xml"},{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"id":".","lang":"en","name":"Mika Tools","scope":".","short_name":"Mika Tools","start_url":".","theme_color":"#6d28d9"}

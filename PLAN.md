@@ -667,3 +667,27 @@ update this file → next tool; batch sizes ~10–20 tools):
   homepage-mobile-menu in tests/screenshots/.
 - Buy me a coffee button (https://buymeacoffee.com/mika_ai, new tab,
   rel noopener): desktop header, mobile drawer, footer; e2e href checks.
+
+## SEO / social completeness (2026-12-19)
+- Audit: favicon.svg, lang, viewport, canonical, robots, sitemap (612)
+  already correct; all 612 prerendered meta descriptions unique.
+  Gaps fixed below. Google verification meta tag in index.html kept.
+- `public/og-image.png` (1200×630, branded gradient-M, "600 free tools")
+  generated with PIL; postbuild emits og:image (+width/height/alt),
+  og:locale and twitter:card=summary_large_image (+title/description/
+  image) on homepage, all 600 tool and 11 category pages. Absolute URL
+  resolves via existing SITE_URL/base logic (verified with
+  GITHUB_REPOSITORY=kaziabirdev/Mika-Tools: single /Mika-Tools/ segment).
+  Static OG/Twitter defaults in index.html cover the SPA shell/404;
+  postbuild strips and replaces them per page (exactly one set each).
+- JSON-LD via postbuild (escaped): homepage WebSite + SearchAction
+  (`?q={search_term_string}` — Home now pre-fills search from ?q=),
+  tool pages WebApplication (applicationCategory per category, free
+  Offer price 0 USD, isAccessibleForFree), category pages
+  CollectionPage. All 612 blocks JSON-parse validated.
+- Icons: apple-touch-icon.png (180) linked in index.html; manifest now
+  has icon-192/icon-512 PNGs (any + maskable), id/scope/lang/dir, and
+  600-tool description. 404.html gets robots noindex.
+- No Bing verification placeholder (parent imports via Bing Webmaster).
+- E2E: SEO checks added (og/twitter single-set, JSON-LD types, manifest
+  icons, 404 noindex, GSC tag present, ?q= prefill).

@@ -49,7 +49,16 @@ const template = readFileSync(templatePath, 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function renderPage({ title, description, path }) {
+// Absolute social-share image (public/og-image.png, 1200x630). SITE_URL/base
+// already resolve the GitHub Pages subpath without duplicating it.
+const OG_IMAGE = `${SITE_URL}${base}og-image.png`;
+const HOME_URL = `${SITE_URL}${base}`;
+
+// JSON-LD, escaped so tool names/descriptions can never break out of the tag.
+const jsonLd = (obj) => JSON.stringify(obj)
+  .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+
+function renderPage({ title, description, path, structuredData }) {
   const url = `${SITE_URL}${base}${path}`;
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -57,18 +66,50 @@ function renderPage({ title, description, path }) {
     /<meta name="description" content="[^"]*"\s*\/>/,
     `<meta name="description" content="${esc(description)}" />`,
   );
+  // Drop any static OG/Twitter/canonical/JSON-LD from index.html so each
+  // prerendered page carries exactly one correct set.
+  html = html
+    .replace(/\s*<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*"\s*\/>/g, '')
+    .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/>/g, '')
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const og = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${SITE_NAME} — ${tools.length} free browser tools, private by design" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     `<link rel="canonical" href="${url}" />`,
+    ...(structuredData
+      ? [`<script type="application/ld+json">${jsonLd(structuredData)}</script>`]
+      : []),
   ].join('\n    ');
   html = html.replace('</head>', `    ${og}\n  </head>`);
   return html;
 }
+
+// schema.org applicationCategory per registry category.
+const APP_CATEGORY = {
+  text: 'UtilitiesApplication',
+  image: 'MultimediaApplication',
+  pdf: 'UtilitiesApplication',
+  social: 'MultimediaApplication',
+  developer: 'DeveloperApplication',
+  security: 'SecurityApplication',
+  calculators: 'UtilitiesApplication',
+  converters: 'UtilitiesApplication',
+  generators: 'UtilitiesApplication',
+  'audio-file': 'MultimediaApplication',
+  education: 'EducationalApplication',
+};
 
 function writePage(relPath, html) {
   const out = join(dist, relPath);
@@ -78,20 +119,55 @@ function writePage(relPath, html) {
 
 const urls = [`${SITE_URL}${base}`];
 
-// Homepage gets OG/canonical too.
+// Homepage gets OG/canonical + WebSite/SearchAction structured data.
+// SearchAction target is real: Home reads ?q= and pre-fills tool search.
+const homeDescription = `Free all-in-one online tools that run 100% in your browser. ${tools.length} tools for text, images, PDFs, code, QR and security — no uploads, no sign-up.`;
 writePage('index.html', renderPage({
   title: `${SITE_NAME} — Free Browser Tools, Private by Design`,
-  description: `Free all-in-one online tools that run 100% in your browser. ${tools.length} tools for text, images, PDFs, code, QR and security — no uploads, no sign-up.`,
+  description: homeDescription,
   path: '',
+  structuredData: {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: HOME_URL,
+    description: homeDescription,
+    inLanguage: 'en',
+    image: OG_IMAGE,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${HOME_URL}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
 }));
 
 // Tool pages
 for (const tool of tools) {
   const path = `tools/${tool.slug}/`;
+  const description = `${tool.shortDescription} Free, private and 100% browser-based — no data uploaded.`;
   writePage(join(path, 'index.html'), renderPage({
     title: `${tool.name} — Free Online Tool | ${SITE_NAME}`,
-    description: `${tool.shortDescription} Free, private and 100% browser-based — no data uploaded.`,
+    description,
     path,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: tool.name,
+      description,
+      url: `${SITE_URL}${base}${path}`,
+      applicationCategory: APP_CATEGORY[tool.categoryId] ?? 'UtilitiesApplication',
+      operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires JavaScript',
+      inLanguage: 'en',
+      image: OG_IMAGE,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: HOME_URL },
+    },
   }));
   urls.push(`${SITE_URL}${base}${path}`);
 }
@@ -100,16 +176,29 @@ for (const tool of tools) {
 for (const cat of CATEGORIES) {
   const path = `category/${cat.slug}/`;
   const count = tools.filter((t) => t.categoryId === cat.id).length;
+  const title = `${cat.name} — ${count} Free Online Tools | ${SITE_NAME}`;
+  const description = `${cat.description} ${count} free tools, all running locally in your browser.`;
   writePage(join(path, 'index.html'), renderPage({
-    title: `${cat.name} — ${count} Free Online Tools | ${SITE_NAME}`,
-    description: `${cat.description} ${count} free tools, all running locally in your browser.`,
+    title,
+    description,
     path,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: `${SITE_URL}${base}${path}`,
+      inLanguage: 'en',
+      image: OG_IMAGE,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: HOME_URL },
+    },
   }));
   urls.push(`${SITE_URL}${base}${path}`);
 }
 
-// SPA fallback for unknown routes on GitHub Pages.
-writeFileSync(join(dist, '404.html'), template);
+// SPA fallback for unknown routes on GitHub Pages (kept out of the index).
+writeFileSync(join(dist, '404.html'),
+  template.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>'));
 
 // Sitemap + robots
 const today = new Date().toISOString().slice(0, 10);
