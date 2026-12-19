@@ -19,6 +19,10 @@ const CATEGORIES = [
   { id: 'developer', name: 'Developer & CSS', slug: 'developer', description: 'JSON, Base64, JWT and CSS generators for builders.' },
   { id: 'security', name: 'Color, QR & Security', slug: 'security', description: 'QR codes, color palettes, passwords and hashes.' },
   { id: 'calculators', name: 'Calculators', slug: 'calculators', description: 'Age, BMI, loans, interest, salary and everyday math.' },
+  { id: 'converters', name: 'Converters', slug: 'converters', description: 'Length, weight, temperature, data, sizes and more — exact factors.' },
+  { id: 'generators', name: 'Generators', slug: 'generators', description: 'Usernames, barcodes, fake data, sitemaps and random everything.' },
+  { id: 'audio-file', name: 'Audio & File', slug: 'audio-file', description: 'Record, trim and visualise audio; zip, merge and analyse files locally.' },
+  { id: 'education', name: 'Education & Everyday', slug: 'education', description: 'Study tools: tables, flashcards, chemistry, graphs and calendars.' },
 ];
 
 const SITE_NAME = 'Mika Tools';

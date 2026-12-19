@@ -28,3 +28,10 @@ body { @apply bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dar
 textarea.input { @apply leading-relaxed; }
 input[type="range"] { accent-color: #7c3aed; }
 input[type="color"] { @apply h-10 w-14 cursor-pointer rounded-lg border border-neutral-300 bg-transparent p-0.5 dark:border-neutral-700; }
+.checkerboard {
+  background-image: conic-gradient(#d4d4d8 25%, #fafafa 0 50%, #d4d4d8 0 75%, #fafafa 0);
+  background-size: 20px 20px;
+}
+.dark .checkerboard {
+  background-image: conic-gradient(#3f3f46 25%, #27272a 0 50%, #3f3f46 0 75%, #27272a 0);
+}

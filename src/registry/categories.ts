@@ -1,5 +1,5 @@
 import {
-  Type, Image as ImageIcon, FileText, Share2, Code2, ShieldCheck, Calculator, type LucideIcon,
+  Type, Image as ImageIcon, FileText, Share2, Code2, ShieldCheck, Calculator, ArrowLeftRight, Sparkles, AudioLines, GraduationCap, type LucideIcon,
 } from 'lucide-react';
 
 export interface Category {
@@ -19,6 +19,10 @@ export const CATEGORIES: Category[] = [
   { id: 'developer', name: 'Developer & CSS', slug: 'developer', icon: Code2, accent: '#22c55e', description: 'JSON, Base64, JWT and CSS generators for builders.' },
   { id: 'security', name: 'Color, QR & Security', slug: 'security', icon: ShieldCheck, accent: '#8b5cf6', description: 'QR codes, color palettes, passwords and hashes.' },
   { id: 'calculators', name: 'Calculators', slug: 'calculators', icon: Calculator, accent: '#14b8a6', description: 'Age, BMI, loans, interest, salary and everyday math.' },
+  { id: 'converters', name: 'Converters', slug: 'converters', icon: ArrowLeftRight, accent: '#f97316', description: 'Length, weight, temperature, data, sizes and more — exact factors.' },
+  { id: 'generators', name: 'Generators', slug: 'generators', icon: Sparkles, accent: '#eab308', description: 'Usernames, barcodes, fake data, sitemaps and random everything.' },
+  { id: 'audio-file', name: 'Audio & File', slug: 'audio-file', icon: AudioLines, accent: '#06b6d4', description: 'Record, trim and visualise audio; zip, merge and analyse files locally.' },
+  { id: 'education', name: 'Education & Everyday', slug: 'education', icon: GraduationCap, accent: '#6366f1', description: 'Study tools: tables, flashcards, chemistry, graphs and calendars.' },
 ];
 
 export const categoryById = (id: string) => CATEGORIES.find((c) => c.id === id);
