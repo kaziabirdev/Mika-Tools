@@ -766,3 +766,27 @@ fixed one at a time, each verified before the next:
   "Unexpected token '<'" pageerrors; live script is fine).
 - Verification: tsc clean, build clean (sitemap 616), full e2e
   921/921 passed (7 new info-page checks). Not pushed — parent publishes.
+
+## Premium 3D design upgrade (2026-12-20, local, not pushed)
+- Code-only 3D (no Google Flow — reserved for AI video/animation only).
+- Design tokens in src/index.css: original easing curves (soft-land,
+  snap-settle, glide, exit) + measured durations, layered shadows,
+  glass surfaces, ambient colour fields; light + dark.
+- Homepage hero: lazy Three.js scene (src/components/HeroScene.tsx,
+  ~134 kB gzip chunk, loads after main bundle): glass geometric forms
+  at edges, orbital rings, dust particles, mouse parallax; pauses
+  offscreen/hidden tab, DPR capped, reduced-motion = single frame,
+  fewer objects on mobile. Fallback = existing gradient hero.
+- Scroll reveal (IntersectionObserver, staggered, below-fold only),
+  page-enter transition, 3D tilt + cursor glow on tool/category
+  cards (fine-pointer only), header/footer/mega-menu polish,
+  category banner depth, refined buttons/inputs/chips/panels.
+- Preserved: 600 tools, search/Ctrl+K, favorites, SEO prerender,
+  sitemap 616, GSC meta, GoatCounter, BMC/contact, info pages,
+  CustomSelect, service worker.
+- Audit harness fixes: external GoatCounter script fulfilled empty
+  (was 775 fake pageerrors), info pages added to valid-link set.
+- Verification: tsc clean, build clean, e2e 921/921 (0 console
+  errors), UX 25/25, screenshots tests/screenshots-3d/ (home
+  light/dark/mobile/scroll, category, tool dark, info, tool mobile;
+  overflow 0 everywhere). Not pushed — parent publishes.

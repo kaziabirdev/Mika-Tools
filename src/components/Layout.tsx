@@ -11,7 +11,7 @@ import CommandSearch from './CommandSearch';
 
 export function Logo({ size = 36 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0 drop-shadow-sm">
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0 drop-shadow-md transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.4,0.64,1)] group-hover:-rotate-6 group-hover:scale-105">
       <defs>
         <linearGradient id="mika-grad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ec4899" />
@@ -73,6 +73,53 @@ export default function Layout({ children }: { children: ReactNode }) {
     };
   }, [megaOpen]);
 
+  // Scroll reveal: below-fold [data-reveal] elements rise in with a soft
+  // landing as they enter; in-view content is never hidden. Stagger is
+  // capped so long grids don't cascade forever.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            (en.target as HTMLElement).classList.remove('reveal-pending');
+            io.unobserve(en.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 },
+    );
+    const scan = () => {
+      let stagger = 0;
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not(.reveal-seen)').forEach((el) => {
+        el.classList.add('reveal-seen');
+        const r = el.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.92) {
+          el.style.transitionDelay = `${Math.min(stagger++ % 8, 7) * 45}ms`;
+          el.classList.add('reveal-pending');
+          io.observe(el);
+        }
+      });
+    };
+    scan();
+    // Only rescan (debounced) when new reveal elements actually arrive —
+    // tool pages mutate the DOM constantly and must stay fast.
+    let queued = false;
+    const mo = new MutationObserver((records) => {
+      if (queued) return;
+      const relevant = records.some((r) =>
+        [...r.addedNodes].some(
+          (n) => n instanceof HTMLElement && (n.hasAttribute('data-reveal') || n.querySelector?.('[data-reveal]')),
+        ),
+      );
+      if (!relevant) return;
+      queued = true;
+      window.setTimeout(() => { queued = false; scan(); }, 120);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, [location.pathname]);
+
   // Close menus on navigation.
   useEffect(() => { setMegaOpen(false); setMenuOpen(false); }, [location.pathname]);
 
@@ -115,7 +162,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header
-        className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-shadow ${
+        className={`sticky top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-500 ${
           scrolled
             ? 'border-neutral-200/80 bg-white/90 shadow-[0_8px_30px_-12px_rgba(109,40,217,0.25)] dark:border-neutral-800 dark:bg-neutral-950/90'
             : 'border-neutral-200/60 bg-white/80 dark:border-neutral-800/70 dark:bg-neutral-950/80'
@@ -124,7 +171,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {/* Gradient hairline */}
         <div className="h-0.5 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600" aria-hidden="true" />
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
             <Logo />
             <span className="leading-none">
               <span className="block text-lg font-extrabold tracking-tight">
@@ -336,9 +383,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+      <main key={location.pathname} className="page-enter mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
 
-      <footer className="border-t border-neutral-200 bg-white/60 dark:border-neutral-800 dark:bg-neutral-900/40">
+      <footer className="relative overflow-hidden border-t border-neutral-200/80 bg-white/60 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/40">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-violet-400/10 blur-3xl dark:bg-violet-500/10" />
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5 font-extrabold">

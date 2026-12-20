@@ -21,6 +21,11 @@ async function makePage(viewport) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(10000);
   await ctx.route('**/*', async route => {
+    // External requests (GoatCounter count.js) are not part of dist/.
+    if (!route.request().url().startsWith(BASE)) {
+      await route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+      return;
+    }
     const urlPath = decodeURIComponent(new URL(route.request().url()).pathname);
     let file = path.join(DIST, urlPath);
     const st = await stat(file).catch(() => null);
@@ -157,7 +162,7 @@ if (!FILTER) {
 }
 
 // ---- internal link validation ----
-const valid = new Set(['/', ...meta.map(t => `/tools/${t.slug}/`), ...cats.map(c => `/category/${c}/`)]);
+const valid = new Set(['/', '/about/', '/contact/', '/privacy/', '/terms/', ...meta.map(t => `/tools/${t.slug}/`), ...cats.map(c => `/category/${c}/`)]);
 const badLinks = [...links].filter(h => {
   const norm = h.endsWith('/') ? h : h + '/';
   return !valid.has(norm) && !/\.(png|svg|xml|txt|webmanifest|ico)$/.test(h);

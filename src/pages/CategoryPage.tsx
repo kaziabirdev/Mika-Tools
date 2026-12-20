@@ -21,7 +21,7 @@ export default function CategoryPage() {
       </nav>
 
       <div
-        className="relative mb-8 overflow-hidden rounded-[2rem] border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900"
+        className="hero-shell relative mb-8 overflow-hidden rounded-[2rem] border border-neutral-200/90 bg-white/90 p-6 backdrop-blur sm:p-8 dark:border-neutral-800 dark:bg-neutral-900/90"
       >
         <div
           aria-hidden="true"
@@ -30,7 +30,7 @@ export default function CategoryPage() {
         />
         <div className="relative flex flex-wrap items-start gap-4">
           <span
-            className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl shadow-sm"
+            className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl shadow-md"
             style={{ background: `${category.accent}22`, color: category.accent }}
           >
             <Icon className="h-8 w-8" />
