@@ -9,16 +9,13 @@
 
 /* ---- Premium design tokens -------------------------------------------- */
 :root {
-  /* Original easing curves, tuned by feel (motionmaxxing principle:
-     measured timing + soft landings, never stiff linear motion). */
+  /* Subtle easing only — no flashy animation (user feedback 2026-12-20). */
   --ease-soft-land: cubic-bezier(0.22, 1, 0.36, 1);      /* long gentle settle */
-  --ease-snap-settle: cubic-bezier(0.34, 1.4, 0.64, 1);  /* slight overshoot, then rest */
+  --ease-snap-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-glide: cubic-bezier(0.45, 0, 0.2, 1);           /* smooth in-out travel */
   --ease-exit: cubic-bezier(0.5, 0, 0.85, 0.4);          /* quick, quiet departure */
   --dur-micro: 160ms;
   --dur-card: 380ms;
-  --dur-reveal: 720ms;
-  --dur-page: 460ms;
 
   --shadow-soft: 0 1px 2px rgb(24 12 48 / 0.05), 0 8px 24px -12px rgb(76 29 149 / 0.14);
   --shadow-lift: 0 2px 4px rgb(24 12 48 / 0.06), 0 20px 44px -16px rgb(76 29 149 / 0.28);
@@ -68,78 +65,11 @@ body::before {
 }
 .mega-panel { animation: mega-in-x 260ms var(--ease-soft-land); transform-origin: top center; }
 
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.page-enter { animation: page-enter var(--dur-page) var(--ease-soft-land) both; }
 
-/* Scroll reveal (JS adds .reveal-pending only to below-fold elements). */
-[data-reveal] { transition: opacity var(--dur-reveal) var(--ease-soft-land), transform var(--dur-reveal) var(--ease-soft-land); }
-[data-reveal].reveal-pending { opacity: 0; transform: translateY(26px); }
-
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero-rise { animation: hero-rise 820ms var(--ease-soft-land) both; }
-.hero-rise-1 { animation-delay: 70ms; }
-.hero-rise-2 { animation-delay: 150ms; }
-.hero-rise-3 { animation-delay: 240ms; }
-.hero-rise-4 { animation-delay: 340ms; }
-
-@keyframes gradient-drift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.gradient-text {
-  background: linear-gradient(100deg, #db2777, #a855f7 45%, #6d28d9 75%, #db2777);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-drift 9s var(--ease-glide) infinite;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .mega-menu, .mega-panel, .page-enter, .hero-rise, .gradient-text { animation: none; }
-  [data-reveal] { transition: none; }
-  [data-reveal].reveal-pending { opacity: 1; transform: none; }
+  .mega-menu, .mega-panel { animation: none; }
   html { scroll-behavior: auto; }
-}
-
-/* ---- Cards: 3D tilt + cursor glow ------------------------------------- */
-.premium-card {
-  --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
-  position: relative;
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
-  transform-style: preserve-3d;
-  transition: transform var(--dur-card) var(--ease-soft-land), box-shadow var(--dur-card) var(--ease-glide), border-color var(--dur-micro) var(--ease-glide);
-  box-shadow: var(--shadow-soft);
-  will-change: transform;
-}
-.premium-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-card) var(--ease-glide);
-  background: radial-gradient(22rem circle at var(--mx) var(--my), rgb(168 85 247 / 0.13), transparent 65%);
-}
-.premium-card:hover {
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
-  box-shadow: var(--shadow-lift);
-}
-.premium-card:hover::after { opacity: 1; }
-.premium-card .card-icon {
-  transform: translateZ(26px);
-  transition: transform var(--dur-card) var(--ease-snap-settle);
-}
-.premium-card:hover .card-icon { transform: translateZ(34px) scale(1.07); }
-@media (prefers-reduced-motion: reduce) {
-  .premium-card, .premium-card:hover { transform: none; transition: none; }
 }
 
 /* ---- Surfaces & controls ---------------------------------------------- */

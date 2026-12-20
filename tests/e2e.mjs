@@ -2682,7 +2682,7 @@ current = 'qa-regressions';
   const readDist = (p) => readFile(path.join(DIST, p), 'utf8');
   const homeHtml = await readDist('index.html');
   check('theme pre-paint script in head', /mika-tools:theme/.test(homeHtml.split('</head>')[0]));
-  check('service worker shipped', (await readDist('sw.js')).includes('mika-tools-v1'));
+  check('service worker shipped', (await readDist('sw.js')).includes('mika-tools-v2'));
   check('GSC verification tag kept', homeHtml.includes('google-site-verification'));
 }
 await goto('image-dpi-converter'); await sleep(400);

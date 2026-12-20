@@ -790,3 +790,22 @@ fixed one at a time, each verified before the next:
   errors), UX 25/25, screenshots tests/screenshots-3d/ (home
   light/dark/mobile/scroll, category, tool dark, info, tool mobile;
   overflow 0 everywhere). Not pushed — parent publishes.
+
+## 2026-12-20 (later) — 3D/animation removed per user feedback, cute logo final
+- User: background 3D elements look bad, cheap animation remove,
+  previous clean design was better. Removed HeroScene (Three.js),
+  card tilt/glow, scroll-reveal, hero-rise, gradient drift,
+  page-enter; uninstalled three + @types/three. Kept subtle polish:
+  typography, spacing, glass header, soft shadows, gentle hover lift.
+- Final logo (user-approved Gemini cute glass M, transparent):
+  trimmed master brand/mika-logo.png; public/logo.png (header/footer),
+  favicon.ico (16/32/48) + favicon-16/32/48.png, apple-touch-icon
+  180, icon-192/512, icon-maskable-512, og-image.png regenerated
+  1200x630 with logo. favicon.svg deleted; index.html + manifest +
+  sw.js (cache v2) updated.
+- Final verification resumed 2026-12-21: tsc clean, build clean
+  (600 tools, sitemap 616), e2e 921/921 console 0, UX 25/25,
+  audit 600 desktop + 150 mobile + 11 categories, TOTAL issues 0.
+  Screenshots tests/screenshots-final/ viewed (home light/dark/
+  mobile, tool QR, header logo): clean design, cute logo, no 3D
+  background elements, overflow 0. NOT pushed — user reviews first.

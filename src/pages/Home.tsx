@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Clock, Grid2x2, Layers, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap,
@@ -8,16 +8,12 @@ import { CATEGORIES } from '../registry/categories';
 import { featuredTools, searchTools, toolBySlug, toolsByCategory, TOOLS } from '../registry/tools';
 import { useFavorites, useRecentTools } from '../hooks/useLocalStorage';
 import ToolCard from '../components/ToolCard';
-import { tiltLeave, tiltMove } from '../components/tilt';
-
-// Code-only 3D hero scene, lazy chunk — homepage stays fast without it.
-const HeroScene = lazy(() => import('../components/HeroScene'));
 
 const POPULAR = ['PDF', 'QR', 'JSON', 'Image', 'Password', 'Calculator'];
 
 function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: string; href?: string; hrefLabel?: string }) {
   return (
-    <div data-reveal className="mb-5 flex flex-wrap items-end justify-between gap-2">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
       <div>
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h2>
         {sub && <p className="mt-1 text-sm opacity-60">{sub}</p>}
@@ -62,23 +58,22 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section className="hero-shell relative overflow-hidden rounded-[2.5rem] border border-violet-200/60 bg-gradient-to-b from-violet-100/70 via-white/90 to-white px-4 py-14 text-center sm:px-8 sm:py-20 dark:border-violet-500/20 dark:from-violet-950/50 dark:via-neutral-900/90 dark:to-neutral-900">
-        <Suspense fallback={null}><HeroScene /></Suspense>
         {/* Decorative gradient blobs (CSS only, no assets) */}
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-pink-400/25 blur-3xl dark:bg-pink-500/15" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-16 h-72 w-72 rounded-full bg-violet-400/30 blur-3xl dark:bg-violet-500/20" />
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-40 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-500/10" />
 
         <div className="relative">
-          <span className="hero-rise glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-violet-700 shadow-sm dark:text-violet-300">
+          <span className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-violet-700 shadow-sm dark:text-violet-300">
             <Sparkles className="h-3.5 w-3.5" /> {TOOLS.length} free tools • no sign-up • no uploads
           </span>
-          <h1 className="hero-rise hero-rise-1 mx-auto mt-7 max-w-3xl text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+          <h1 className="mx-auto mt-7 max-w-3xl text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
             All your everyday tools,{' '}
-            <span className="gradient-text">private by design.</span>
+            <span className="bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent">private by design.</span>
           </h1>
-          <p className="hero-rise hero-rise-2 mx-auto mt-6 max-w-xl text-base leading-relaxed opacity-70 sm:text-lg">{SITE.description}</p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed opacity-70 sm:text-lg">{SITE.description}</p>
 
-          <div className="hero-rise hero-rise-3 hero-search relative mx-auto mt-9 max-w-xl rounded-full">
+          <div className="hero-search relative mx-auto mt-9 max-w-xl rounded-full">
             <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 opacity-45" />
             <input
               value={query}
@@ -104,7 +99,7 @@ export default function Home() {
             ))}
           </div>
 
-          <dl className="hero-rise hero-rise-4 mx-auto mt-11 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mx-auto mt-11 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="glass rounded-3xl px-3 py-4 shadow-sm">
                 <s.icon className="mx-auto h-5 w-5" style={{ color: s.color }} aria-hidden="true" />
@@ -134,15 +129,12 @@ export default function Home() {
                 <Link
                   key={c.id}
                   to={`/category/${c.slug}`}
-                  data-reveal
-                  onPointerMove={tiltMove}
-                  onPointerLeave={tiltLeave}
                   aria-label={`${c.name}, ${count} tools`}
-                  className="premium-card group relative block overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900"
+                  className="group relative block overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-violet-700"
                 >
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 opacity-80" style={{ background: `linear-gradient(90deg, ${c.accent}, transparent)` }} />
                   <span
-                    className="card-icon mb-4 grid h-12 w-12 place-items-center rounded-2xl"
+                    className="mb-4 grid h-12 w-12 place-items-center rounded-2xl"
                     style={{ background: `${c.accent}1f`, color: c.accent }}
                   >
                     <Icon className="h-6 w-6" />
@@ -162,8 +154,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth' })}
-              data-reveal onPointerMove={tiltMove} onPointerLeave={tiltLeave}
-              className="premium-card group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-600 via-fuchsia-600 to-violet-700 p-5 text-left text-white"
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-600 via-fuchsia-600 to-violet-700 p-5 text-left text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
                 <Grid2x2 className="h-6 w-6" />

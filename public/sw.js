@@ -1,12 +1,12 @@
 /* Mika Tools service worker: offline support for visited pages/tools.
    Navigations are network-first (never serve a stale shell when online);
    hashed static assets are stale-while-revalidate. Scope = site base path. */
-const CACHE = 'mika-tools-v1';
+const CACHE = 'mika-tools-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(['./', './manifest.webmanifest', './favicon.svg']))
+      .then((cache) => cache.addAll(['./', './manifest.webmanifest', './favicon-32.png','./logo.png']))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );

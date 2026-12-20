@@ -32,8 +32,8 @@ async function makePage(viewport = { width: 1366, height: 900 }) {
 
 const { ctx, page, reqs } = await makePage();
 await page.goto(BASE + '/', { waitUntil: 'networkidle' }); await sleep(400);
-const toolChunks = reqs.filter(r => /\/assets\/(?!index-|Layout|Home|CategoryPage|ToolPage|HeroScene-)/.test(r) && r.endsWith('.js'));
-check('home loads no tool chunks (HeroScene 3D chunk allowed, lazy)', toolChunks.length === 0, toolChunks.join(','));
+const toolChunks = reqs.filter(r => /\/assets\/(?!index-|Layout|Home|CategoryPage|ToolPage)/.test(r) && r.endsWith('.js'));
+check('home loads no tool chunks', toolChunks.length === 0, toolChunks.join(','));
 check('home title', /Mika Tools/.test(await page.title()));
 
 // search no-results + clear
