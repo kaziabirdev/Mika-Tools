@@ -60,3 +60,22 @@ executable scripts (snapshot/story) that we do not run. Its documented
 principles were applied manually via Antigravity prompts instead.
 See UNSLOP-AUDIT.md. Existing skills unchanged: frontend-design,
 web-design-guidelines, cro, seo-audit.
+
+## Five design tools (user-directed 2026-12-25)
+Master note: ~/workspace/design-tools/README.md (when-to-use matrix).
+- unslop skill: ~/.gemini/config/skills/unslop/SKILL.md — locally authored
+  summary (CC BY 4.0 credit to Damir Sokolovsky); upstream files not copied
+  (execution-risk check) and its scripts never run. Primary method for
+  Mika polish branch unslop/polish-v3.
+- hallmark skill: ~/.gemini/config/skills/hallmark/SKILL.md — locally
+  authored summary (MIT, Together AI/Nutlope); upstream SKILL.md read via
+  API as text, scripts (theme/sloplint/capture) never run. New sites;
+  cross-check only for Mika, with dot/middot waiver recorded in audit.
+- astryx-reference skill + sparse reference clone
+  ~/workspace/design-tools/astryx (MIT, Meta; React 19+StyleX — reference
+  only, not a Mika dependency; clone read-only, not built).
+- hairline-reference skill + reference clone
+  ~/workspace/design-tools/hairline (MIT; read-only, not built; skipped
+  for Mika with reason in UNSLOP-REPORT.md).
+- 21st-components skill: rules only (free ~2 copies/day, per-component
+  license check, reimplement over copy, no key/MCP). Not used for Mika.
