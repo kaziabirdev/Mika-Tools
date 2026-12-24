@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Star } from 'lucide-react';
 import type { Tool } from '../registry/tools';
@@ -9,22 +10,50 @@ export default function ToolCard({ tool }: { tool: Tool }) {
   const { isFavorite, toggle } = useFavorites();
   const fav = isFavorite(tool.slug);
   const Icon = tool.iconComponent;
+  const accentStyle = category
+    ? ({
+        '--accent-text': category.accentText,
+        '--accent-text-dark': category.accentTextDark,
+      } as CSSProperties)
+    : undefined;
+
   return (
-    <div className="group relative overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-violet-700">
-      <button type="button" aria-label={fav ? 'Remove from favorites' : 'Add to favorites'} aria-pressed={fav}
+    <div className="group relative rounded-2xl border border-neutral-200 bg-white p-4 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/40">
+      <button
+        type="button"
+        aria-label={fav ? 'Remove from favorites' : 'Add to favorites'}
+        aria-pressed={fav}
         onClick={() => toggle(tool.slug)}
-        className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full opacity-0 transition hover:bg-amber-400/15 group-hover:opacity-100 focus:opacity-100"
-        style={fav ? { opacity: 1 } : undefined}>
-        <Star className={`h-4.5 w-4.5 ${fav ? 'fill-amber-400 text-amber-400' : 'opacity-50'}`} />
+        className={`absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-lg text-neutral-400 transition hover:bg-amber-400/15 hover:text-amber-500 focus-visible:opacity-100 ${
+          fav ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'
+        }`}
+      >
+        <Star
+          aria-hidden="true"
+          className={`h-4.5 w-4.5 ${fav ? 'fill-amber-400 text-amber-400' : ''}`}
+        />
       </button>
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 opacity-0 transition group-hover:opacity-100" style={{ background: `linear-gradient(90deg, ${category?.accent}, transparent)` }} />
       <Link to={`/tools/${tool.slug}`} className="block">
-        <span className="mb-3 grid h-11 w-11 place-items-center rounded-xl"
-          style={{ background: `${category?.accent}22`, color: category?.accent }}>
-          <Icon className="h-5.5 w-5.5" />
+        <span
+          className="mb-3 grid h-10 w-10 place-items-center rounded-[10px]"
+          style={category ? { background: `${category.accent}1a` } : undefined}
+        >
+          <Icon aria-hidden="true" className="accent-text h-5 w-5" style={accentStyle} />
         </span>
-        <h3 className="font-bold leading-snug tracking-tight">{tool.name}</h3>
-        <p className="mt-1 line-clamp-2 text-sm opacity-65">{tool.shortDescription}</p>
+        {category && (
+          <span
+            className="accent-text block text-[11px] font-bold uppercase tracking-[0.08em]"
+            style={accentStyle}
+          >
+            {category.name}
+          </span>
+        )}
+        <h3 className="mt-1 pr-8 text-[15px] font-bold leading-snug tracking-tight">
+          {tool.name}
+        </h3>
+        <p className="text-muted-2 mt-1 line-clamp-2 min-h-10 text-sm leading-relaxed">
+          {tool.shortDescription}
+        </p>
       </Link>
     </div>
   );
