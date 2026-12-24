@@ -598,7 +598,7 @@ export default function Home() {
           title={`Browse all ${TOOLS.length} tools`}
           sub="Filter by category or search above — every tool opens instantly, free and private."
         />
-        <div className="mb-8 flex flex-wrap gap-2" aria-label="Filter by category">
+        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           <button
             type="button"
             aria-pressed={activeCat === 'all'}

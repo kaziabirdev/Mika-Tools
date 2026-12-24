@@ -26,7 +26,7 @@ export function Logo({ size = 40 }: { size?: number }) {
       src={`${import.meta.env.BASE_URL}logo.png`}
       width={size}
       height={size}
-      alt="Mika Tools logo"
+      alt=""
       className="shrink-0 object-contain"
       style={{ width: size, height: size }}
     />
@@ -136,7 +136,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5">
             <Logo />
             <span className="leading-none">
               <span className="block text-lg font-extrabold tracking-tight text-neutral-900 dark:text-zinc-100">
@@ -163,7 +163,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={megaOpen}
-                aria-controls="categories-mega-menu"
+                aria-controls={megaOpen ? 'categories-mega-menu' : undefined}
                 aria-label="Browse categories"
                 onClick={() => setMegaOpen((o) => !o)}
                 className={navLinkClass(megaOpen || !!activeCategoryId)}
@@ -270,7 +270,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setSearchOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/10 dark:bg-[#13131b] dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
-              aria-label="Search tools"
+              aria-label={`Search ${TOOLS.length} tools`}
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               <span className="hidden md:inline">Search {TOOLS.length} tools</span>
@@ -421,14 +421,14 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Categories column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Categories</h3>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Categories</h3>
                   <ul className="space-y-2 text-sm">
                     {CATEGORIES.map((c) => (
                       <li key={c.id}>
                         <Link className="inline-flex items-center gap-2 text-zinc-300 transition-colors hover:text-white" to={`/category/${c.slug}`}>
                           <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
                           <span>{c.name}</span>
-                          <span className="text-xs tabular-nums text-zinc-500">{toolsByCategory(c.id).length}</span>
+                          <span className="text-xs tabular-nums text-zinc-400">{toolsByCategory(c.id).length}</span>
                         </Link>
                       </li>
                     ))}
@@ -437,7 +437,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Popular tools column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Popular tools</h3>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Popular tools</h3>
                   <ul className="space-y-2 text-sm">
                     {POPULAR_FOOTER_LINKS.map((t) => (
                       <li key={t.slug}>
@@ -451,7 +451,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Company column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Company</h3>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Company</h3>
                   <nav aria-label="Site pages">
                     <ul className="space-y-2 text-sm">
                       <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/about">About</Link></li>
@@ -481,7 +481,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 py-5 text-xs text-zinc-500 sm:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 py-5 text-xs text-zinc-400 sm:px-10">
               <p>© {new Date().getFullYear()} Mika Tools — {TOOLS.length} free tools, private by design.</p>
               <p>All processing happens in your browser.</p>
             </div>
