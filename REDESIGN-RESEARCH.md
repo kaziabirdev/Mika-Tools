@@ -148,3 +148,32 @@ category, tool, footer, Ctrl+K; zero horizontal overflow everywhere).
     (thin SEO); related tools = first 3 same-category in registry order;
     no skip-to-content link; mega-menu `role="menu"` without menu keyboard
     semantics (arrow keys) — ARIA pattern mismatch.
+
+## Appendix — detailed competitor teardown (research subagent, full report)
+Headline: winners make the directory the hero (iLovePDF/Smallpdf/Sejda/PDF24)
+or the tool the hero (Convertio/CloudConvert/Squoosh); Mika needs directory
+homepage + tool-first tool pages, search as bridge (TinyWow/10015 territory).
+Per-site adopt/avoid: TinyWow — stat strip, category cards with counts,
+popular filter tabs; avoid ads/captcha friction and rating schema. iLovePDF —
+grid above fold, uniform cards, one action colour, result-screen tool
+chaining, footer-as-sitemap; avoid no-search (fatal at 600 tools) and
+quantity paywalls. Smallpdf — 6-card popular curation, benefit copy, trust
+below grid; avoid trial CTA and inflated claimed stats. Sejda — limits/privacy
+line touching upload button, specific small trust proof, real how-to guides;
+avoid undifferentiated density. PDF24 — All/Recent/Favourites tabs +
+localStorage personalisation, "how is this free" candour; avoid icon-only
+cards and in-grid ads. Convertio/CloudConvert — drop-zone-first tool pages,
+countable catalogue with per-category counts generated from real registry;
+avoid fake-precision counters. 10015.io (closest competitor) — outcome
+screenshots on featured cards, category counts+contents, maker trust block
+with coffee ask, exemplary tool-page SEO shell with honest-limits FAQ;
+avoid 21 categories/225-tool misc drawer and count drift. Squoosh — "never
+leaves your device" one-liner, sample/demo state, paste input, live result
+feedback; avoid zero SEO content. Canva/remove.bg anti-pattern — never gate
+the download behind login/paywall after a "free" headline.
+Mistakes to avoid: SaaS hero with no tools visible, undifferentiated cards,
+fake trust metrics, free-bait, privacy theatre, rainbow chrome, generic SEO
+filler, search as afterthought, desktop-only interactions, hand-typed count
+drift, novelty-skewed featuring, monetization-creep cues. Full per-site
+teardown retained in coordinator transcript; patterns above were the ones
+applied in REDESIGN-PLAN.md v7.
