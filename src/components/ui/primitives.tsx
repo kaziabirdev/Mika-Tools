@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed bottom-5 left-1/2 z-[90] flex -translate-x-1/2 flex-col items-center gap-2" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className="flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-xl dark:bg-white dark:text-neutral-900">
+          <div key={t.id} className="flex items-center gap-2 rounded-xl bg-[#14141a] px-4 py-2 text-sm font-medium text-white shadow-lg dark:bg-white dark:text-[#14141a]">
             <Check className="h-4 w-4 text-emerald-400" /> {t.msg}
           </div>
         ))}
@@ -62,7 +62,7 @@ export function DownloadButton({ onClick, label = 'Download', disabled, classNam
 
 export function LoadingSpinner({ label = 'Working…' }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-10 text-sm opacity-70" role="status">
+    <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-2" role="status">
       <Loader2 className="h-5 w-5 animate-spin" /> {label}
     </div>
   );
@@ -107,11 +107,11 @@ export function Dropzone({ accept, multiple = false, onFiles, hint, compact = fa
         onDrop={onDrop}
         className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-center transition ${
           compact ? 'px-4 py-6' : 'px-6 py-12'
-        } ${over ? 'border-violet-500 bg-violet-500/10' : 'border-neutral-300 hover:border-violet-400 hover:bg-violet-500/5 dark:border-neutral-700'}`}
+        } ${over ? 'border-violet-500 bg-violet-500/10' : 'border-neutral-300 hover:border-violet-400 hover:bg-violet-50/50 dark:border-white/15 dark:hover:border-violet-400/50 dark:hover:bg-violet-400/5'}`}
       >
-        <UploadCloud className="h-9 w-9 text-violet-500" />
+        <UploadCloud className="h-9 w-9 text-violet-600 dark:text-violet-400" />
         <p className="font-semibold">Drop {multiple ? 'files' : 'a file'} here, or click to browse</p>
-        <p className="text-sm opacity-60">{hint ?? 'Processed locally — nothing is uploaded.'}</p>
+        <p className="text-sm text-muted-2">{hint ?? 'Processed locally — nothing is uploaded.'}</p>
         <input ref={inputRef} type="file" accept={accept} multiple={multiple} className="hidden"
           onChange={(e) => { handle(e.target.files); e.target.value = ''; }} />
       </div>

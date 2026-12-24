@@ -691,7 +691,28 @@ export const relatedTools = (tool: Tool, count = 8) => {
 export function searchTools(query: string): Tool[] {
   const q = query.trim().toLowerCase();
   if (!q) return TOOLS;
-  return TOOLS.filter((t) =>
-    [t.name, t.shortDescription, t.categoryId, ...t.keywords].join(' ').toLowerCase().includes(q),
-  );
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const scored: { tool: Tool; score: number; index: number }[] = [];
+  for (let i = 0; i < TOOLS.length; i++) {
+    const t = TOOLS[i];
+    const name = t.name.toLowerCase();
+    const desc = t.shortDescription.toLowerCase();
+    const cat = t.categoryId.toLowerCase();
+    const keywords = t.keywords.map((k) => k.toLowerCase());
+    const haystack = [name, desc, cat, ...keywords].join(' ');
+    if (!tokens.every((tok) => haystack.includes(tok))) continue;
+    let score = 0;
+    for (const tok of tokens) {
+      if (name === tok) score += 100;
+      if (name.startsWith(tok)) score += 60;
+      if (name.includes(tok)) score += 40;
+      if (keywords.some((k) => k === tok)) score += 30;
+      if (keywords.some((k) => k.includes(tok))) score += 20;
+      if (cat.includes(tok)) score += 10;
+      if (desc.includes(tok)) score += 5;
+    }
+    scored.push({ tool: t, score, index: i });
+  }
+  scored.sort((a, b) => b.score - a.score || a.tool.name.length - b.tool.name.length || a.index - b.index);
+  return scored.map((s) => s.tool);
 }

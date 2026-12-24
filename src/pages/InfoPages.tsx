@@ -10,13 +10,13 @@ export const WHATSAPP_URL = 'https://wa.me/8801729728454';
 function PageShell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm opacity-60">
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-2">
         <Link className="hover:text-violet-600 dark:hover:text-violet-300" to="/">Home</Link>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">{title}</span>
       </nav>
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-      <p className="mt-3 text-base leading-relaxed opacity-75">{intro}</p>
+      <p className="mt-3 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">{intro}</p>
       <div className="mt-8 space-y-8">{children}</div>
     </div>
   );
@@ -25,8 +25,8 @@ function PageShell({ title, intro, children }: { title: string; intro: string; c
 function Section({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-neutral-200 bg-white/70 p-6 dark:border-neutral-800 dark:bg-neutral-900/50">
-      <h2 className="text-lg font-bold">{heading}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed opacity-80">{children}</div>
+      <h2 className="text-lg font-bold tracking-tight">{heading}</h2>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{children}</div>
     </section>
   );
 }
@@ -138,12 +138,12 @@ export function ContactPage() {
               {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="group rounded-2xl border border-neutral-200 bg-white/70 p-6 transition hover:border-violet-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900/50 dark:hover:border-violet-700"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-300">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
                 <Icon className="h-5 w-5" />
               </span>
-              <h2 className="mt-4 font-bold">{c.title}</h2>
+              <h2 className="mt-4 font-bold tracking-tight">{c.title}</h2>
               <p className="mt-1 break-words text-sm font-semibold text-violet-700 group-hover:underline dark:text-violet-300">{c.value}</p>
-              <p className="mt-2 text-sm leading-relaxed opacity-70">{c.note}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-2">{c.note}</p>
             </a>
           );
         })}
