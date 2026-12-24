@@ -683,8 +683,10 @@ export const TOOLS: Tool[] = (meta as ToolMeta[]).map((m) => ({
 export const toolBySlug = (slug: string) => TOOLS.find((t) => t.slug === slug);
 export const toolsByCategory = (categoryId: string) => TOOLS.filter((t) => t.categoryId === categoryId);
 export const featuredTools = () => TOOLS.filter((t) => t.featured);
-export const relatedTools = (tool: Tool, count = 3) =>
-  TOOLS.filter((t) => t.categoryId === tool.categoryId && t.slug !== tool.slug).slice(0, count);
+export const relatedTools = (tool: Tool, count = 8) => {
+  const same = TOOLS.filter((t) => t.categoryId === tool.categoryId && t.slug !== tool.slug);
+  return [...same.filter((t) => t.featured), ...same.filter((t) => !t.featured)].slice(0, count);
+};
 
 export function searchTools(query: string): Tool[] {
   const q = query.trim().toLowerCase();
