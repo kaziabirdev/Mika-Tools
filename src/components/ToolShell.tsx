@@ -4,7 +4,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type ReactNode,
 } from 'react';
 import { Link } from 'react-router-dom';
@@ -66,13 +65,6 @@ export default function ToolShell({ tool }: { tool: Tool }) {
   const fav = isFavorite(tool.slug);
   const Icon = tool.iconComponent;
   const ToolComponent = tool.component;
-
-  const accentStyle = category
-    ? ({
-        '--accent-text': category.accentText,
-        '--accent-text-dark': category.accentTextDark,
-      } as CSSProperties)
-    : undefined;
 
   useEffect(() => {
     record(tool.slug);
@@ -150,13 +142,9 @@ export default function ToolShell({ tool }: { tool: Tool }) {
       </nav>
 
       <header className="flex flex-wrap items-start gap-4">
-        <span
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl"
-          style={category ? { background: `${category.accent}1f` } : undefined}
-        >
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
           <Icon
-            className="accent-text h-7 w-7"
-            style={accentStyle}
+            className="h-7 w-7 text-neutral-700 dark:text-neutral-200"
             aria-hidden="true"
           />
         </span>
@@ -164,30 +152,39 @@ export default function ToolShell({ tool }: { tool: Tool }) {
           {category && (
             <Link
               to={`/category/${category.slug}`}
-              className="accent-text inline-block text-xs font-bold uppercase tracking-[0.08em] hover:underline"
-              style={accentStyle}
+              className="text-muted-2 inline-flex items-center gap-1.5 text-sm font-medium hover:text-neutral-900 hover:underline dark:hover:text-white"
             >
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ background: category.accent }}
+              />
               {category.name}
             </Link>
           )}
-          <h1 className="mt-1 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="mt-1 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             {tool.name}
           </h1>
           <p className="text-muted-2 mt-2 max-w-2xl leading-relaxed">
             {tool.shortDescription}
           </p>
-          <div className="mt-3.5 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-2">
+            <span className="inline-flex items-center gap-1.5 font-medium text-neutral-900 dark:text-neutral-100">
+              <ShieldCheck
+                className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                aria-hidden="true"
+              />
               100% browser-based · No data uploaded
             </span>
-            <span className="inline-flex items-center rounded-full border border-neutral-200 px-3 py-1 text-neutral-700 dark:border-white/10 dark:text-neutral-300">
-              Free · No sign-up
-            </span>
+            <span aria-hidden="true">·</span>
+            <span>Free · No sign-up</span>
             {category && (
-              <span className="inline-flex items-center rounded-full border border-neutral-200 px-3 py-1 text-neutral-700 tabular-nums dark:border-white/10 dark:text-neutral-300">
-                {categoryCount} {category.name}
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">
+                  {categoryCount} {category.name}
+                </span>
+              </>
             )}
           </div>
         </div>
@@ -233,7 +230,7 @@ export default function ToolShell({ tool }: { tool: Tool }) {
         </ToolErrorBoundary>
       </div>
 
-      <div className="mt-10 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 dark:border-emerald-400/20 dark:bg-emerald-400/5">
+      <div className="mt-10 flex items-start gap-3 rounded-[14px] border border-neutral-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-[#13131b]">
         <ShieldCheck
           className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400"
           aria-hidden="true"
@@ -251,11 +248,11 @@ export default function ToolShell({ tool }: { tool: Tool }) {
 
       <section className="mt-6 grid gap-6 md:grid-cols-2">
         <div className="panel !p-6">
-          <h2 className="text-lg font-extrabold tracking-tight">How to use</h2>
+          <h2 className="text-lg font-semibold tracking-tight">How to use</h2>
           <ol className="mt-4 space-y-3">
             {tool.howToSteps.map((s, i) => (
               <li key={s} className="flex gap-3">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-violet-700 text-xs font-bold text-white tabular-nums dark:bg-violet-500">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-neutral-900 text-xs font-semibold text-white tabular-nums dark:bg-white dark:text-neutral-900">
                   {i + 1}
                 </span>
                 <span className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
@@ -266,7 +263,7 @@ export default function ToolShell({ tool }: { tool: Tool }) {
           </ol>
         </div>
         <div className="panel !p-6">
-          <h2 className="text-lg font-extrabold tracking-tight">
+          <h2 className="text-lg font-semibold tracking-tight">
             Frequently asked questions
           </h2>
           <div className="mt-3">
@@ -275,7 +272,7 @@ export default function ToolShell({ tool }: { tool: Tool }) {
                 key={f.q}
                 className="group border-b border-neutral-100 py-3 last:border-0 dark:border-white/5"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
                   <span>{f.q}</span>
                   <ChevronDown
                     className="h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-200 group-open:rotate-180"
@@ -293,14 +290,13 @@ export default function ToolShell({ tool }: { tool: Tool }) {
 
       <section className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-2xl font-extrabold tracking-tight">
+          <h2 className="text-2xl font-semibold tracking-tight">
             Related tools
           </h2>
           {category && (
             <Link
               to={`/category/${category.slug}`}
-              className="accent-text inline-flex items-center gap-1 text-sm font-bold hover:underline"
-              style={accentStyle}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-neutral-900 transition-colors hover:text-violet-700 hover:underline dark:text-neutral-100 dark:hover:text-violet-300"
             >
               View all {category.name}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

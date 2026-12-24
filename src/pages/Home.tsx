@@ -407,7 +407,7 @@ export default function Home() {
       {/* Category cards */}
       {!filtering && (
         <section id="categories" className="mt-14 scroll-mt-24" aria-label="Tool categories">
-          <SectionHeading title="Browse by category" sub={`${CATEGORIES.length} categories, ${TOOLS.length} tools — pick one and start instantly.`} />
+          <SectionHeading title="Browse by category" sub={`${CATEGORIES.length} categories, ${TOOLS.length} tools — pick one and start`} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {CATEGORIES.map((c) => {
               const Icon = c.icon;
@@ -491,11 +491,11 @@ export default function Home() {
       {/* Why Mika */}
       {!filtering && (
         <section id="why" className="mt-20 scroll-mt-24">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-violet-700 dark:text-violet-400">
+          <p className="text-muted-2 text-sm font-medium">
             Why Mika Tools
           </p>
-          <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Private by architecture, not by promise.
+          <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            Private by architecture, not by promise
           </h2>
           <p className="text-muted-2 mt-3 max-w-2xl leading-relaxed">
             Most online tools upload your files to a server. Mika Tools runs entirely on your device — the same code that powers the tool never sends your data anywhere.
@@ -507,24 +507,24 @@ export default function Home() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/10 dark:bg-[#13131b]"
+                  className="rounded-[14px] border border-neutral-200 bg-white p-5 dark:border-white/10 dark:bg-[#13131b]"
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  <span className="grid h-10 w-10 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-neutral-700 dark:text-neutral-200" />
                   </span>
-                  <h3 className="mt-3 font-bold tracking-tight">{item.title}</h3>
+                  <h3 className="mt-3 font-semibold tracking-tight">{item.title}</h3>
                   <p className="text-muted-2 mt-1 text-sm leading-relaxed">{item.body}</p>
                 </div>
               );
             })}
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-white/10 dark:bg-[#13131b]">
+          <div className="mt-8 overflow-hidden rounded-[14px] border border-neutral-200 bg-white dark:border-white/10 dark:bg-[#13131b]">
             <div className="grid grid-cols-2">
-              <div className="bg-neutral-100 px-3.5 py-3 text-[13px] font-bold sm:px-5 sm:text-sm dark:bg-white/5">
+              <div className="bg-neutral-100 px-3.5 py-3 text-[13px] font-semibold sm:px-5 sm:text-sm dark:bg-white/5">
                 Typical online tools
               </div>
-              <div className="bg-violet-700 px-3.5 py-3 text-[13px] font-bold text-white sm:px-5 sm:text-sm">
+              <div className="bg-neutral-900 px-3.5 py-3 text-[13px] font-semibold text-white sm:px-5 sm:text-sm dark:bg-white dark:text-neutral-900">
                 Mika Tools
               </div>
             </div>
@@ -554,7 +554,7 @@ export default function Home() {
       {/* How it works */}
       {!filtering && (
         <section className="mt-20 scroll-mt-24">
-          <h2 className="text-3xl font-extrabold tracking-tight">How it works</h2>
+          <h2 className="text-3xl font-semibold tracking-tight">How it works</h2>
           <p className="text-muted-2 mt-2">From file to finished in under a minute.</p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {HOW_IT_WORKS_STEPS.map((step) => {
@@ -562,18 +562,18 @@ export default function Home() {
               return (
                 <div
                   key={step.number}
-                  className="relative rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-[#13131b]"
+                  className="relative rounded-[14px] border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-[#13131b]"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-5 top-4 select-none text-5xl font-extrabold tabular-nums text-violet-100 dark:text-violet-400/15"
+                    className="pointer-events-none absolute right-5 top-4 select-none text-5xl font-semibold tabular-nums text-neutral-200/70 dark:text-white/10"
                   >
                     {step.number}
                   </span>
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  <span className="grid h-10 w-10 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-neutral-700 dark:text-neutral-200" />
                   </span>
-                  <h3 className="mt-3 font-bold tracking-tight">{step.title}</h3>
+                  <h3 className="mt-3 font-semibold tracking-tight">{step.title}</h3>
                   <p className="text-muted-2 mt-1 text-sm leading-relaxed">{step.body}</p>
                 </div>
               );
@@ -616,7 +616,7 @@ export default function Home() {
 
         {filtering ? (
           <section aria-live="polite">
-            <h2 className="mb-4 text-lg font-bold">
+            <h2 className="mb-4 text-lg font-semibold">
               {visibleAll.length} {visibleAll.length === 1 ? 'tool' : 'tools'} found{visibleAll.length > visible.length ? ` — showing first ${visible.length}, refine your search` : ''}
             </h2>
             {visible.length === 0 ? (
@@ -634,7 +634,7 @@ export default function Home() {
           <>
             {favTools.length > 0 && (
               <section id="favorites" className="mb-12 scroll-mt-24">
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-extrabold tracking-tight">
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold tracking-tight">
                   <Star aria-hidden="true" className="h-5 w-5 fill-amber-400 text-amber-400" /> Favorites
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -644,7 +644,7 @@ export default function Home() {
             )}
             {recentTools.length > 0 && (
               <section className="mb-12">
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-extrabold tracking-tight">
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold tracking-tight">
                   <Clock aria-hidden="true" className="h-5 w-5 text-neutral-400" /> Recently used
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -654,7 +654,7 @@ export default function Home() {
             )}
 
             <div>
-              <h3 className="mb-4 text-lg font-extrabold tracking-tight">All tools A–Z</h3>
+              <h3 className="mb-4 text-lg font-semibold tracking-tight">All tools A–Z</h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {browseDefault.map((t) => <ToolCard key={t.slug} tool={t} />)}
               </div>
@@ -671,19 +671,19 @@ export default function Home() {
       {/* FAQ */}
       {!filtering && (
         <section id="faq" className="mt-20 max-w-3xl scroll-mt-24">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-violet-700 dark:text-violet-400">
+          <p className="text-muted-2 text-sm font-medium">
             FAQ
           </p>
-          <h2 className="mb-6 mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 className="mb-6 mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Frequently asked questions
           </h2>
           <div>
             {FAQ_ITEMS.map((item) => (
               <details
                 key={item.q}
-                className="group mb-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-[#13131b]"
+                className="group mb-3 rounded-[14px] border border-neutral-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-[#13131b]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                   <span>{item.q}</span>
                   <ChevronDown
                     aria-hidden="true"
@@ -709,8 +709,8 @@ export default function Home() {
             className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 rounded-full border border-white/10 dark:border-neutral-900/10"
           />
           <div className="relative z-10">
-            <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Your next file never has to leave your device.
+            <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+              Your next file never has to leave your device
             </h2>
             <p className="mt-3 text-neutral-300 dark:text-neutral-600">
               {TOOLS.length} tools. Zero uploads. Zero sign-ups.
@@ -719,14 +719,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-neutral-900 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:bg-neutral-900 dark:text-white dark:focus-visible:ring-offset-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-neutral-900 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:bg-neutral-900 dark:text-white dark:focus-visible:ring-offset-white"
               >
                 <Search aria-hidden="true" className="h-4 w-4" />
                 Search {TOOLS.length} tools
               </button>
               <a
                 href="#categories"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-3 font-bold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:border-neutral-900/25 dark:hover:bg-neutral-900/5 dark:focus-visible:ring-offset-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-3 font-semibold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:border-neutral-900/25 dark:hover:bg-neutral-900/5 dark:focus-visible:ring-offset-white"
               >
                 Browse categories
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
