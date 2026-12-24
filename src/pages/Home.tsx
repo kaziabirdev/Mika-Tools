@@ -262,7 +262,7 @@ export default function Home() {
               autoComplete="off"
               spellCheck={false}
               placeholder={`Search ${TOOLS.length} tools — try “pdf”, “qr”, “json”…`}
-              className="h-14 w-full rounded-2xl border border-neutral-300 bg-white pl-11 pr-16 text-base shadow-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15 dark:border-white/15 dark:bg-[#13131b] dark:focus:border-violet-400"
+              className="h-14 w-full rounded-[14px] border border-neutral-300 bg-white pl-11 pr-16 text-base shadow-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15 dark:border-white/15 dark:bg-[#13131b] dark:focus:border-violet-400"
               aria-label="Search tools"
               role="combobox"
               aria-expanded={showDropdown}
