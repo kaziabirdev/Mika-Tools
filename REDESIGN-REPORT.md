@@ -113,7 +113,10 @@ Full detail: `REDESIGN-PLAN.md` (v1 → 6 critiques → final v7 spec).
   tool internals across 600 tools were out of redesign scope; noted below.
   Incomplete items are decorative aria-hidden step numerals + gradient
   wordmark only.
-- E2E: see final section below.
+- E2E (`npm run test:e2e`, real Chromium against production build, all 600
+  tools exercised): **921/921 checks passed, 0 console errors** (exit 0).
+  Note: repo was missing tests/fixtures/test1.png + test2.jpg; coordinator
+  generated them locally (untracked) so the suite could run.
 
 ## Known limitations / honest notes
 - Tool-internal UIs (600 tools) keep their existing layouts; only shared
