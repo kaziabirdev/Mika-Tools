@@ -270,10 +270,9 @@ export default function Layout({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setSearchOpen(true)}
               className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/10 dark:bg-[#13131b] dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
-              aria-label={`Search ${TOOLS.length} tools Ctrl K`}
             >
               <Search className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden md:inline">Search {TOOLS.length} tools</span>
+              <span className="sr-only md:not-sr-only">Search {TOOLS.length} tools</span>
               <kbd className="hidden rounded-md border border-neutral-200 bg-neutral-100 px-1.5 py-0.5 text-[11px] font-semibold text-muted-2 md:inline dark:border-white/10 dark:bg-white/5">Ctrl K</kbd>
             </button>
             <button

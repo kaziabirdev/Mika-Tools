@@ -42,7 +42,7 @@ for (const [name, url, dark] of [
     };
   });
   console.log(`\n== ${name} ${url} ==`);
-  console.log('violations:', res.violations.map(v=>v.id+' x'+v.nodes).join(', ') || 'NONE');
+  console.log('violations:', JSON.stringify(res.violations));
   console.log('incomplete:', res.incomplete.map(v=>v.id+' x'+v.nodes).join(', ') || 'NONE');
   await ctx.close();
 }
