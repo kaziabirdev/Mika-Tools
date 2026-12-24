@@ -2,7 +2,7 @@ import { type CSSProperties, type FocusEvent, type KeyboardEvent as ReactKeyboar
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Ban, Check, ChevronDown, ChevronRight, Clock, Download, FileUp, Grid2x2,
-  Search, ShieldCheck, Sparkles, Star, UserX, WifiOff, X, Zap,
+  Search, ShieldCheck, Star, UserX, WifiOff, X, Zap,
 } from 'lucide-react';
 import { SITE } from '../config/site';
 import { CATEGORIES, categoryById } from '../registry/categories';
@@ -134,7 +134,7 @@ function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: 
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
         {sub && <p className="text-muted-2 mt-1 text-sm">{sub}</p>}
       </div>
       {href && (
@@ -189,7 +189,7 @@ export default function Home() {
     { value: String(TOOLS.length), label: 'Free tools' },
     { value: String(CATEGORIES.length), label: 'Categories' },
     { value: '100%', label: 'Runs in your browser' },
-    { value: '$0', label: 'No account · No ads' },
+    { value: '$0', label: 'No account · no ads' },
   ];
 
   const handleSearchKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
@@ -238,12 +238,8 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section className="mx-auto max-w-3xl pt-10 pb-8 text-center sm:pt-16 sm:pb-12">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300">
-          <Sparkles aria-hidden="true" className="h-3.5 w-3.5" /> {TOOLS.length} free tools · No sign-up · No uploads
-        </span>
-        <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-6xl">
-          All your everyday tools,{' '}
-          <span className="text-violet-700 dark:text-violet-400">private by design.</span>
+        <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl">
+          All your everyday tools, private by design
         </h1>
         <p className="text-muted-2 mx-auto mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{SITE.description}</p>
 
@@ -352,28 +348,34 @@ export default function Home() {
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
-          <span className="text-muted-2">Popular:</span>
-          {POPULAR_CHIPS.map((p) => (
-            <Link
-              key={p.to}
-              to={p.to}
-              className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium transition-colors hover:border-violet-400 hover:text-violet-700 dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/60 dark:hover:text-violet-300"
-            >
-              {p.label}
-            </Link>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-sm md:-mx-8">
+          <span className="text-muted-2 mr-1 py-1">Popular</span>
+          {POPULAR_CHIPS.map((p, idx) => (
+            <span key={p.to} className="inline-flex items-center gap-2">
+              {idx > 0 && (
+                <span aria-hidden="true" className="text-muted-2 select-none">
+                  ·
+                </span>
+              )}
+              <Link
+                to={p.to}
+                className="rounded-sm py-1 text-neutral-900 underline-offset-4 transition-colors hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-neutral-100 dark:hover:text-violet-400"
+              >
+                {p.label}
+              </Link>
+            </span>
           ))}
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck aria-hidden="true" className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Files never leave your device
+            <ShieldCheck aria-hidden="true" className="text-muted-2 h-4 w-4 shrink-0" /> Files never leave your device
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Zap aria-hidden="true" className="h-4 w-4 text-amber-500" /> Instant — no queues or limits
+            <Zap aria-hidden="true" className="text-muted-2 h-4 w-4 shrink-0" /> Instant — no queues or limits
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <WifiOff aria-hidden="true" className="h-4 w-4 text-sky-600 dark:text-sky-400" /> Works offline after first load
+            <WifiOff aria-hidden="true" className="text-muted-2 h-4 w-4 shrink-0" /> Works offline after first load
           </span>
         </div>
       </section>
@@ -394,8 +396,8 @@ export default function Home() {
                       : ''
               }`}
             >
-              <dd className="text-2xl font-extrabold tracking-tight tabular-nums">{s.value}</dd>
-              <dt className="text-muted-2 mt-1 text-xs font-semibold uppercase tracking-wide">{s.label}</dt>
+              <dd className="text-2xl font-semibold tracking-tight tabular-nums">{s.value}</dd>
+              <dt className="text-muted-2 mt-1 text-xs font-medium">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -404,7 +406,7 @@ export default function Home() {
       {/* Popular tools */}
       {!filtering && (
         <section id="popular" className="mt-14 scroll-mt-24">
-          <SectionHeading title="Popular tools" sub="The essentials people open every day — free, instant, private." />
+          <SectionHeading title="Popular tools" sub="Start with these — free, instant, and private by design" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {popularTools.map((t) => <ToolCard key={t.slug} tool={t} />)}
           </div>
