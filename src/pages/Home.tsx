@@ -1,15 +1,37 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { type CSSProperties, type FocusEvent, type KeyboardEvent, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  ArrowRight, Clock, Grid2x2, Layers, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap,
+  ArrowRight, Clock, Grid2x2, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap,
 } from 'lucide-react';
 import { SITE } from '../config/site';
-import { CATEGORIES } from '../registry/categories';
-import { featuredTools, searchTools, toolBySlug, toolsByCategory, TOOLS } from '../registry/tools';
+import { CATEGORIES, categoryById } from '../registry/categories';
+import { searchTools, type Tool, toolBySlug, toolsByCategory, TOOLS } from '../registry/tools';
 import { useFavorites, useRecentTools } from '../hooks/useLocalStorage';
 import ToolCard from '../components/ToolCard';
 
-const POPULAR = ['PDF', 'QR', 'JSON', 'Image', 'Password', 'Calculator'];
+const POPULAR_CHIPS = [
+  { to: '/tools/pdf-merger', label: 'PDF Merger' },
+  { to: '/tools/image-compressor', label: 'Image Compressor' },
+  { to: '/tools/qr-generator', label: 'QR Code Generator' },
+  { to: '/tools/json-formatter', label: 'JSON Formatter' },
+  { to: '/tools/word-counter', label: 'Word Counter' },
+  { to: '/tools/age-calculator', label: 'Age Calculator' },
+];
+
+const POPULAR_SLUGS = [
+  'pdf-merger',
+  'image-compressor',
+  'qr-generator',
+  'json-formatter',
+  'word-counter',
+  'case-converter',
+  'age-calculator',
+  'bmi-calculator',
+  'base64-url-tool',
+  'image-resizer-cropper',
+  'pdf-splitter',
+  'password-strength-checker',
+];
 
 function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: string; href?: string; hrefLabel?: string }) {
   return (
@@ -30,92 +52,260 @@ function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: 
 export default function Home() {
   // ?q= pre-fills search (target of the WebSite SearchAction structured data).
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [activeCat, setActiveCat] = useState<string>('all');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const { favorites } = useFavorites();
   const { recent } = useRecentTools();
 
-  const visibleAll = useMemo(() => {
-    const base = searchTools(query);
-    return activeCat === 'all' ? base : base.filter((t) => t.categoryId === activeCat);
-  }, [query, activeCat]);
+  const searchResults = useMemo(() => searchTools(query), [query]);
+  const dropdownResults = useMemo(() => searchResults.slice(0, 8), [searchResults]);
+
+  const visibleAll = useMemo(
+    () => (activeCat === 'all' ? searchResults : searchResults.filter((t) => t.categoryId === activeCat)),
+    [searchResults, activeCat],
+  );
+
+  const popularTools = useMemo(
+    () => POPULAR_SLUGS.map(toolBySlug).filter((t): t is Tool => Boolean(t)),
+    [],
+  );
 
   const favTools = favorites.map(toolBySlug).filter(Boolean);
   const recentTools = recent.map(toolBySlug).filter(Boolean);
-  const filtering = query.trim() !== '' || activeCat !== 'all';
+  const hasQuery = query.trim() !== '';
+  const filtering = hasQuery || activeCat !== 'all';
+  const showDropdown = hasQuery && dropdownOpen;
+  const safeActiveIndex = dropdownResults.length > 0 ? Math.min(activeIndex, dropdownResults.length - 1) : -1;
+  const activeResult = showDropdown && safeActiveIndex >= 0 ? dropdownResults[safeActiveIndex] : undefined;
   // Cap rendered cards; search narrows further. Keeps DOM light at 600 tools.
   const visible = visibleAll.slice(0, 48);
-  const featured = featuredTools().slice(0, 12);
 
   const stats = [
-    { icon: Grid2x2, value: String(TOOLS.length), label: 'free tools', color: '#a855f7' },
-    { icon: Layers, value: String(CATEGORIES.length), label: 'categories', color: '#0ea5e9' },
-    { icon: ShieldCheck, value: '100%', label: 'browser-based', color: '#10b981' },
-    { icon: Zap, value: '0', label: 'uploads or sign-ups', color: '#f59e0b' },
+    { value: String(TOOLS.length), label: 'Free tools' },
+    { value: String(CATEGORIES.length), label: 'Categories' },
+    { value: '100%', label: 'Runs in your browser' },
+    { value: '$0', label: 'No account · No ads' },
   ];
+
+  const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!hasQuery) return;
+      if (!dropdownOpen) {
+        setDropdownOpen(true);
+        setActiveIndex(0);
+      } else if (dropdownResults.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % dropdownResults.length);
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!hasQuery) return;
+      if (!dropdownOpen) {
+        setDropdownOpen(true);
+        setActiveIndex(Math.max(dropdownResults.length - 1, 0));
+      } else if (dropdownResults.length > 0) {
+        setActiveIndex((prev) => (prev - 1 + dropdownResults.length) % dropdownResults.length);
+      }
+    } else if (e.key === 'Enter') {
+      if (hasQuery && dropdownResults.length > 0) {
+        e.preventDefault();
+        const target = dropdownResults[safeActiveIndex >= 0 ? safeActiveIndex : 0];
+        if (target) {
+          setDropdownOpen(false);
+          navigate(`/tools/${target.slug}`);
+        }
+      }
+    } else if (e.key === 'Escape') {
+      if (dropdownOpen) {
+        e.preventDefault();
+        setDropdownOpen(false);
+      }
+    }
+  };
+
+  const handleSearchBlur = (e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setDropdownOpen(false);
+    }
+  };
 
   return (
     <div>
       {/* Hero */}
-      <section className="hero-shell relative overflow-hidden rounded-[2.5rem] border border-violet-200/60 bg-gradient-to-b from-violet-100/70 via-white/90 to-white px-4 py-14 text-center sm:px-8 sm:py-20 dark:border-violet-500/20 dark:from-violet-950/50 dark:via-neutral-900/90 dark:to-neutral-900">
-        {/* Decorative gradient blobs (CSS only, no assets) */}
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-pink-400/25 blur-3xl dark:bg-pink-500/15" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-16 h-72 w-72 rounded-full bg-violet-400/30 blur-3xl dark:bg-violet-500/20" />
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-40 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-sky-300/20 blur-3xl dark:bg-sky-500/10" />
+      <section className="mx-auto max-w-3xl pt-10 pb-8 text-center sm:pt-16 sm:pb-12">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/10 dark:text-violet-300">
+          <Sparkles aria-hidden="true" className="h-3.5 w-3.5" /> {TOOLS.length} free tools · No sign-up · No uploads
+        </span>
+        <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-6xl">
+          All your everyday tools,{' '}
+          <span className="text-violet-700 dark:text-violet-400">private by design.</span>
+        </h1>
+        <p className="text-muted-2 mx-auto mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{SITE.description}</p>
 
-        <div className="relative">
-          <span className="glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-violet-700 shadow-sm dark:text-violet-300">
-            <Sparkles className="h-3.5 w-3.5" /> {TOOLS.length} free tools • no sign-up • no uploads
-          </span>
-          <h1 className="mx-auto mt-7 max-w-3xl text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-            All your everyday tools,{' '}
-            <span className="bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent">private by design.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed opacity-70 sm:text-lg">{SITE.description}</p>
-
-          <div className="hero-search relative mx-auto mt-9 max-w-xl rounded-full">
-            <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 opacity-45" />
+        <div className="relative mx-auto mt-8 max-w-xl text-left" onBlur={handleSearchBlur}>
+          <div className="relative">
+            <Search aria-hidden="true" className="text-muted-2 pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" />
             <input
+              type="search"
+              name="q"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setDropdownOpen(true);
+                setActiveIndex(0);
+              }}
+              onFocus={() => {
+                if (hasQuery) setDropdownOpen(true);
+              }}
+              onKeyDown={handleSearchKeyDown}
+              autoComplete="off"
+              spellCheck={false}
               placeholder={`Search ${TOOLS.length} tools — try “pdf”, “qr”, “json”…`}
-              className="input !rounded-full !border-violet-200 !py-4 !pl-13 !pr-20 text-base shadow-lg shadow-violet-600/10 dark:!border-violet-500/30"
+              className="h-14 w-full rounded-2xl border border-neutral-300 bg-white pl-11 pr-16 text-base shadow-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15 dark:border-white/15 dark:bg-[#13131b] dark:focus:border-violet-400"
               aria-label="Search tools"
+              role="combobox"
+              aria-expanded={showDropdown}
+              aria-controls="hero-search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={activeResult ? `hero-result-${activeResult.slug}` : undefined}
             />
-            <kbd className="absolute right-5 top-1/2 hidden -translate-y-1/2 rounded-md border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold opacity-60 sm:block dark:border-neutral-700 dark:bg-neutral-800">Ctrl K</kbd>
+            <kbd className="text-muted-2 pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold sm:inline-block dark:border-white/15 dark:bg-white/5">
+              Ctrl K
+            </kbd>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
-            <span className="font-medium opacity-55">Popular:</span>
-            {POPULAR.map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setQuery(p)}
-                className="rounded-full border border-neutral-300/80 bg-white/70 px-3 py-1 font-medium transition hover:border-violet-400 hover:text-violet-700 dark:border-neutral-700 dark:bg-neutral-900/70 dark:hover:text-violet-300"
-              >
-                {p}
-              </button>
-            ))}
-          </div>
+          <span className="sr-only" aria-live="polite">
+            {filtering ? `${visibleAll.length} ${visibleAll.length === 1 ? 'tool' : 'tools'} found` : ''}
+          </span>
 
-          <dl className="mx-auto mt-11 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="glass rounded-3xl px-3 py-4 shadow-sm">
-                <s.icon className="mx-auto h-5 w-5" style={{ color: s.color }} aria-hidden="true" />
-                <dd className="mt-1.5 text-2xl font-extrabold tracking-tight">{s.value}</dd>
-                <dt className="text-xs font-medium opacity-60">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+          {showDropdown && (
+            <div className="absolute z-40 mt-2 w-full overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#17171f]">
+              <ul id="hero-search-results" role="listbox" className="max-h-[22rem] overflow-y-auto p-1.5">
+                {dropdownResults.length === 0 ? (
+                  <li className="text-muted-2 px-3 py-4 text-center text-sm">
+                    No tools match “{query.trim()}”.
+                  </li>
+                ) : (
+                  dropdownResults.map((t, i) => {
+                    const cat = categoryById(t.categoryId);
+                    const Icon = t.iconComponent;
+                    const isActive = i === safeActiveIndex;
+                    const accentStyle = cat
+                      ? ({
+                          '--accent-text': cat.accentText,
+                          '--accent-text-dark': cat.accentTextDark,
+                        } as CSSProperties)
+                      : undefined;
+                    return (
+                      <li
+                        key={t.slug}
+                        id={`hero-result-${t.slug}`}
+                        role="option"
+                        aria-selected={isActive}
+                      >
+                        <Link
+                          to={`/tools/${t.slug}`}
+                          onClick={() => setDropdownOpen(false)}
+                          onMouseEnter={() => setActiveIndex(i)}
+                          className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                            isActive
+                              ? 'bg-violet-50 dark:bg-violet-400/10'
+                              : 'hover:bg-neutral-50 dark:hover:bg-white/5'
+                          }`}
+                        >
+                          <span
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg"
+                            style={cat ? { background: `${cat.accent}1a` } : undefined}
+                          >
+                            <Icon aria-hidden="true" className="accent-text h-4.5 w-4.5" style={accentStyle} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center justify-between gap-2">
+                              <span className="truncate text-sm font-semibold">{t.name}</span>
+                              {cat && (
+                                <span className="text-muted-2 shrink-0 text-xs">{cat.name}</span>
+                              )}
+                            </span>
+                            <span className="text-muted-2 mt-0.5 line-clamp-1 block text-xs">
+                              {t.shortDescription}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })
+                )}
+              </ul>
+              {dropdownResults.length > 0 && (
+                <div className="text-muted-2 border-t border-neutral-200 px-3 py-2 text-xs dark:border-white/10">
+                  {visibleAll.length} {visibleAll.length === 1 ? 'tool matches' : 'tools match'} — press Enter for top result
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium opacity-75">
-            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-emerald-500" /> Files never leave your device</span>
-            <span className="inline-flex items-center gap-1.5"><Zap className="h-4 w-4 text-amber-500" /> Instant, no queues</span>
-            <span className="inline-flex items-center gap-1.5"><WifiOff className="h-4 w-4 text-sky-500" /> Works offline after first load</span>
-          </div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
+          <span className="text-muted-2">Popular:</span>
+          {POPULAR_CHIPS.map((p) => (
+            <Link
+              key={p.to}
+              to={p.to}
+              className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium transition-colors hover:border-violet-400 hover:text-violet-700 dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/60 dark:hover:text-violet-300"
+            >
+              {p.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Files never leave your device
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Zap aria-hidden="true" className="h-4 w-4 text-amber-500" /> Instant — no queues or limits
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <WifiOff aria-hidden="true" className="h-4 w-4 text-sky-600 dark:text-sky-400" /> Works offline after first load
+          </span>
         </div>
       </section>
+
+      {/* Stats strip */}
+      <section aria-label="Mika Tools at a glance" className="border-y border-neutral-200 dark:border-white/10">
+        <dl className="grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-neutral-200 dark:md:divide-white/10">
+          {stats.map((s, idx) => (
+            <div
+              key={s.label}
+              className={`px-4 py-5 text-center ${
+                idx === 0
+                  ? 'border-b border-r border-neutral-200 md:border-b-0 md:border-r-0 dark:border-white/10'
+                  : idx === 1
+                    ? 'border-b border-neutral-200 md:border-b-0 dark:border-white/10'
+                    : idx === 2
+                      ? 'border-r border-neutral-200 md:border-r-0 dark:border-white/10'
+                      : ''
+              }`}
+            >
+              <dd className="text-2xl font-extrabold tracking-tight tabular-nums">{s.value}</dd>
+              <dt className="text-muted-2 mt-1 text-xs font-semibold uppercase tracking-wide">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Popular tools */}
+      {!filtering && (
+        <section id="popular" className="mt-14 scroll-mt-24">
+          <SectionHeading title="Popular tools" sub="The essentials people open every day — free, instant, private." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {popularTools.map((t) => <ToolCard key={t.slug} tool={t} />)}
+          </div>
+        </section>
+      )}
 
       {/* Category cards */}
       {!filtering && (
@@ -231,13 +421,6 @@ export default function Home() {
                 </div>
               </section>
             )}
-
-            <section id="featured" className="mb-12 scroll-mt-24">
-              <SectionHeading title="Featured tools" sub="Hand-picked essentials people reach for every day." />
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {featured.map((t) => <ToolCard key={t.slug} tool={t} />)}
-              </div>
-            </section>
 
             {CATEGORIES.map((c) => {
               const Icon = c.icon;
