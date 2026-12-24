@@ -1,7 +1,7 @@
-import { type CSSProperties, type FocusEvent, type KeyboardEvent, useMemo, useState } from 'react';
+import { type CSSProperties, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  ArrowRight, Ban, Check, ChevronRight, Clock, Download, FileUp, Grid2x2,
+  ArrowRight, Ban, Check, ChevronDown, ChevronRight, Clock, Download, FileUp, Grid2x2,
   Search, ShieldCheck, Sparkles, Star, UserX, WifiOff, X, Zap,
 } from 'lucide-react';
 import { SITE } from '../config/site';
@@ -103,16 +103,43 @@ const HOW_IT_WORKS_STEPS = [
   },
 ];
 
+const FAQ_ITEMS = [
+  {
+    q: 'Is Mika Tools really free?',
+    a: `Yes. All ${TOOLS.length} tools are completely free — there is no premium tier, no watermark, and no feature lock. If Mika Tools saves you time, you can optionally support it with a coffee from the footer.`,
+  },
+  {
+    q: 'Are my files uploaded to a server?',
+    a: "No. Every tool runs 100% in your browser using your device's own processing power. Your files and text never leave your device — you can verify this in your browser's developer tools Network tab while using any tool.",
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. There are no accounts, no sign-up, and no email required. Open a tool and start using it immediately. Favorites and recently used tools are stored only in your own browser.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. After your first visit, Mika Tools works without an internet connection and can be installed like an app from your browser menu. Tools you have opened stay available offline.',
+  },
+  {
+    q: 'Are there file-size limits?',
+    a: "There is no artificial limit and no queue. Because processing happens on your device, very large files depend on your device's memory — a modern laptop handles large PDFs and images comfortably.",
+  },
+  {
+    q: 'Which devices and browsers are supported?',
+    a: 'Any modern browser — Chrome, Edge, Firefox, or Safari — on phone, tablet, or desktop. No installation is required, though you can add Mika Tools to your home screen.',
+  },
+];
+
 function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: string; href?: string; hrefLabel?: string }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{title}</h2>
-        {sub && <p className="mt-1 text-sm opacity-60">{sub}</p>}
+        <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
+        {sub && <p className="text-muted-2 mt-1 text-sm">{sub}</p>}
       </div>
       {href && (
-        <Link to={href} className="inline-flex items-center gap-1 text-sm font-bold text-violet-600 hover:underline dark:text-violet-400">
-          {hrefLabel ?? 'View all'} <ArrowRight className="h-4 w-4" />
+        <Link to={href} className="inline-flex items-center gap-1 text-sm font-bold text-violet-700 hover:underline dark:text-violet-400">
+          {hrefLabel ?? 'View all'} <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
       )}
     </div>
@@ -143,6 +170,11 @@ export default function Home() {
     [],
   );
 
+  const browseDefault = useMemo(
+    () => [...TOOLS].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 48),
+    [],
+  );
+
   const favTools = favorites.map(toolBySlug).filter(Boolean);
   const recentTools = recent.map(toolBySlug).filter(Boolean);
   const hasQuery = query.trim() !== '';
@@ -160,7 +192,7 @@ export default function Home() {
     { value: '$0', label: 'No account · No ads' },
   ];
 
-  const handleSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handleSearchKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (!hasQuery) return;
@@ -559,10 +591,18 @@ export default function Home() {
       )}
 
       {/* Browse / filter */}
-      <section id="browse" className="mt-14 scroll-mt-24">
-        <SectionHeading title="All tools" sub="Filter by category or search above — every tool opens instantly." />
+      <section id="browse" className="mt-20 scroll-mt-24">
+        <SectionHeading
+          title={`Browse all ${TOOLS.length} tools`}
+          sub="Filter by category or search above — every tool opens instantly, free and private."
+        />
         <div className="mb-8 flex flex-wrap gap-2" aria-label="Filter by category">
-          <button type="button" aria-pressed={activeCat === 'all'} onClick={() => setActiveCat('all')} className={`chip ${activeCat === 'all' ? 'chip-active' : ''}`}>
+          <button
+            type="button"
+            aria-pressed={activeCat === 'all'}
+            onClick={() => setActiveCat('all')}
+            className={`chip min-h-[40px] items-center ${activeCat === 'all' ? 'chip-active' : ''}`}
+          >
             All tools
           </button>
           {CATEGORIES.map((c) => {
@@ -573,10 +613,10 @@ export default function Home() {
                 type="button"
                 aria-pressed={activeCat === c.id}
                 onClick={() => setActiveCat(c.id)}
-                className={`chip ${activeCat === c.id ? 'chip-active' : ''}`}
+                className={`chip min-h-[40px] items-center ${activeCat === c.id ? 'chip-active' : ''}`}
               >
-                <Icon className="h-4 w-4" /> {c.name}
-                <span className="text-xs opacity-60">{toolsByCategory(c.id).length}</span>
+                <Icon aria-hidden="true" className="h-4 w-4" /> {c.name}
+                <span className="text-xs tabular-nums opacity-70">{toolsByCategory(c.id).length}</span>
               </button>
             );
           })}
@@ -603,7 +643,7 @@ export default function Home() {
             {favTools.length > 0 && (
               <section id="favorites" className="mb-12 scroll-mt-24">
                 <h2 className="mb-4 flex items-center gap-2 text-xl font-extrabold tracking-tight">
-                  <Star className="h-5 w-5 fill-amber-400 text-amber-400" /> Favorites
+                  <Star aria-hidden="true" className="h-5 w-5 fill-amber-400 text-amber-400" /> Favorites
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {favTools.map((t) => t && <ToolCard key={t.slug} tool={t} />)}
@@ -613,7 +653,7 @@ export default function Home() {
             {recentTools.length > 0 && (
               <section className="mb-12">
                 <h2 className="mb-4 flex items-center gap-2 text-xl font-extrabold tracking-tight">
-                  <Clock className="h-5 w-5 opacity-60" /> Recently used
+                  <Clock aria-hidden="true" className="h-5 w-5 text-neutral-400" /> Recently used
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {recentTools.map((t) => t && <ToolCard key={t.slug} tool={t} />)}
@@ -621,33 +661,88 @@ export default function Home() {
               </section>
             )}
 
-            {CATEGORIES.map((c) => {
-              const Icon = c.icon;
-              const tools = toolsByCategory(c.id);
-              return (
-                <section key={c.id} className="mb-12" aria-label={c.name}>
-                  <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
-                      <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ background: `${c.accent}1f`, color: c.accent }}>
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      {c.name}
-                      <span className="text-sm font-semibold opacity-45">{tools.length} tools</span>
-                    </h2>
-                    <Link to={`/category/${c.slug}`} className="inline-flex items-center gap-1 text-sm font-bold text-violet-600 hover:underline dark:text-violet-400">
-                      View all {tools.length} <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {/* Cap per-section cards so the homepage stays light at 600 tools. */}
-                    {tools.slice(0, 4).map((t) => <ToolCard key={t.slug} tool={t} />)}
-                  </div>
-                </section>
-              );
-            })}
+            <div>
+              <h3 className="mb-4 text-lg font-extrabold tracking-tight">All tools A–Z</h3>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {browseDefault.map((t) => <ToolCard key={t.slug} tool={t} />)}
+              </div>
+              {TOOLS.length > 48 && (
+                <p className="text-muted-2 mt-6 text-center text-sm">
+                  Showing the first 48 alphabetically — search or filter to find the rest.
+                </p>
+              )}
+            </div>
           </>
         )}
       </section>
+
+      {/* FAQ */}
+      {!filtering && (
+        <section id="faq" className="mt-20 max-w-3xl scroll-mt-24">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-violet-700 dark:text-violet-400">
+            FAQ
+          </p>
+          <h2 className="mb-6 mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Frequently asked questions
+          </h2>
+          <div>
+            {FAQ_ITEMS.map((item) => (
+              <details
+                key={item.q}
+                className="group mb-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-[#13131b]"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="text-muted-2 mt-2 text-sm leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* CTA band */}
+      {!filtering && (
+        <section className="relative mt-16 overflow-hidden rounded-[2rem] bg-neutral-900 px-6 py-12 text-center text-white sm:px-12 dark:bg-white dark:text-neutral-900">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/10 dark:border-neutral-900/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 rounded-full border border-white/10 dark:border-neutral-900/10"
+          />
+          <div className="relative z-10">
+            <h2 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Your next file never has to leave your device.
+            </h2>
+            <p className="mt-3 text-neutral-300 dark:text-neutral-600">
+              {TOOLS.length} tools. Zero uploads. Zero sign-ups.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-neutral-900 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:bg-neutral-900 dark:text-white dark:focus-visible:ring-offset-white"
+              >
+                <Search aria-hidden="true" className="h-4 w-4" />
+                Search {TOOLS.length} tools
+              </button>
+              <a
+                href="#categories"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-3 font-bold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:border-neutral-900/25 dark:hover:bg-neutral-900/5 dark:focus-visible:ring-offset-white"
+              >
+                Browse categories
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
