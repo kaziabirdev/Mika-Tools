@@ -5,3 +5,5 @@ dist
 tests/downloads/
 tests/e2e-results.json
 tests/screenshots/
+
+redesign-screenshots/
