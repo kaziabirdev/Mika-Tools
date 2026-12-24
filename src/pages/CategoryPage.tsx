@@ -106,6 +106,7 @@ export default function CategoryPage() {
       </header>
 
       <div
+        role="group"
         className="mt-6 flex flex-wrap gap-2"
         aria-label="Other categories"
       >
