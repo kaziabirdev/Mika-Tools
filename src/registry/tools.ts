@@ -688,6 +688,21 @@ export const relatedTools = (tool: Tool, count = 8) => {
   return [...same.filter((t) => t.featured), ...same.filter((t) => !t.featured)].slice(0, count);
 };
 
+const POPULAR = new Set([
+  'pdf-merger',
+  'image-compressor',
+  'qr-generator',
+  'json-formatter',
+  'word-counter',
+  'case-converter',
+  'age-calculator',
+  'bmi-calculator',
+  'base64-url-tool',
+  'image-resizer-cropper',
+  'pdf-splitter',
+  'password-strength-checker',
+]);
+
 export function searchTools(query: string): Tool[] {
   const q = query.trim().toLowerCase();
   if (!q) return TOOLS;
@@ -711,6 +726,8 @@ export function searchTools(query: string): Tool[] {
       if (cat.includes(tok)) score += 10;
       if (desc.includes(tok)) score += 5;
     }
+    if (POPULAR.has(t.slug)) score += 35;
+    if (t.featured) score += 8;
     scored.push({ tool: t, score, index: i });
   }
   scored.sort((a, b) => b.score - a.score || a.tool.name.length - b.tool.name.length || a.index - b.index);

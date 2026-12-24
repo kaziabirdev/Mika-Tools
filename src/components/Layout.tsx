@@ -177,7 +177,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               {megaOpen && (
                 <div
                   id="categories-mega-menu"
-                  className="mega-panel absolute left-1/2 top-full z-50 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#13131b]"
+                  className="mega-menu absolute left-[-8rem] top-full z-50 mt-3 w-[min(54rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#13131b]"
                 >
                   <div className="grid max-h-[calc(100vh-7rem)] grid-cols-2 gap-1 overflow-y-auto overscroll-contain p-3 xl:grid-cols-3">
                     {CATEGORIES.map((c) => {

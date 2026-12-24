@@ -251,7 +251,7 @@ export default function Home() {
           <div className="relative">
             <Search aria-hidden="true" className="text-muted-2 pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" />
             <input
-              type="search"
+              type="text"
               name="q"
               value={query}
               onChange={(e) => {
@@ -274,9 +274,11 @@ export default function Home() {
               aria-autocomplete="list"
               aria-activedescendant={activeResult ? `hero-result-${activeResult.slug}` : undefined}
             />
-            <kbd className="text-muted-2 pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold sm:inline-block dark:border-white/15 dark:bg-white/5">
-              Ctrl K
-            </kbd>
+            {!query && (
+              <kbd className="text-muted-2 pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 text-xs font-semibold sm:inline-block dark:border-white/15 dark:bg-white/5">
+                Ctrl K
+              </kbd>
+            )}
           </div>
 
           <span className="sr-only" aria-live="polite">

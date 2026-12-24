@@ -64,5 +64,21 @@ await shot('search-ctrlk', { ...D, dark: false }, '/', async p => {
   await p.keyboard.press('Control+k'); await sleep(400);
   await p.keyboard.type('pdf merge', { delay: 40 });
 });
+
+await shot('why-compare-desktop', { ...D, dark: false }, '/', async p => { await p.evaluate(() => document.getElementById('why')?.scrollIntoView()); });
+await shot('faq-cta-desktop', { ...D, dark: false }, '/', async p => { await p.evaluate(() => document.getElementById('faq')?.scrollIntoView()); });
+await shot('hero-dropdown', { ...D, dark: false }, '/', async p => {
+  await p.getByLabel('Search tools').last().fill('pdf');
+  await sleep(600);
+});
+await shot('mega-menu', { ...D, dark: false }, '/', async p => {
+  await p.getByLabel('Browse categories').hover();
+  await sleep(600);
+});
+await shot('footer-wordmark-closeup', { ...D, dark: false }, '/', async p => {
+  await p.evaluate(() => { const el=document.querySelector('.footer-wordmark'); el?.scrollIntoView({block:'end'}); });
+});
+await shot('tool-json-dark', { ...D, dark: true }, '/tools/json-formatter/');
+await shot('about-desktop', { ...D, dark: false }, '/about/');
 await browser.close();
 console.log('DONE', OUT);
