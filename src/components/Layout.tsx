@@ -1,13 +1,24 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, ChevronDown, ChevronRight, Coffee, Grid2x2, Home, Menu, Moon, Search, ShieldCheck, Star, Sun, X,
+  ArrowRight, ChevronDown, ChevronRight, Coffee, Grid2x2, Menu, Moon, Search, ShieldCheck, Sun, X,
 } from 'lucide-react';
 import { SITE } from '../config/site';
 import { CATEGORIES } from '../registry/categories';
 import { TOOLS, toolBySlug, toolsByCategory } from '../registry/tools';
 import { useTheme } from '../hooks/useLocalStorage';
 import CommandSearch from './CommandSearch';
+
+const POPULAR_FOOTER_LINKS = [
+  { slug: 'pdf-merger', name: 'PDF Merger' },
+  { slug: 'image-compressor', name: 'Image Compressor' },
+  { slug: 'qr-generator', name: 'QR Code Generator' },
+  { slug: 'json-formatter', name: 'JSON Formatter' },
+  { slug: 'word-counter', name: 'Word Counter' },
+  { slug: 'age-calculator', name: 'Age Calculator' },
+  { slug: 'bmi-calculator', name: 'BMI Calculator' },
+  { slug: 'base64-url-tool', name: 'Base64 & URL Tool' },
+] as const;
 
 export function Logo({ size = 40 }: { size?: number }) {
   return (
@@ -104,30 +115,34 @@ export default function Layout({ children }: { children: ReactNode }) {
   };
 
   const navLinkClass = (active: boolean) =>
-    `rounded-full px-3.5 py-2 text-sm font-semibold transition hover:bg-violet-500/10 hover:text-violet-700 dark:hover:text-violet-300 ${
-      active ? 'bg-violet-500/10 text-violet-700 dark:text-violet-300' : 'opacity-75 hover:opacity-100'
+    `rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+      active
+        ? 'bg-neutral-100 text-neutral-900 dark:bg-white/10 dark:text-zinc-100'
+        : 'text-muted-2 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-white/5 dark:hover:text-zinc-100'
     }`;
+
+  const coffeeOutlineClass =
+    'items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-sm font-semibold text-amber-800 transition-colors duration-150 hover:bg-amber-100 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300 dark:hover:bg-amber-400/15';
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a href="#main" className="skip-link">Skip to content</a>
+
       <header
-        className={`sticky top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-500 ${
+        className={`sticky top-0 z-50 border-b border-neutral-200/80 bg-white/90 backdrop-blur transition-shadow duration-200 dark:border-white/10 dark:bg-[#0a0a10]/90 ${
           scrolled
-            ? 'border-neutral-200/80 bg-white/90 shadow-[0_8px_30px_-12px_rgba(109,40,217,0.25)] dark:border-neutral-800 dark:bg-neutral-950/90'
-            : 'border-neutral-200/60 bg-white/80 dark:border-neutral-800/70 dark:bg-neutral-950/80'
+            ? 'shadow-[0_1px_3px_rgb(20_20_26/0.06),0_8px_20px_-14px_rgb(20_20_26/0.12)] dark:shadow-[0_1px_3px_rgb(0_0_0/0.4),0_10px_24px_-14px_rgb(0_0_0/0.6)]'
+            : ''
         }`}
       >
-        {/* Gradient hairline */}
-        <div className="h-0.5 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600" aria-hidden="true" />
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
           <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
             <Logo />
             <span className="leading-none">
-              <span className="block text-lg font-extrabold tracking-tight">
-                Mika{' '}
-                <span className="bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent">Tools</span>
+              <span className="block text-lg font-extrabold tracking-tight text-neutral-900 dark:text-zinc-100">
+                Mika <span className="text-violet-700 dark:text-violet-400">Tools</span>
               </span>
-              <span className="mt-0.5 hidden text-[11px] font-medium tracking-wide opacity-55 xl:block">
+              <span className="mt-0.5 hidden text-[11px] font-medium tracking-wide text-muted-2 xl:block">
                 {TOOLS.length} free tools · private by design
               </span>
             </span>
@@ -135,11 +150,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
           {/* Desktop navigation */}
           <nav className="ml-3 hidden items-center gap-1 lg:flex" aria-label="Primary">
-            <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
-              <span className="inline-flex items-center gap-1.5"><Home className="h-4 w-4" /> Home</span>
-            </NavLink>
-
-            {/* Categories mega-menu */}
+            {/* Categories mega-menu (disclosure pattern) */}
             <div
               ref={megaRef}
               className="relative"
@@ -158,19 +169,17 @@ export default function Layout({ children }: { children: ReactNode }) {
                 className={navLinkClass(megaOpen || !!activeCategoryId)}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Grid2x2 className="h-4 w-4" /> Categories
-                  <ChevronDown className={`h-4 w-4 transition-transform ${megaOpen ? 'rotate-180' : ''}`} />
+                  <Grid2x2 className="h-4 w-4" aria-hidden="true" /> Categories
+                  <ChevronDown className={`h-4 w-4 transition-transform duration-150 ${megaOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </span>
               </button>
 
               {megaOpen && (
                 <div
                   id="categories-mega-menu"
-                  role="menu"
-                  aria-label="All tool categories"
-                  className="mega-panel absolute left-1/2 top-full z-50 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl shadow-violet-900/10 dark:border-neutral-800 dark:bg-neutral-900"
+                  className="mega-panel absolute left-1/2 top-full z-50 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#13131b]"
                 >
-                  <div className="grid max-h-[calc(100vh-7rem)] grid-cols-2 gap-1 overflow-y-auto p-3 xl:grid-cols-3">
+                  <div className="grid max-h-[calc(100vh-7rem)] grid-cols-2 gap-1 overflow-y-auto overscroll-contain p-3 xl:grid-cols-3">
                     {CATEGORIES.map((c) => {
                       const Icon = c.icon;
                       const count = toolsByCategory(c.id).length;
@@ -178,27 +187,32 @@ export default function Layout({ children }: { children: ReactNode }) {
                       return (
                         <div
                           key={c.id}
-                          className={`rounded-2xl p-3 transition hover:bg-neutral-100/80 dark:hover:bg-neutral-800/70 ${active ? 'bg-violet-500/10 ring-1 ring-violet-500/30' : ''}`}
+                          className={`rounded-xl p-3 transition-colors duration-150 hover:bg-neutral-50 dark:hover:bg-white/5 ${
+                            active ? 'bg-neutral-100 ring-1 ring-neutral-300 dark:bg-white/10 dark:ring-white/15' : ''
+                          }`}
                         >
                           <Link
                             to={`/category/${c.slug}`}
-                            role="menuitem"
                             aria-label={`${c.name}, ${count} tools`}
                             aria-current={active ? 'page' : undefined}
                             className="group flex items-center gap-3"
                           >
                             <span
-                              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl transition group-hover:scale-105"
-                              style={{ background: `${c.accent}20`, color: c.accent }}
+                              className="accent-text grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-transform duration-150 group-hover:scale-105"
+                              style={{
+                                '--accent-text': c.accentText,
+                                '--accent-text-dark': c.accentTextDark,
+                                background: `${c.accent}1f`,
+                              } as CSSProperties}
                             >
-                              <Icon className="h-5 w-5" />
+                              <Icon className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <span className="min-w-0">
-                              <span className="flex items-center gap-2 font-bold leading-tight">
+                              <span className="flex items-center gap-2 font-semibold leading-tight text-neutral-900 dark:text-zinc-100">
                                 <span className="truncate">{c.name}</span>
-                                <span className="shrink-0 rounded-full bg-neutral-500/10 px-2 py-0.5 text-[11px] font-bold opacity-70">{count}</span>
+                                <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-zinc-300">{count}</span>
                               </span>
-                              <span className="mt-0.5 line-clamp-1 block text-xs opacity-60">{c.description}</span>
+                              <span className="mt-0.5 line-clamp-1 block text-xs text-muted-2">{c.description}</span>
                             </span>
                           </Link>
                           <div className="mt-2 flex flex-wrap gap-1 pl-[3.25rem]">
@@ -206,8 +220,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                               <Link
                                 key={t.slug}
                                 to={`/tools/${t.slug}`}
-                                role="menuitem"
-                                className="rounded-full border border-neutral-200 px-2 py-0.5 text-[11px] font-medium opacity-75 transition hover:border-violet-400 hover:text-violet-700 hover:opacity-100 dark:border-neutral-700 dark:hover:text-violet-300"
+                                className="rounded-full border border-neutral-200 bg-white px-2 py-0.5 text-[11px] font-medium text-neutral-700 transition-colors duration-150 hover:border-violet-400 hover:text-violet-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:border-violet-400/60 dark:hover:text-violet-300"
                               >
                                 {t.name}
                               </Link>
@@ -219,30 +232,28 @@ export default function Layout({ children }: { children: ReactNode }) {
                     {/* All-tools tile completes the grid */}
                     <Link
                       to="/#categories"
-                      role="menuitem"
-                      className="group flex flex-col justify-center rounded-2xl bg-gradient-to-br from-pink-600 to-violet-600 p-4 text-white transition hover:brightness-110"
+                      className="group flex flex-col justify-center rounded-xl bg-neutral-900 p-4 text-white transition-colors duration-150 hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-zinc-100"
                     >
-                      <span className="text-2xl font-extrabold">{TOOLS.length} tools</span>
-                      <span className="mt-1 text-sm opacity-90">Browse every category, all free and private.</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold">
-                        View all <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                      <span className="text-2xl font-extrabold tabular-nums">{TOOLS.length} tools</span>
+                      <span className="mt-1 text-sm text-zinc-300 dark:text-neutral-600">Browse every category, all free and private.</span>
+                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
+                        View all <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </Link>
                   </div>
-                  <div className="flex items-center justify-between gap-3 border-t border-neutral-200 bg-neutral-50 px-5 py-3 text-xs font-medium dark:border-neutral-800 dark:bg-neutral-950/60">
-                    <span className="inline-flex items-center gap-1.5 opacity-75">
-                      <ShieldCheck className="h-4 w-4 text-emerald-500" /> 100% browser-based — no uploads, no sign-up
+                  <div className="flex items-center justify-between gap-3 border-t border-neutral-200 bg-neutral-50 px-5 py-3 text-xs font-medium text-muted-2 dark:border-white/10 dark:bg-[#0c0c12]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> 100% browser-based — no uploads, no sign-up
                     </span>
-                    <span className="hidden opacity-55 sm:inline">Press Ctrl K to search everything</span>
+                    <span className="hidden sm:inline">Press Ctrl K to search everything</span>
                   </div>
                 </div>
               )}
             </div>
 
+            <Link to="/#popular" className={navLinkClass(false)}>Popular</Link>
             <Link to="/#browse" className={navLinkClass(false)}>All Tools</Link>
-            <Link to="/#featured" className={navLinkClass(false)}>
-              <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-amber-500" /> Featured</span>
-            </Link>
+            <NavLink to="/privacy" className={({ isActive }) => navLinkClass(isActive)}>Privacy</NavLink>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -251,27 +262,27 @@ export default function Layout({ children }: { children: ReactNode }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Buy me a coffee (opens in a new tab)"
-              className="hidden shrink-0 items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-sm font-bold text-amber-950 shadow-sm transition hover:bg-amber-300 xl:inline-flex"
+              className={`hidden shrink-0 xl:inline-flex ${coffeeOutlineClass}`}
             >
-              <Coffee className="h-4 w-4" /> Buy me a coffee
+              <Coffee className="h-4 w-4" aria-hidden="true" /> Buy me a coffee
             </a>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-3.5 py-2 text-sm font-medium opacity-90 shadow-sm transition hover:border-violet-400 hover:text-violet-700 dark:border-neutral-700 dark:bg-neutral-900/70 dark:hover:text-violet-300"
+              className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/10 dark:bg-[#13131b] dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
               aria-label="Search tools"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4" aria-hidden="true" />
               <span className="hidden md:inline">Search {TOOLS.length} tools</span>
-              <kbd className="hidden rounded-md border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 text-[11px] font-semibold opacity-70 md:inline dark:border-neutral-700 dark:bg-neutral-800">Ctrl K</kbd>
+              <kbd className="hidden rounded-md border border-neutral-200 bg-neutral-100 px-1.5 py-0.5 text-[11px] font-semibold text-muted-2 md:inline dark:border-white/10 dark:bg-white/5">Ctrl K</kbd>
             </button>
             <button
               type="button"
               onClick={toggle}
               aria-label="Toggle theme"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-neutral-300 bg-white/70 shadow-sm transition hover:border-violet-400 hover:text-violet-700 dark:border-neutral-700 dark:bg-neutral-900/70 dark:hover:text-violet-300"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-700 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/10 dark:bg-[#13131b] dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-white/5 dark:hover:text-white"
             >
-              {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {dark ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
             </button>
             <button
               type="button"
@@ -279,22 +290,40 @@ export default function Layout({ children }: { children: ReactNode }) {
               aria-label="Menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-neutral-300 bg-white/70 shadow-sm dark:border-neutral-700 dark:bg-neutral-900/70 lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white text-neutral-700 transition-colors duration-150 hover:bg-neutral-50 dark:border-white/10 dark:bg-[#13131b] dark:text-zinc-200 dark:hover:bg-white/5 lg:hidden"
             >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         {/* Mobile drawer */}
         {menuOpen && (
-          <div id="mobile-menu" className="mega-menu max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-neutral-200 bg-white/95 px-4 py-4 dark:border-neutral-800 dark:bg-neutral-950/95 lg:hidden">
+          <div id="mobile-menu" className="mega-menu max-h-[calc(100vh-4.5rem)] overflow-y-auto overscroll-contain border-t border-neutral-200 bg-white px-4 py-4 dark:border-white/10 dark:bg-[#0a0a10] lg:hidden">
             <div className="mb-3 grid grid-cols-3 gap-2">
-              <NavLink to="/" end onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">Home</NavLink>
-              <Link to="/#browse" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">All Tools</Link>
-              <Link to="/#featured" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500/10 px-3 py-2.5 text-center text-sm font-bold text-violet-700 dark:text-violet-300">Featured</Link>
+              <Link
+                to="/#popular"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-center text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:hover:bg-white/10"
+              >
+                Popular
+              </Link>
+              <Link
+                to="/#browse"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-center text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:hover:bg-white/10"
+              >
+                All Tools
+              </Link>
+              <Link
+                to="/privacy"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-center text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:hover:bg-white/10"
+              >
+                Privacy
+              </Link>
             </div>
-            <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider opacity-50">Categories · {TOOLS.length} tools</p>
+            <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-muted-2">Categories · {TOOLS.length} tools</p>
             <nav aria-label="Categories mobile" className="grid gap-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => {
                 const Icon = c.icon;
@@ -305,115 +334,162 @@ export default function Layout({ children }: { children: ReactNode }) {
                     to={`/category/${c.slug}`}
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition hover:bg-violet-500/10 ${active ? 'bg-violet-500/10 text-violet-700 dark:text-violet-300' : ''}`}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition-colors duration-150 hover:bg-neutral-100 dark:hover:bg-white/5 ${
+                      active
+                        ? 'bg-neutral-100 text-neutral-900 dark:bg-white/10 dark:text-zinc-100'
+                        : 'text-neutral-800 dark:text-zinc-200'
+                    }`}
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `${c.accent}20`, color: c.accent }}>
-                      <Icon className="h-4.5 w-4.5" />
+                    <span
+                      className="accent-text grid h-9 w-9 shrink-0 place-items-center rounded-lg"
+                      style={{
+                        '--accent-text': c.accentText,
+                        '--accent-text-dark': c.accentTextDark,
+                        background: `${c.accent}1f`,
+                      } as CSSProperties}
+                    >
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1 truncate">{c.name}</span>
-                    <span className="rounded-full bg-neutral-500/10 px-2 py-0.5 text-[11px] font-bold opacity-70">{toolsByCategory(c.id).length}</span>
-                    <ChevronRight className="h-4 w-4 opacity-40" />
+                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-zinc-300">{toolsByCategory(c.id).length}</span>
+                    <ChevronRight className="h-4 w-4 text-neutral-400 dark:text-zinc-500" aria-hidden="true" />
                   </NavLink>
                 );
               })}
             </nav>
-            <p className="mt-4 flex items-center gap-1.5 px-1 text-xs opacity-60">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" /> Every tool runs in your browser — files never leave your device.
+            <p className="mt-4 flex items-center gap-1.5 px-1 text-xs text-muted-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Every tool runs in your browser — files never leave your device.
             </p>
             <a
               href="https://buymeacoffee.com/mika_ai"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-amber-400 px-4 py-3 text-sm font-bold text-amber-950 shadow-sm transition hover:bg-amber-300"
+              className={`mt-4 flex justify-center py-3 ${coffeeOutlineClass}`}
             >
-              <Coffee className="h-4 w-4" /> Buy me a coffee
+              <Coffee className="h-4 w-4" aria-hidden="true" /> Buy me a coffee
             </a>
           </div>
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">{children}</main>
 
-      <footer className="relative overflow-hidden border-t border-neutral-200/80 bg-white/60 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/40">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-violet-400/10 blur-3xl dark:bg-violet-500/10" />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
-            <div className="flex items-center gap-2.5 font-extrabold">
-              <Logo size={34} />
-              <span>Mika <span className="bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent">Tools</span></span>
+      <footer className="mt-10 pb-4 sm:pb-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="overflow-hidden rounded-[2rem] bg-[#0c0c12] text-zinc-300">
+            <div className="px-6 pt-12 pb-10 sm:px-10">
+              <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
+                {/* Brand column */}
+                <div>
+                  <div className="flex items-center gap-2.5 font-extrabold">
+                    <Logo size={34} />
+                    <span className="text-lg tracking-tight text-white">
+                      Mika <span className="text-violet-400">Tools</span>
+                    </span>
+                  </div>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">{SITE.description}</p>
+                  <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {TOOLS.length} tools · 100% private
+                  </p>
+                  <div className="mt-4 space-y-1 text-sm">
+                    <a className="block text-zinc-300 transition-colors hover:text-white" href="mailto:admin@mika-ai.xyz">
+                      admin@mika-ai.xyz
+                    </a>
+                    <a
+                      className="block text-zinc-300 transition-colors hover:text-white"
+                      href="https://wa.me/8801729728454"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      WhatsApp: +880 1729-728454
+                    </a>
+                    <a
+                      className="block text-zinc-300 transition-colors hover:text-white"
+                      href="https://x.com/kazi_abir_labs"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      X: @kazi_abir_labs
+                    </a>
+                  </div>
+                  <p className="mt-5 max-w-sm text-xs leading-relaxed text-zinc-400">
+                    Every tool runs 100% in your browser. Files and text are never uploaded,
+                    there are no accounts and no tracking of your content. We only count
+                    anonymous visits (GoatCounter, no cookies) to see which tools help most.
+                  </p>
+                </div>
+
+                {/* Categories column */}
+                <div>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Categories</h3>
+                  <ul className="space-y-2 text-sm">
+                    {CATEGORIES.map((c) => (
+                      <li key={c.id}>
+                        <Link className="inline-flex items-center gap-2 text-zinc-300 transition-colors hover:text-white" to={`/category/${c.slug}`}>
+                          <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
+                          <span>{c.name}</span>
+                          <span className="text-xs tabular-nums text-zinc-500">{toolsByCategory(c.id).length}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Popular tools column */}
+                <div>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Popular tools</h3>
+                  <ul className="space-y-2 text-sm">
+                    {POPULAR_FOOTER_LINKS.map((t) => (
+                      <li key={t.slug}>
+                        <Link className="text-zinc-300 transition-colors hover:text-white" to={`/tools/${t.slug}`}>
+                          {t.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Company column */}
+                <div>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500">Company</h3>
+                  <nav aria-label="Site pages">
+                    <ul className="space-y-2 text-sm">
+                      <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/about">About</Link></li>
+                      <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/contact">Contact</Link></li>
+                      <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/privacy">Privacy Policy</Link></li>
+                      <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/terms">Terms of Use</Link></li>
+                    </ul>
+                  </nav>
+                  <div className="mt-5 flex flex-col items-start gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setSearchOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-transparent px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white"
+                    >
+                      <Search className="h-3.5 w-3.5" aria-hidden="true" /> Search all {TOOLS.length} tools
+                    </button>
+                    <a
+                      href="https://buymeacoffee.com/mika_ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-semibold text-amber-300 transition-colors hover:bg-amber-400/15"
+                    >
+                      <Coffee className="h-3.5 w-3.5" aria-hidden="true" /> Buy me a coffee
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed opacity-65">{SITE.description}</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" /> {TOOLS.length} tools · 100% private
-            </p>
-            <p className="mt-4 space-y-1 text-sm">
-              <a className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" href="mailto:admin@mika-ai.xyz">
-                admin@mika-ai.xyz
-              </a>
-              <a
-                className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300"
-                href="https://wa.me/8801729728454"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp: +880 1729-728454
-              </a>
-              <a
-                className="block opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300"
-                href="https://x.com/kazi_abir_labs"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                X: @kazi_abir_labs
-              </a>
-            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 py-5 text-xs text-zinc-500 sm:px-10">
+              <p>© {new Date().getFullYear()} Mika Tools — {TOOLS.length} free tools, private by design.</p>
+              <p>All processing happens in your browser.</p>
+            </div>
+
+            <div aria-hidden="true" className="overflow-hidden px-2">
+              <div className="footer-wordmark -mb-[0.18em] text-center">Mika Tools</div>
+            </div>
           </div>
-          {[CATEGORIES.slice(0, 6), CATEGORIES.slice(6)].map((group, gi) => (
-            <div key={gi}>
-              <h3 className="mb-3 text-xs font-bold uppercase tracking-wider opacity-55">{gi === 0 ? 'Categories' : 'More categories'}</h3>
-              <ul className="space-y-2 text-sm">
-                {group.map((c) => (
-                  <li key={c.id}>
-                    <Link className="inline-flex items-center gap-2 opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to={`/category/${c.slug}`}>
-                      <span className="h-2 w-2 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
-                      {c.name}
-                      <span className="text-xs opacity-50">{toolsByCategory(c.id).length}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider opacity-55">Privacy promise</h3>
-            <p className="text-sm leading-relaxed opacity-65">
-              Every tool runs 100% in your browser. Files and text are never uploaded,
-              there are no accounts and no tracking of your content. We only count
-              anonymous visits (GoatCounter, no cookies) to see which tools help most.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={() => setSearchOpen(true)} className="btn-secondary !px-4 !py-2 text-xs">
-                <Search className="h-3.5 w-3.5" /> Search all {TOOLS.length} tools
-              </button>
-              <a
-                href="https://buymeacoffee.com/mika_ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-amber-950 shadow-sm transition hover:bg-amber-300"
-              >
-                <Coffee className="h-3.5 w-3.5" /> Buy me a coffee
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-neutral-200 px-4 py-4 text-center text-xs dark:border-neutral-800">
-          <nav aria-label="Site pages" className="mb-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-semibold">
-            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/about">About</Link>
-            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/contact">Contact</Link>
-            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/privacy">Privacy Policy</Link>
-            <Link className="opacity-75 transition hover:text-violet-600 hover:opacity-100 dark:hover:text-violet-300" to="/terms">Terms of Use</Link>
-          </nav>
-          <p className="opacity-55">{SITE.name} — {TOOLS.length} free tools, private by design.</p>
         </div>
       </footer>
 
