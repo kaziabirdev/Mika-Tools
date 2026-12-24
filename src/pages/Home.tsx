@@ -700,14 +700,6 @@ export default function Home() {
       {/* CTA band */}
       {!filtering && (
         <section className="relative mt-16 overflow-hidden rounded-[2rem] bg-neutral-900 px-6 py-12 text-center text-white sm:px-12 dark:bg-white dark:text-neutral-900">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/10 dark:border-neutral-900/10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 rounded-full border border-white/10 dark:border-neutral-900/10"
-          />
           <div className="relative z-10">
             <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
               Your next file never has to leave your device
@@ -719,14 +711,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-neutral-900 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:bg-neutral-900 dark:text-white dark:focus-visible:ring-offset-white"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-white px-6 py-3 font-semibold text-neutral-900 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:bg-neutral-900 dark:text-white dark:focus-visible:ring-offset-white"
               >
                 <Search aria-hidden="true" className="h-4 w-4" />
                 Search {TOOLS.length} tools
               </button>
               <a
                 href="#categories"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-6 py-3 font-semibold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:border-neutral-900/25 dark:hover:bg-neutral-900/5 dark:focus-visible:ring-offset-white"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-white/25 px-6 py-3 font-semibold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 dark:border-neutral-900/25 dark:hover:bg-neutral-900/5 dark:focus-visible:ring-offset-white"
               >
                 Browse categories
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />

@@ -377,8 +377,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                     </span>
                   </div>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">{SITE.description}</p>
-                  <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {TOOLS.length} tools · 100% private
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300">
+                    <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {TOOLS.length} tools · 100% private
                   </p>
                   <div className="mt-4 space-y-1 text-sm">
                     <a className="block text-zinc-300 transition-colors hover:text-white" href="mailto:admin@mika-ai.xyz">
