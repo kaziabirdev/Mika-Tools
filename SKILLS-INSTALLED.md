@@ -50,3 +50,13 @@ see REDESIGN-REPORT.md for the per-step prompt log.
 Discovery verified 2026-12-25: `agy --model gemini-helium-medium -p "...list
 these skills if present..."` returned all four names
 (frontend-design, web-design-guidelines, cro, seo-audit).
+
+## Unslop (2026-12-25) — read, NOT installed
+Source: https://github.com/heydamir/unslop (CC BY 4.0, Damir Sokolovsky).
+SKILL.md + references/signs.md read as plain text only. Not installed into
+~/.gemini/config/skills/: the cloned content failed this environment's
+execution-risk check (copying/installing prohibited), and the repo bundles
+executable scripts (snapshot/story) that we do not run. Its documented
+principles were applied manually via Antigravity prompts instead.
+See UNSLOP-AUDIT.md. Existing skills unchanged: frontend-design,
+web-design-guidelines, cro, seo-audit.
