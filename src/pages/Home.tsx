@@ -1,4 +1,4 @@
-import { type CSSProperties, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, useMemo, useState } from 'react';
+import { type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Ban, Check, ChevronDown, ChevronRight, Clock, Download, FileUp, Grid2x2,
@@ -282,7 +282,7 @@ export default function Home() {
           </span>
 
           {showDropdown && (
-            <div className="absolute z-40 mt-2 w-full overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#17171f]">
+            <div className="absolute z-40 mt-2 w-full overflow-hidden rounded-[14px] border border-neutral-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#17171f]">
               <ul id="hero-search-results" role="listbox" className="max-h-[22rem] overflow-y-auto p-1.5">
                 {dropdownResults.length === 0 ? (
                   <li className="text-muted-2 px-3 py-4 text-center text-sm">
@@ -293,12 +293,6 @@ export default function Home() {
                     const cat = categoryById(t.categoryId);
                     const Icon = t.iconComponent;
                     const isActive = i === safeActiveIndex;
-                    const accentStyle = cat
-                      ? ({
-                          '--accent-text': cat.accentText,
-                          '--accent-text-dark': cat.accentTextDark,
-                        } as CSSProperties)
-                      : undefined;
                     return (
                       <li
                         key={t.slug}
@@ -316,11 +310,8 @@ export default function Home() {
                               : 'hover:bg-neutral-50 dark:hover:bg-white/5'
                           }`}
                         >
-                          <span
-                            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg"
-                            style={cat ? { background: `${cat.accent}1a` } : undefined}
-                          >
-                            <Icon aria-hidden="true" className="accent-text h-4.5 w-4.5" style={accentStyle} />
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
+                            <Icon aria-hidden="true" className="h-4.5 w-4.5 text-neutral-700 dark:text-neutral-200" />
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center justify-between gap-2">
@@ -423,23 +414,21 @@ export default function Home() {
               const catTools = toolsByCategory(c.id);
               const count = catTools.length;
               const topTools = getTopTools(catTools);
-              const accentStyle = {
-                '--accent-text': c.accentText,
-                '--accent-text-dark': c.accentTextDark,
-              } as CSSProperties;
               return (
                 <div
                   key={c.id}
-                  className="group relative flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/40"
+                  className="group relative flex flex-col rounded-[14px] border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[border-color,box-shadow] duration-200 hover:border-violet-300 hover:shadow-md dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/40"
                 >
-                  <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                    style={{ background: `${c.accent}1f` }}
-                  >
-                    <Icon aria-hidden="true" className="accent-text h-5 w-5" style={accentStyle} />
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-neutral-700 dark:text-neutral-200" />
                   </span>
                   <div className="mt-4 flex items-center gap-2">
-                    <h3 className="min-w-0 font-bold tracking-tight">
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: c.accent }}
+                    />
+                    <h3 className="min-w-0 font-semibold tracking-tight">
                       <Link
                         to={`/category/${c.slug}`}
                         aria-label={`${c.name}, ${count} tools`}
@@ -448,8 +437,8 @@ export default function Home() {
                         {c.name}
                       </Link>
                     </h3>
-                    <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-bold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-neutral-300">
-                      {count}
+                    <span className="text-muted-2 ml-auto shrink-0 font-mono text-xs tabular-nums">
+                      {count} {count === 1 ? 'tool' : 'tools'}
                     </span>
                   </div>
                   <p className="text-muted-2 mt-1.5 line-clamp-2 text-sm leading-relaxed">{c.description}</p>
@@ -468,8 +457,7 @@ export default function Home() {
                   <div className="mt-auto pt-4">
                     <Link
                       to={`/category/${c.slug}`}
-                      className="accent-text inline-flex items-center gap-1 rounded-sm text-sm font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                      style={accentStyle}
+                      className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-neutral-900 transition-colors hover:text-violet-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-neutral-100 dark:hover:text-violet-300"
                     >
                       View all {count} tools
                       <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -482,16 +470,16 @@ export default function Home() {
             <button
               type="button"
               onClick={() => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group flex flex-col rounded-2xl bg-neutral-900 p-5 text-left text-white shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-white dark:text-neutral-900 dark:focus-visible:ring-offset-[#0a0a10]"
+              className="group flex flex-col rounded-[14px] bg-neutral-900 p-5 text-left text-white shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-white dark:text-neutral-900 dark:focus-visible:ring-offset-[#0a0a10]"
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 dark:bg-neutral-900/10">
                 <Grid2x2 aria-hidden="true" className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 font-bold tracking-tight">All {TOOLS.length} tools</h3>
+              <h3 className="mt-4 font-semibold tracking-tight">All {TOOLS.length} tools</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-300 dark:text-neutral-600">
                 Filter, search and jump into any tool in seconds.
               </p>
-              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold">
+              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold">
                 Start browsing
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
