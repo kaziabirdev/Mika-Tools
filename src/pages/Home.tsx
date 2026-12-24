@@ -1,7 +1,8 @@
 import { type CSSProperties, type FocusEvent, type KeyboardEvent, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  ArrowRight, Clock, Grid2x2, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap,
+  ArrowRight, Ban, Check, ChevronRight, Clock, Download, FileUp, Grid2x2,
+  Search, ShieldCheck, Sparkles, Star, UserX, WifiOff, X, Zap,
 } from 'lucide-react';
 import { SITE } from '../config/site';
 import { CATEGORIES, categoryById } from '../registry/categories';
@@ -31,6 +32,75 @@ const POPULAR_SLUGS = [
   'image-resizer-cropper',
   'pdf-splitter',
   'password-strength-checker',
+];
+
+function getTopTools(catTools: Tool[]): Tool[] {
+  const featured = catTools.filter((t) => t.featured);
+  const rest = catTools.filter((t) => !t.featured);
+  return [...featured, ...rest].slice(0, 3);
+}
+
+const WHY_FEATURES = [
+  {
+    icon: ShieldCheck,
+    title: 'Nothing to upload',
+    body: "Your files are processed by your own device's CPU. There is no server to breach, leak, or log them.",
+  },
+  {
+    icon: UserX,
+    title: 'No accounts, ever',
+    body: 'Open a tool and use it. No sign-up, no email, no password — nothing to remember or reset.',
+  },
+  {
+    icon: Ban,
+    title: 'No ads, no upsells',
+    body: `Every one of the ${TOOLS.length} tools is fully free. No premium tier, no watermarks, no feature locks.`,
+  },
+  {
+    icon: WifiOff,
+    title: 'Works offline',
+    body: 'After the first load, Mika Tools keeps working without a connection — install it like an app.',
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    typical: 'Files uploaded to a server',
+    mika: 'Runs 100% on your device',
+  },
+  {
+    typical: 'Account needed for full features',
+    mika: 'No account, ever',
+  },
+  {
+    typical: 'Ads, pop-ups and upsells',
+    mika: 'No ads, no premium tier',
+  },
+  {
+    typical: 'File-size limits and queues',
+    mika: 'No queues — your device sets the limit',
+  },
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    number: '1',
+    icon: Search,
+    title: 'Pick a tool',
+    body: `Search ${TOOLS.length} tools or browse ${CATEGORIES.length} categories — PDF, image, text, calculators and more.`,
+  },
+  {
+    number: '2',
+    icon: FileUp,
+    title: 'Add your file or text',
+    body: 'Drop it in. It stays on your device the whole time — nothing is uploaded.',
+  },
+  {
+    number: '3',
+    icon: Download,
+    title: 'Download the result',
+    body: 'Save the finished file instantly. No watermark, no sign-up wall, no waiting room.',
+  },
 ];
 
 function SectionHeading({ title, sub, href, hrefLabel }: { title: string; sub?: string; href?: string; hrefLabel?: string }) {
@@ -314,47 +384,176 @@ export default function Home() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {CATEGORIES.map((c) => {
               const Icon = c.icon;
-              const count = toolsByCategory(c.id).length;
+              const catTools = toolsByCategory(c.id);
+              const count = catTools.length;
+              const topTools = getTopTools(catTools);
+              const accentStyle = {
+                '--accent-text': c.accentText,
+                '--accent-text-dark': c.accentTextDark,
+              } as CSSProperties;
               return (
-                <Link
+                <div
                   key={c.id}
-                  to={`/category/${c.slug}`}
-                  aria-label={`${c.name}, ${count} tools`}
-                  className="group relative block overflow-hidden rounded-3xl border border-neutral-200/90 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-violet-700"
+                  className="group relative flex flex-col rounded-2xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md dark:border-white/10 dark:bg-[#13131b] dark:hover:border-violet-400/40"
                 >
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 opacity-80" style={{ background: `linear-gradient(90deg, ${c.accent}, transparent)` }} />
                   <span
-                    className="mb-4 grid h-12 w-12 place-items-center rounded-2xl"
-                    style={{ background: `${c.accent}1f`, color: c.accent }}
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
+                    style={{ background: `${c.accent}1f` }}
                   >
-                    <Icon className="h-6 w-6" />
+                    <Icon aria-hidden="true" className="accent-text h-5 w-5" style={accentStyle} />
                   </span>
-                  <h3 className="flex items-center gap-2 font-extrabold tracking-tight">
-                    {c.name}
-                    <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: `${c.accent}1f`, color: c.accent }}>{count}</span>
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 min-h-10 text-sm leading-relaxed opacity-65">{c.description}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold" style={{ color: c.accent }}>
-                    Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
+                  <div className="mt-4 flex items-center gap-2">
+                    <h3 className="min-w-0 font-bold tracking-tight">
+                      <Link
+                        to={`/category/${c.slug}`}
+                        aria-label={`${c.name}, ${count} tools`}
+                        className="rounded-sm hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:hover:text-violet-300"
+                      >
+                        {c.name}
+                      </Link>
+                    </h3>
+                    <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-bold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-neutral-300">
+                      {count}
+                    </span>
+                  </div>
+                  <p className="text-muted-2 mt-1.5 line-clamp-2 text-sm leading-relaxed">{c.description}</p>
+                  <div className="mt-3 hidden flex-col gap-1 sm:flex">
+                    {topTools.map((tool) => (
+                      <Link
+                        key={tool.slug}
+                        to={`/tools/${tool.slug}`}
+                        className="flex items-center justify-between gap-2 rounded-md py-0.5 text-sm font-medium text-neutral-700 transition-colors hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-neutral-300 dark:hover:text-violet-300"
+                      >
+                        <span className="min-w-0 truncate">{tool.name}</span>
+                        <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-neutral-400" />
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-4">
+                    <Link
+                      to={`/category/${c.slug}`}
+                      className="accent-text inline-flex items-center gap-1 rounded-sm text-sm font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                      style={accentStyle}
+                    >
+                      View all {count} tools
+                      <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </div>
               );
             })}
             {/* 12th tile: everything */}
             <button
               type="button"
               onClick={() => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-600 via-fuchsia-600 to-violet-700 p-5 text-left text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex flex-col rounded-2xl bg-neutral-900 p-5 text-left text-white shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-white dark:text-neutral-900 dark:focus-visible:ring-offset-[#0a0a10]"
             >
-              <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white/20">
-                <Grid2x2 className="h-6 w-6" />
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 dark:bg-neutral-900/10">
+                <Grid2x2 aria-hidden="true" className="h-5 w-5" />
               </span>
-              <h3 className="font-extrabold tracking-tight">All {TOOLS.length} tools</h3>
-              <p className="mt-1.5 min-h-10 text-sm leading-relaxed opacity-90">Filter, search and jump into any tool in seconds.</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold">
-                Start browsing <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              <h3 className="mt-4 font-bold tracking-tight">All {TOOLS.length} tools</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-neutral-300 dark:text-neutral-600">
+                Filter, search and jump into any tool in seconds.
+              </p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold">
+                Start browsing
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </button>
+          </div>
+        </section>
+      )}
+
+      {/* Why Mika */}
+      {!filtering && (
+        <section id="why" className="mt-20 scroll-mt-24">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-violet-700 dark:text-violet-400">
+            Why Mika Tools
+          </p>
+          <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Private by architecture, not by promise.
+          </h2>
+          <p className="text-muted-2 mt-3 max-w-2xl leading-relaxed">
+            Most online tools upload your files to a server. Mika Tools runs entirely on your device — the same code that powers the tool never sends your data anywhere.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_FEATURES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/10 dark:bg-[#13131b]"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3 font-bold tracking-tight">{item.title}</h3>
+                  <p className="text-muted-2 mt-1 text-sm leading-relaxed">{item.body}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-white/10 dark:bg-[#13131b]">
+            <div className="grid grid-cols-2">
+              <div className="bg-neutral-100 px-3.5 py-3 text-[13px] font-bold sm:px-5 sm:text-sm dark:bg-white/5">
+                Typical online tools
+              </div>
+              <div className="bg-violet-700 px-3.5 py-3 text-[13px] font-bold text-white sm:px-5 sm:text-sm">
+                Mika Tools
+              </div>
+            </div>
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.typical}
+                className="grid grid-cols-2 border-t border-neutral-200 dark:border-white/10"
+              >
+                <div className="text-muted-2 flex items-start gap-2 px-3.5 py-3.5 text-[13px] sm:items-center sm:px-5 sm:text-sm">
+                  <X aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-red-500 sm:mt-0" />
+                  <span>{row.typical}</span>
+                </div>
+                <div className="flex items-start gap-2 px-3.5 py-3.5 text-[13px] font-medium sm:items-center sm:px-5 sm:text-sm">
+                  <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 sm:mt-0 dark:text-emerald-400" />
+                  <span>{row.mika}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-muted-2 mt-4 text-xs leading-relaxed">
+            We count anonymous page visits with GoatCounter (no cookies) to see which tools help most. Your files and text are never sent anywhere.
+          </p>
+        </section>
+      )}
+
+      {/* How it works */}
+      {!filtering && (
+        <section className="mt-20 scroll-mt-24">
+          <h2 className="text-3xl font-extrabold tracking-tight">How it works</h2>
+          <p className="text-muted-2 mt-2">From file to finished in under a minute.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {HOW_IT_WORKS_STEPS.map((step) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.number}
+                  className="relative rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-[#13131b]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-5 top-4 select-none text-5xl font-extrabold tabular-nums text-violet-100 dark:text-violet-400/15"
+                  >
+                    {step.number}
+                  </span>
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3 font-bold tracking-tight">{step.title}</h3>
+                  <p className="text-muted-2 mt-1 text-sm leading-relaxed">{step.body}</p>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
