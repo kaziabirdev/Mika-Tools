@@ -76,7 +76,8 @@ await shot('mega-menu', { ...D, dark: false }, '/', async p => {
   await sleep(600);
 });
 await shot('footer-wordmark-closeup', { ...D, dark: false }, '/', async p => {
-  await p.evaluate(() => { const el=document.querySelector('.footer-wordmark'); el?.scrollIntoView({block:'end'}); });
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await sleep(800);
 });
 await shot('tool-json-dark', { ...D, dark: true }, '/tools/json-formatter/');
 await shot('about-desktop', { ...D, dark: false }, '/about/');
