@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ArrowRight, ChevronDown, ChevronRight, Coffee, Grid2x2, Menu, Moon, Search, ShieldCheck, Sun, X,
@@ -122,7 +122,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     }`;
 
   const coffeeOutlineClass =
-    'items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-sm font-semibold text-amber-800 transition-colors duration-150 hover:bg-amber-100 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300 dark:hover:bg-amber-400/15';
+    'items-center gap-1.5 rounded-[10px] border border-neutral-300 bg-transparent px-3.5 py-2 text-sm font-semibold text-neutral-700 transition-colors duration-150 hover:bg-neutral-100 dark:border-white/15 dark:text-neutral-200 dark:hover:bg-white/10';
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -139,8 +139,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Link to="/" className="group flex shrink-0 items-center gap-2.5">
             <Logo />
             <span className="leading-none">
-              <span className="block text-lg font-extrabold tracking-tight text-neutral-900 dark:text-zinc-100">
-                Mika <span className="text-violet-700 dark:text-violet-400">Tools</span>
+              <span className="block text-lg font-semibold tracking-tight text-neutral-900 dark:text-zinc-100">
+                Mika Tools
               </span>
               <span className="mt-0.5 hidden text-[11px] font-medium tracking-wide text-muted-2 xl:block">
                 {TOOLS.length} free tools · private by design
@@ -197,18 +197,12 @@ export default function Layout({ children }: { children: ReactNode }) {
                             aria-current={active ? 'page' : undefined}
                             className="group flex items-center gap-3"
                           >
-                            <span
-                              className="accent-text grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-transform duration-150 group-hover:scale-105"
-                              style={{
-                                '--accent-text': c.accentText,
-                                '--accent-text-dark': c.accentTextDark,
-                                background: `${c.accent}1f`,
-                              } as CSSProperties}
-                            >
+                            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-neutral-200 bg-neutral-100 text-neutral-700 dark:border-white/10 dark:bg-white/5 dark:text-neutral-200">
                               <Icon className="h-5 w-5" aria-hidden="true" />
                             </span>
                             <span className="min-w-0">
                               <span className="flex items-center gap-2 font-semibold leading-tight text-neutral-900 dark:text-zinc-100">
+                                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
                                 <span className="truncate">{c.name}</span>
                                 <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-zinc-300">{count}</span>
                               </span>
@@ -234,7 +228,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                       to="/#categories"
                       className="group flex flex-col justify-center rounded-xl bg-neutral-900 p-4 text-white transition-colors duration-150 hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-zinc-100"
                     >
-                      <span className="text-2xl font-extrabold tabular-nums">{TOOLS.length} tools</span>
+                      <span className="text-2xl font-semibold tabular-nums">{TOOLS.length} tools</span>
                       <span className="mt-1 text-sm text-zinc-300 dark:text-neutral-600">Browse every category, all free and private.</span>
                       <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
                         View all <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -322,7 +316,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 Privacy
               </Link>
             </div>
-            <p className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-muted-2">Categories · {TOOLS.length} tools</p>
+            <p className="mb-2 px-1 text-sm font-semibold text-muted-2">Categories · {TOOLS.length} tools</p>
             <nav aria-label="Categories mobile" className="grid gap-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => {
                 const Icon = c.icon;
@@ -339,17 +333,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                         : 'text-neutral-800 dark:text-zinc-200'
                     }`}
                   >
-                    <span
-                      className="accent-text grid h-9 w-9 shrink-0 place-items-center rounded-lg"
-                      style={{
-                        '--accent-text': c.accentText,
-                        '--accent-text-dark': c.accentTextDark,
-                        background: `${c.accent}1f`,
-                      } as CSSProperties}
-                    >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-neutral-200 bg-neutral-100 text-neutral-700 dark:border-white/10 dark:bg-white/5 dark:text-neutral-200">
                       <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                     </span>
-                    <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                    <span className="flex min-w-0 flex-1 items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
+                      <span className="truncate">{c.name}</span>
+                    </span>
                     <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-neutral-600 dark:bg-white/10 dark:text-zinc-300">{toolsByCategory(c.id).length}</span>
                     <ChevronRight className="h-4 w-4 text-neutral-400 dark:text-zinc-500" aria-hidden="true" />
                   </NavLink>
@@ -380,15 +370,15 @@ export default function Layout({ children }: { children: ReactNode }) {
               <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
                 {/* Brand column */}
                 <div>
-                  <div className="flex items-center gap-2.5 font-extrabold">
+                  <div className="flex items-center gap-2.5 font-semibold">
                     <Logo size={34} />
                     <span className="text-lg tracking-tight text-white">
-                      Mika <span className="text-violet-400">Tools</span>
+                      Mika Tools
                     </span>
                   </div>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">{SITE.description}</p>
-                  <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {TOOLS.length} tools · 100% private
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-zinc-300">
+                    <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {TOOLS.length} tools · 100% private
                   </p>
                   <div className="mt-4 space-y-1 text-sm">
                     <a className="block text-zinc-300 transition-colors hover:text-white" href="mailto:admin@mika-ai.xyz">
@@ -420,14 +410,14 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Categories column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Categories</h3>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-400">Categories</h3>
                   <ul className="space-y-2 text-sm">
                     {CATEGORIES.map((c) => (
                       <li key={c.id}>
                         <Link className="inline-flex items-center gap-2 text-zinc-300 transition-colors hover:text-white" to={`/category/${c.slug}`}>
                           <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c.accent }} aria-hidden="true" />
                           <span>{c.name}</span>
-                          <span className="text-xs tabular-nums text-zinc-400">{toolsByCategory(c.id).length}</span>
+                          <span className="font-mono text-xs tabular-nums text-zinc-400">{toolsByCategory(c.id).length}</span>
                         </Link>
                       </li>
                     ))}
@@ -436,7 +426,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Popular tools column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Popular tools</h3>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-400">Popular tools</h3>
                   <ul className="space-y-2 text-sm">
                     {POPULAR_FOOTER_LINKS.map((t) => (
                       <li key={t.slug}>
@@ -450,7 +440,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
                 {/* Company column */}
                 <div>
-                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-400">Company</h3>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-400">Company</h3>
                   <nav aria-label="Site pages">
                     <ul className="space-y-2 text-sm">
                       <li><Link className="text-zinc-300 transition-colors hover:text-white" to="/about">About</Link></li>
@@ -471,7 +461,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                       href="https://buymeacoffee.com/mika_ai"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-semibold text-amber-300 transition-colors hover:bg-amber-400/15"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/20 bg-transparent px-4 py-2 text-xs font-semibold text-neutral-200 transition-colors hover:bg-white/10"
                     >
                       <Coffee className="h-3.5 w-3.5" aria-hidden="true" /> Buy me a coffee
                     </a>

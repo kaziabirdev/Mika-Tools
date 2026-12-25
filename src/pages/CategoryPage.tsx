@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Search, ShieldCheck } from 'lucide-react';
 import { CATEGORIES, categoryBySlug } from '../registry/categories';
@@ -28,11 +28,6 @@ export default function CategoryPage() {
       )
     : tools;
 
-  const accentStyle = {
-    '--accent-text': category.accentText,
-    '--accent-text-dark': category.accentTextDark,
-  } as CSSProperties;
-
   return (
     <div>
       <nav
@@ -61,43 +56,40 @@ export default function CategoryPage() {
         </span>
       </nav>
 
-      <header className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#13131b]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full blur-3xl"
-          style={{ background: `${category.accent}26` }}
-        />
-        <div className="relative flex flex-wrap items-start gap-5">
-          <span
-            className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl"
-            style={{ background: `${category.accent}1f` }}
-          >
+      <header className="rounded-[14px] border border-neutral-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#13131b]">
+        <div className="flex flex-wrap items-start gap-5">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-[10px] border border-neutral-200/70 bg-neutral-100 dark:border-white/10 dark:bg-white/5">
             <Icon
-              className="accent-text h-8 w-8"
-              style={accentStyle}
+              className="h-8 w-8 text-neutral-700 dark:text-neutral-200"
               aria-hidden="true"
             />
           </span>
           <div className="min-w-0 flex-1">
-            <p
-              className="accent-text text-xs font-bold uppercase tracking-[0.08em]"
-              style={accentStyle}
-            >
+            <p className="text-muted-2 inline-flex items-center gap-1.5 text-sm font-medium">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ background: category.accent }}
+              />
               Category · {tools.length} tools
             </p>
-            <h1 className="mt-1 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h1 className="mt-1 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
               {category.name}
             </h1>
             <p className="text-muted-2 mt-2 max-w-2xl leading-relaxed">
               {category.description} {tools.length} free tools that run entirely
               in your browser — no uploads, no sign-up, no ads.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-2">
+              <span className="inline-flex items-center gap-1.5 font-medium text-neutral-900 dark:text-neutral-100">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
                 No uploads · no sign-up
               </span>
-              <span className="inline-flex items-center rounded-full border border-neutral-200 px-3 py-1 text-neutral-700 tabular-nums dark:border-white/10 dark:text-neutral-300">
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">
                 {tools.length} tools · 100% free
               </span>
             </div>
@@ -182,9 +174,9 @@ export default function CategoryPage() {
         </div>
       )}
 
-      <section className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-[#13131b]">
+      <section className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-neutral-200 bg-white p-6 dark:border-white/10 dark:bg-[#13131b]">
         <div>
-          <h2 className="font-bold tracking-tight">
+          <h2 className="font-semibold tracking-tight">
             Looking for something else?
           </h2>
           <p className="text-muted-2 mt-1 text-sm tabular-nums">

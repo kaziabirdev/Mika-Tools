@@ -1077,7 +1077,7 @@ check('countdown days positive', /DAYS/i.test(t) && /is in/.test(t));
 
 current='prime-number-checker'; await goto(current); await sleep(400);
 t = await bodyText();
-check('97 prime, 25 primes to 100', /Prime ✓/.test(t) && /PRIMES IN RANGE \(25\)/.test(t), t.slice(-400));
+check('97 prime, 25 primes to 100', /Prime ✓/.test(t) && /primes in range \(25\)/i.test(t), t.slice(-400));
 
 current='factorial-calculator'; await goto(current); await sleep(400);
 check('20! exact', /2432902008176640000/.test(await bodyText()));

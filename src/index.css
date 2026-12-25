@@ -180,22 +180,21 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-40;
   background-color: var(--brand-solid);
   transition: transform var(--dur-micro) var(--ease-snap-settle), background-color var(--dur-micro) var(--ease-glide);
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--brand-hover);
-  transform: translateY(-1px);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] border px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40;
   background-color: var(--surface);
   border-color: var(--border);
   color: var(--ink);
@@ -205,7 +204,6 @@ body {
 .btn-secondary:hover:not(:disabled) {
   border-color: rgb(109 40 217 / 0.5);
   color: var(--ink);
-  transform: translateY(-1px);
 }
 
 .dark .btn-secondary:hover:not(:disabled) {
@@ -217,7 +215,7 @@ body {
 }
 
 .input {
-  @apply w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none;
+  @apply w-full rounded-[10px] border px-3.5 py-2.5 text-sm outline-none;
   background-color: var(--surface);
   border-color: var(--border);
   color: var(--ink);
@@ -230,19 +228,19 @@ body {
 }
 
 .label {
-  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide;
+  @apply mb-1.5 block text-[13px] font-medium;
   color: var(--muted);
 }
 
 .panel {
-  @apply rounded-2xl border p-5;
+  @apply rounded-[14px] border p-5;
   background-color: var(--surface);
   border-color: var(--border);
   box-shadow: var(--shadow-soft);
 }
 
 .chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium;
+  @apply inline-flex items-center gap-1.5 rounded-[10px] border px-3.5 py-1.5 text-sm font-medium;
   background-color: var(--surface);
   border-color: var(--border);
   color: var(--ink);
@@ -251,7 +249,6 @@ body {
 
 .chip:hover {
   border-color: rgb(109 40 217 / 0.45);
-  transform: translateY(-1px);
 }
 
 .dark .chip:hover {
@@ -266,7 +263,7 @@ body {
   background-color: var(--ink);
   border-color: transparent;
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .chip-active:hover {
